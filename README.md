@@ -15,8 +15,9 @@ Repo ນີ້ມີແຕ່ໂຄດ. ບໍ່ມີຂໍ້ມູນ ແລ
 5. **ແລ່ນເວັບ:** `npm install` ແລ້ວ `npm run dev`.
 6. **ຕັ້ງ admin ຄົນທຳອິດ:** ສະໝັກບັນຊີທີ່ໜ້າ `/login` ແລ້ວແລ່ນ SQL ໃນຫົວຂໍ້ "ຕັ້ງ admin ຄົນທຳອິດ" ຂ້າງລຸ່ມ.
    ຈາກນັ້ນ ເພີ່ມສະມາຊິກ, ກິດຈະກຳ, ຂ່າວ ແລະ ອື່ນໆ ຜ່ານໜ້າເວັບໄດ້ເລີຍ.
-7. **ເອົາຂຶ້ນອອນລາຍ:** `npm run build` ສ້າງເວັບສຳລັບ Cloudflare Workers (`npx nitro deploy --prebuilt`),
-   ຫຼື ເຊື່ອມ repo ນີ້ກັບ Lovable. ຢ່າລືມໃສ່ຄ່າ `.env` ໃນບ່ອນ host ດ້ວຍ.
+7. **ເອົາຂຶ້ນອອນລາຍ:** ຖານຂໍ້ມູນ + ເວັບ ຢູ່ Railway ທັງໝົດ → ເບິ່ງ **[docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md)**
+   (Dockerfile ແລະ `railway.json` ພ້ອມແລ້ວ; migration ແລ່ນອັດຕະໂນມັດທຸກຄັ້ງທີ່ deploy).
+   ຫຼື `npm run build` ສຳລັບ Cloudflare Workers / ເຊື່ອມກັບ Lovable. ຢ່າລືມໃສ່ຄ່າ `.env` ໃນບ່ອນ host ດ້ວຍ.
 
 ຢາກທົດລອງດ້ວຍຂໍ້ມູນຕົວຢ່າງ (ຄອບຄົວສົມມຸດ)? ແລ່ນ `supabase/seed.sql` — **ສະເພາະໂປຣເຈັກທົດລອງ**, ບໍ່ແມ່ນຖານຂໍ້ມູນແທ້.
 

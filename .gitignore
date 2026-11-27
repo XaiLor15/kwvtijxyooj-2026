@@ -37,8 +37,8 @@ dist-ssr
 .env.local
 .env.*.local
 
-# npm lockfile (this project uses bun.lock)
-package-lock.json
+# package-lock.json IS committed: the Railway Dockerfile installs with `npm ci`
+# (bun.lock points at Lovable's package mirror, which other hosts cannot reach).
 
 # Local Supabase settings (copy .env.example to .env)
 .env

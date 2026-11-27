@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { authMode } from "@/lib/auth-mode";
 import { useState } from "react";
 import { useAuth } from "@/lib/permissions";
 import { Button } from "@/components/ui/button";
@@ -66,9 +67,7 @@ function LoginPage() {
           <CardTitle className="text-xl">
             {mode === "signin" ? "ເຂົ້າລະບົບສະມາຊິກ" : "ສະໝັກສະມາຊິກໃໝ່"}
           </CardTitle>
-          <p className="text-sm text-muted-foreground">
-            ຜູ້ຢ້ຽມຊົມສາມາດເບິ່ງຂໍ້ມູນທັງໝົດ ໂດຍບໍ່ຕ້ອງເຂົ້າລະບົບ
-          </p>
+          <p className="text-sm text-muted-foreground">ຜູ້ຢ້ຽມຊົມສາມາດເບິ່ງຂໍ້ມູນທັງໝົດ ໂດຍບໍ່ຕ້ອງເຂົ້າລະບົບ</p>
         </CardHeader>
         <CardContent>
           {session.role !== "guest" ? (
@@ -76,8 +75,7 @@ function LoginPage() {
               ທ່ານໄດ້ເຂົ້າລະບົບແລ້ວ ({session.email})
               {session.role === "pending" && (
                 <div className="mt-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-left text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
-                  ບັນຊີຂອງທ່ານກຳລັງລໍຖ້າການອະນຸມັດຈາກຜູ້ດູແລລະບົບ. ໃນລະຫວ່າງນີ້
-                  ທ່ານເບິ່ງຂໍ້ມູນໄດ້ຄືກັບຜູ້ຢ້ຽມຊົມ.
+                  ບັນຊີຂອງທ່ານກຳລັງລໍຖ້າການອະນຸມັດຈາກຜູ້ດູແລລະບົບ. ໃນລະຫວ່າງນີ້ ທ່ານເບິ່ງຂໍ້ມູນໄດ້ຄືກັບຜູ້ຢ້ຽມຊົມ.
                   <Button
                     type="button"
                     variant="outline"
@@ -147,21 +145,25 @@ function LoginPage() {
                 </Button>
               </form>
 
-              <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
-                <div className="flex-1 h-px bg-border" />
-                ຫຼື
-                <div className="flex-1 h-px bg-border" />
-              </div>
+              {authMode() !== "email" && (
+                <>
+                  <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
+                    <div className="flex-1 h-px bg-border" />
+                    ຫຼື
+                    <div className="flex-1 h-px bg-border" />
+                  </div>
 
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
-                onClick={onGoogle}
-                disabled={loading}
-              >
-                ເຂົ້າລະບົບດ້ວຍ Google
-              </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    onClick={onGoogle}
+                    disabled={loading}
+                  >
+                    ເຂົ້າລະບົບດ້ວຍ Google
+                  </Button>
+                </>
+              )}
 
               <div className="text-center pt-4 text-sm">
                 {mode === "signin" ? (
