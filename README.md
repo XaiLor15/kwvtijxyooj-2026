@@ -15,10 +15,12 @@ Repo ນີ້ມີແຕ່ໂຄດ. ບໍ່ມີຂໍ້ມູນ ແລ
 5. **ແລ່ນເວັບ:** `npm install` ແລ້ວ `npm run dev`.
 6. **ຕັ້ງ admin ຄົນທຳອິດ:** ສະໝັກບັນຊີທີ່ໜ້າ `/login` ແລ້ວແລ່ນ SQL ໃນຫົວຂໍ້ "ຕັ້ງ admin ຄົນທຳອິດ" ຂ້າງລຸ່ມ.
    ຈາກນັ້ນ ເພີ່ມສະມາຊິກ, ກິດຈະກຳ, ຂ່າວ ແລະ ອື່ນໆ ຜ່ານໜ້າເວັບໄດ້ເລີຍ.
-7. **ເອົາຂຶ້ນອອນລາຍ:** ຖານຂໍ້ມູນ + ເວັບ ຢູ່ Railway ທັງໝົດ → ເບິ່ງ **[docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md)**
-   (Dockerfile ແລະ `railway.json` ພ້ອມແລ້ວ; migration ແລ່ນອັດຕະໂນມັດທຸກຄັ້ງທີ່ deploy).
-   ຫຼື host ອື່ນ: `npm run build` ແລ້ວ `npm start` (Node server), ຫຼື `npm run build:cloudflare` (Cloudflare Workers).
-   ຢ່າລືມໃສ່ຄ່າ `.env` ໃນບ່ອນ host ດ້ວຍ.
+7. **ເອົາຂຶ້ນອອນລາຍ:**
+   - **ຟຣີ:** Supabase Cloud + Cloudflare Workers → **[docs/DEPLOY_FREE.md](docs/DEPLOY_FREE.md)**
+   - ຫຼື ຖານຂໍ້ມູນ + ເວັບ ຢູ່ Railway ທັງໝົດ (ມີຄ່າໃຊ້ຈ່າຍ) → **[docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md)**
+     (Dockerfile ແລະ `railway.json` ພ້ອມແລ້ວ; migration ແລ່ນອັດຕະໂນມັດທຸກຄັ້ງທີ່ deploy).
+     ຫຼື host ອື່ນ: `npm run build` ແລ້ວ `npm start` (Node server), ຫຼື `npm run build:cloudflare` (Cloudflare Workers).
+     ຢ່າລືມໃສ່ຄ່າ `.env` ໃນບ່ອນ host ດ້ວຍ.
 
 ຢາກທົດລອງດ້ວຍຂໍ້ມູນຕົວຢ່າງ (ຄອບຄົວສົມມຸດ)? ແລ່ນ `supabase/seed.sql` — **ສະເພາະໂປຣເຈັກທົດລອງ**, ບໍ່ແມ່ນຖານຂໍ້ມູນແທ້.
 
