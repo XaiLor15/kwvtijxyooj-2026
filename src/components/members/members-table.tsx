@@ -2,6 +2,7 @@
 // card list on small screens instead of a sideways-scrolling table.
 import { PortalHeading } from "@/components/portal/portal-section";
 import type { Member } from "@/lib/models";
+import { birthOrder } from "@/lib/birth-order";
 import { useEffect, useMemo, useState } from "react";
 import { MemberAvatar, StatusBadge } from "./badges";
 import { Badge } from "@/components/ui/badge";
@@ -168,6 +169,14 @@ export function MembersTable({
         title={`ເບິ່ງ ${f.name}`}
       >
         {f.name}
+        {(() => {
+          const o = birthOrder(m, allMembers);
+          return o ? (
+            <span className="block text-[11px] text-muted-foreground">
+              ລູກຜູ້ທີ {o.position} ຈາກ {o.total}
+            </span>
+          ) : null;
+        })()}
       </button>
     );
   };

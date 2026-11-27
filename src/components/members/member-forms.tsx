@@ -266,7 +266,18 @@ export const AddMemberModal = ({
                 placeholder="ເລືອກພໍ່ຈາກລາຍຊື່ສະມາຊິກ..."
                 allowNone
               />
-              <p className="text-xs text-muted-foreground">ຖ້າບໍ່ເລືອກພໍ່ ລະບົບກຳນົດ ລຸ້ນ = 1 ໂດຍອັດຕະໂນມັດ</p>
+              {father ? (
+                <p className="text-xs text-primary">
+                  {(() => {
+                    const n = allMembers.filter((m) => m.parent === father.id).length + 1;
+                    return `ຈະເປັນລູກຜູ້ທີ ${n} ຂອງ ${father.name}${n > 1 ? " (ຜູ້ຫຼ້າ — ເພີ່ມກ່ອນ = ເປັນອ້າຍ/ເອື້ອຍ)" : " (ກົກ)"}`;
+                  })()}
+                </p>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  ຖ້າບໍ່ເລືອກພໍ່ ລະບົບກຳນົດ ລຸ້ນ = 1 ໂດຍອັດຕະໂນມັດ
+                </p>
+              )}
             </div>
             <FamilyLinkFields form={form} set={set} allMembers={allMembers} />
 

@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import { genLabel, initials, shortName } from "./utils";
 import { Sheet } from "@/components/ui/sheet";
 import { getChildren, getMotherId } from "@/lib/members-data";
+import { birthOrder, childrenInOrder, siblingWord, splitSiblings } from "@/lib/birth-order";
 import {
   Calendar,
   ChevronRight,
@@ -96,12 +97,17 @@ export const DetailSheet = ({
   const children = getChildren(member, allMembers);
   const motherId = getMotherId(member);
   const mother = motherId ? allMembers.find((x) => x.id === motherId) : null;
-  const sons = children.filter((c) => c.gender === "M");
-  const daughters = children.filter((c) => c.gender === "F");
-  const siblings = member.parent
-    ? allMembers.filter((m) => m.parent === member.parent && m.id !== member.id)
-    : [];
-  const elderSiblings = siblings;
+  // Birth order: whoever was added first is the elder (see lib/birth-order.ts).
+  const orderedChildren = (() => {
+    const byFather = childrenInOrder(member.id, allMembers);
+    const rest = children
+      .filter((c) => !byFather.some((b) => b.id === c.id))
+      .sort((a, b) => a.id - b.id);
+    return [...byFather, ...rest];
+  })();
+  const myOrder = birthOrder(member, allMembers);
+  const { older: olderSiblings, younger: youngerSiblings } = splitSiblings(member, allMembers);
+  const elderSiblings = [...olderSiblings, ...youngerSiblings];
   const spouses = (member.spouse || [])
     .map((id) => allMembers.find((x) => x.id === id))
     .filter((x): x is Member => x !== undefined);
@@ -155,7 +161,20 @@ export const DetailSheet = ({
             {initials(member.name)}
           </div>
           <div className="text-xl font-bold text-white mb-1">{member.name}</div>
-          <div className="text-sm text-white/80 mb-3">{codeNo}</div>
+          <div className="text-sm text-white/80 mb-3">
+            {codeNo}
+            {myOrder && (
+              <>
+                {" · "}
+                <span className="font-semibold text-white">
+                  {member.gender === "F" ? "ລູກສາວ" : "ລູກຊາຍ"}ຜູ້ທີ {myOrder.position}
+                </span>{" "}
+                ຈາກ {myOrder.total} ຄົນ
+                {myOrder.position === 1 && myOrder.total > 1 ? " (ກົກ)" : ""}
+                {myOrder.position === myOrder.total && myOrder.total > 1 ? " (ຫຼ້າ)" : ""}
+              </>
+            )}
+          </div>
 
           <div className="flex gap-2 flex-wrap">
             <span className="text-xs bg-white/20 text-white px-2.5 py-1 rounded-full">
@@ -245,17 +264,36 @@ export const DetailSheet = ({
               </div>
             )}
 
-            {elderSiblings.length > 0 && (
+            {olderSiblings.length > 0 && (
               <div className="mb-4">
                 <p className="text-xs text-muted-foreground mb-2">
-                  ອ້າຍນ້ອງ <span className="text-muted-foreground/70">({elderSiblings.length})</span>
+                  ອ້າຍ / ເອື້ອຍ{" "}
+                  <span className="text-muted-foreground/70">({olderSiblings.length})</span>
                 </p>
                 <div className="space-y-2">
-                  {elderSiblings.map((s) => (
+                  {olderSiblings.map((s) => (
                     <RelCard
-                      key={s.id}
-                      m={s}
-                      sideLabel={s.gender === "F" ? "ເອື້ອຍ/ນ້ອງສາວ" : "ອ້າຍ/ນ້ອງຊາຍ"}
+                      key={s.member.id}
+                      m={s.member}
+                      sideLabel={`${siblingWord(s.member, true)}ຜູ້ທີ ${s.rank} · ລູກຜູ້ທີ ${s.birth}`}
+                      onSelect={onSelect}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {youngerSiblings.length > 0 && (
+              <div className="mb-4">
+                <p className="text-xs text-muted-foreground mb-2">
+                  ນ້ອງ <span className="text-muted-foreground/70">({youngerSiblings.length})</span>
+                </p>
+                <div className="space-y-2">
+                  {youngerSiblings.map((s) => (
+                    <RelCard
+                      key={s.member.id}
+                      m={s.member}
+                      sideLabel={`${siblingWord(s.member, false)}ຜູ້ທີ ${s.rank} · ລູກຜູ້ທີ ${s.birth}`}
                       onSelect={onSelect}
                     />
                   ))}
@@ -269,11 +307,11 @@ export const DetailSheet = ({
                   ລູກ <span className="text-muted-foreground/70">({children.length})</span>
                 </p>
                 <div className="space-y-2">
-                  {[...sons, ...daughters].map((c) => (
+                  {orderedChildren.map((c, i) => (
                     <RelCard
                       key={c.id}
                       m={c}
-                      sideLabel={c.gender === "F" ? "ລູກສາວ" : "ລູກຊາຍ"}
+                      sideLabel={`ລູກຜູ້ທີ ${i + 1} · ${c.gender === "F" ? "ລູກສາວ" : "ລູກຊາຍ"}${i === 0 && orderedChildren.length > 1 ? " (ກົກ)" : ""}${i === orderedChildren.length - 1 && orderedChildren.length > 1 ? " (ຫຼ້າ)" : ""}`}
                       onSelect={onSelect}
                     />
                   ))}

@@ -165,3 +165,43 @@ describe("dates", () => {
     );
   });
 });
+
+describe("birth order (added first = elder)", () => {
+  // Father 1: children added as ids 3, 5, 9 (lower id = added earlier = elder).
+  const all = [
+    { id: 1, parent: undefined, gender: "M" as const },
+    { id: 3, parent: 1, gender: "M" as const },
+    { id: 5, parent: 1, gender: "F" as const },
+    { id: 9, parent: 1, gender: "M" as const },
+    { id: 7, parent: 2, gender: "M" as const },
+  ];
+  it("numbers children by the order they were added", async () => {
+    const { childrenInOrder, birthOrder } = await import("@/lib/birth-order");
+    assert.deepEqual(
+      childrenInOrder(1, all).map((m) => m.id),
+      [3, 5, 9],
+    );
+    assert.deepEqual(birthOrder(all[2], all), { position: 2, total: 3 });
+    assert.equal(birthOrder(all[0], all), null);
+  });
+  it("splits older and younger siblings with their numbers", async () => {
+    const { splitSiblings, siblingWord } = await import("@/lib/birth-order");
+    const { older, younger } = splitSiblings(all[2], all); // id 5, the 2nd child
+    assert.deepEqual(
+      older.map((s) => [s.member.id, s.birth, s.rank]),
+      [[3, 1, 1]],
+    );
+    assert.deepEqual(
+      younger.map((s) => [s.member.id, s.birth, s.rank]),
+      [[9, 3, 1]],
+    );
+    assert.equal(siblingWord(all[1], true), "ອ້າຍ");
+    assert.equal(siblingWord(all[2], true), "ເອື້ອຍ");
+    assert.equal(siblingWord(all[3], false), "ນ້ອງຊາຍ");
+  });
+  it("a newly added child becomes the youngest", async () => {
+    const { birthOrder } = await import("@/lib/birth-order");
+    const added = { id: 12, parent: 1, gender: "F" as const };
+    assert.deepEqual(birthOrder(added, [...all, added]), { position: 4, total: 4 });
+  });
+});

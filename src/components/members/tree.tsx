@@ -116,10 +116,13 @@ export const TreeNode = ({
   member,
   depth = 0,
   isLast = false,
+  order,
 }: {
   member: Member;
   depth?: number;
   isLast?: boolean;
+  /** Birth order among the father's children (1 = eldest, added first). */
+  order?: number;
 }): React.ReactElement | null => {
   const ctx = useContext(TreeContext)!;
   const { childrenOf, descendants, onSelect, visibleIds, matchedIds, searching, command } = ctx;
@@ -202,6 +205,14 @@ export const TreeNode = ({
             >
               Phaj {member.gen}
             </Badge>
+            {order != null && (
+              <span
+                className="shrink-0 text-[10px] font-medium text-primary"
+                title={`ລູກຜູ້ທີ ${order} (ເພີ່ມເຂົ້າລະບົບລຳດັບທີ ${order})`}
+              >
+                ລູກທີ {order}
+              </span>
+            )}
             <span
               className={`text-[10px] ${member.gender === "F" ? "text-rose-500" : "text-sky-600"}`}
             >
@@ -248,6 +259,7 @@ export const TreeNode = ({
               member={child}
               depth={depth + 1}
               isLast={index === visibleChildren.length - 1}
+              order={children.indexOf(child) + 1}
             />
           ))}
         </div>
