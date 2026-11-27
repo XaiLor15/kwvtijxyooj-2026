@@ -1,12 +1,15 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { BASE_PATH } from "@/lib/site-url";
 
 export const getRouter = () => {
   const queryClient = new QueryClient();
 
   const router = createRouter({
     routeTree,
+    // "/" normally; "/<repo>/" on GitHub Pages.
+    basepath: BASE_PATH,
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { useMemo, useState } from "react";
 import {
@@ -96,6 +96,7 @@ function FundContributorsPage() {
   const perms = usePermissions();
   const canCreate = perms.canCreate("fund");
   const canDelete = perms.canDelete("fund");
+  const navigate = useNavigate();
   // Finance is public to read; amounts are hidden only while they cannot be loaded,
   // so nobody is shown 0 ₭.
   const finState = useFinanceReadState();
@@ -467,7 +468,7 @@ function FundContributorsPage() {
             aria-label="ເບິ່ງລາຍລະອຽດ"
             onClick={() => {
               if (r.member?.id) {
-                window.location.href = `/members?member=${r.member.id}`;
+                void navigate({ to: "/members", search: { member: r.member.id } });
               }
             }}
           >

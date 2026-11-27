@@ -3,6 +3,8 @@
 //   build: vite build          → Node server in .output (Railway / Docker / `npm start`)
 //          NITRO_PRESET=cloudflare-module vite build   → Cloudflare Workers instead
 //          (npm run build:cloudflare; see docs/DEPLOY_FREE.md)
+//          STATIC_SPA=1 BASE_PATH=/<repo>/ vite build → static files for GitHub Pages
+//          (npm run build:pages; see docs/DEPLOY_GITHUB_PAGES.md)
 import { defineConfig, loadEnv } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
@@ -24,7 +26,15 @@ export default defineConfig(({ command, mode }) => {
     }).filter((e): e is [string, string] => Boolean(e[1])),
   );
 
+  // GitHub Pages: no server. One pre-rendered app shell boots the app in the
+  // browser; everything is served from the repo's sub-path.
+  const staticSpa = env.STATIC_SPA === "1";
+  const basePath = env.BASE_PATH || "/";
+
   return {
+    base: basePath,
+    // Lets components know the app shell was pre-rendered at "/" (static build).
+    define: { __STATIC_SPA__: JSON.stringify(staticSpa) },
     plugins: [
       tailwindcss(),
       tsConfigPaths({ projects: ["./tsconfig.json"] }),
@@ -36,9 +46,11 @@ export default defineConfig(({ command, mode }) => {
         },
         // Bundled server entry: src/server.ts (SSR error wrapper).
         server: { entry: "server" },
+        ...(staticSpa ? { spa: { enabled: true } } : {}),
       }),
       // Server output for production builds; the preset can be overridden with NITRO_PRESET.
-      ...(command === "build"
+      // (not for the static GitHub Pages build: TanStack Start renders the shell itself)
+      ...(command === "build" && !staticSpa
         ? [
             nitro({
               preset: env.NITRO_PRESET || "node-server",
@@ -78,5 +90,8 @@ export default defineConfig(({ command, mode }) => {
       ],
     },
     server: { host: "::", port: 8080 },
+    // The static build pre-renders through a short-lived preview server; IPv4
+    // works everywhere (CI runners may lack IPv6).
+    ...(staticSpa ? { preview: { host: "127.0.0.1" } } : {}),
   };
 });

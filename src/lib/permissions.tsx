@@ -18,6 +18,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { setCurrentRole, type Role } from "@/lib/auth-state";
 import { authMode } from "@/lib/auth-mode";
+import { siteUrl } from "@/lib/site-url";
 import {
   canCreate,
   canDelete,
@@ -141,7 +142,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email: email.trim(),
       password,
       options: {
-        emailRedirectTo: typeof window !== "undefined" ? window.location.origin : undefined,
+        emailRedirectTo: typeof window !== "undefined" ? siteUrl() : undefined,
         data: displayName ? { display_name: displayName } : undefined,
       },
     });
@@ -155,7 +156,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Google must be enabled in the Supabase Auth settings.
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: window.location.origin },
+        options: { redirectTo: siteUrl() },
       });
       return error ? { ok: false, error: error.message } : { ok: true };
     } catch (e) {

@@ -17,5 +17,19 @@ out=supabase/setup_fresh.sql
     echo "-- ===================================================================="
     cat "$f"
   done
+  # Record every migration as applied, exactly like scripts/db-migrate.mjs and
+  # the Supabase CLI do, so a later automatic run (GitHub Actions / Railway
+  # pre-deploy) sees an up-to-date database instead of refusing it.
+  echo
+  echo "-- ===================================================================="
+  echo "-- migration history"
+  echo "-- ===================================================================="
+  echo "CREATE SCHEMA IF NOT EXISTS supabase_migrations;"
+  echo "CREATE TABLE IF NOT EXISTS supabase_migrations.schema_migrations ("
+  echo "  version text PRIMARY KEY, statements text[], name text);"
+  for f in $(ls supabase/migrations/*.sql | sort); do
+    b=$(basename "$f" .sql)
+    echo "INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('${b%%_*}', '${b#*_}') ON CONFLICT DO NOTHING;"
+  done
 } > "$out"
 echo "wrote $out"

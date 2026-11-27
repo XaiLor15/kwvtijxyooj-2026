@@ -163,7 +163,12 @@ function useNotifications() {
 // ---------- Header ----------
 function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { theme, toggle } = useTheme();
-  const path = useRouterState({ select: (s) => s.location.pathname });
+  const routerPath = useRouterState({ select: (s) => s.location.pathname });
+  // Static build: the shell was pre-rendered at "/", so the first render must
+  // match "/" and the real page title follows right after start-up.
+  const [started, setStarted] = useState(!__STATIC_SPA__);
+  useEffect(() => setStarted(true), []);
+  const path = started ? routerPath : "/";
   const titleMap: Record<string, string> = {
     "/dashboard": "ໜ້າຫຼັກ",
     "/members": "ສະມາຊິກ",

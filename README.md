@@ -15,7 +15,8 @@ Repo ນີ້ມີແຕ່ໂຄດ. ບໍ່ມີຂໍ້ມູນ ແລ
 5. **ແລ່ນເວັບ:** `npm install` ແລ້ວ `npm run dev`.
 6. **ຕັ້ງ admin ຄົນທຳອິດ:** ສະໝັກບັນຊີທີ່ໜ້າ `/login` ແລ້ວແລ່ນ SQL ໃນຫົວຂໍ້ "ຕັ້ງ admin ຄົນທຳອິດ" ຂ້າງລຸ່ມ.
    ຈາກນັ້ນ ເພີ່ມສະມາຊິກ, ກິດຈະກຳ, ຂ່າວ ແລະ ອື່ນໆ ຜ່ານໜ້າເວັບໄດ້ເລີຍ.
-7. **ເອົາຂຶ້ນອອນລາຍ:**
+7. **ຟຣີທີ່ສຸດ: GitHub Pages + Supabase** → **[docs/DEPLOY_GITHUB_PAGES.md](docs/DEPLOY_GITHUB_PAGES.md)**
+   (push ຂຶ້ນ `main` → GitHub Actions build + deploy ໃຫ້ເອງ). ທາງອື່ນ:
    - **ຟຣີ:** Supabase Cloud + Cloudflare Workers → **[docs/DEPLOY_FREE.md](docs/DEPLOY_FREE.md)**
    - ຫຼື ຖານຂໍ້ມູນ + ເວັບ ຢູ່ Railway ທັງໝົດ (ມີຄ່າໃຊ້ຈ່າຍ) → **[docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md)**
      (Dockerfile ແລະ `railway.json` ພ້ອມແລ້ວ; migration ແລ່ນອັດຕະໂນມັດທຸກຄັ້ງທີ່ deploy).

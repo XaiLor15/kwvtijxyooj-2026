@@ -17,7 +17,8 @@
     "build:node": "vite build",
     "start": "node .output/server/index.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
-    "build:cloudflare": "NITRO_PRESET=cloudflare-module vite build"
+    "build:cloudflare": "NITRO_PRESET=cloudflare-module vite build",
+    "build:pages": "STATIC_SPA=1 vite build && node scripts/pages-finish.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.16",

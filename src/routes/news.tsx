@@ -16,6 +16,7 @@ export const Route = createFileRoute("/news")({
   component: NewsPage,
 });
 
+import { siteUrl } from "@/lib/site-url";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -393,7 +394,7 @@ function NewsPage() {
   }, [idParam, newsList]);
 
   async function shareNews(n: NewsItem) {
-    const url = `${window.location.origin}/news?id=${n.id}`;
+    const url = siteUrl(`news?id=${n.id}`);
     try {
       if (navigator.share)
         await navigator.share({ title: n.title, text: n.summary || n.title, url });

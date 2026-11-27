@@ -1209,3 +1209,25 @@ DROP POLICY IF EXISTS transactions_read_public ON public.transactions;
 CREATE POLICY transactions_read_public ON public.transactions
   FOR SELECT TO anon, authenticated
   USING (true);
+
+-- ====================================================================
+-- migration history
+-- ====================================================================
+CREATE SCHEMA IF NOT EXISTS supabase_migrations;
+CREATE TABLE IF NOT EXISTS supabase_migrations.schema_migrations (
+  version text PRIMARY KEY, statements text[], name text);
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260707083951', '320710e5-53a8-4b19-a152-3524143526ac') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260709013314', '0cd424c3-b6e2-4ed5-9bee-b0dbc1e52124') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260709013830', '6f67bbf6-9269-4eb7-bdf6-e3cb95e0d31f') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260709014550', '97813a98-c0aa-40f3-b1aa-3a23d293acd2') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260709020632', 'aad4abf4-f597-419a-9d4c-483df6086aa4') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260709020808', 'b6724830-b324-4501-a5a9-db074ac79ec4') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260709022119', '306ff446-277a-4b8d-97fe-bb0f0a95f88e') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260710003759', '9c7c9e03-7b54-4e7d-8487-bc729fb6008c') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260817012225', '03688110-ff40-40c8-9c75-15eb15f9beda') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260818014521', '2036b620-3d78-490b-bd0f-994b74fd5d73') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260818014556', '2e64e8df-55f4-452b-a266-a2a02f3436c3') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260819022122', '6fe1d881-22aa-41e8-b9b3-456d80988b16') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261109120000', 'phase1_security_hardening') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110090000', 'phase2_media_comments_relations') ON CONFLICT DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261127120000', 'public_finance_read') ON CONFLICT DO NOTHING;
