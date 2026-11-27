@@ -140,9 +140,7 @@ export function PhotoModal({
             </div>
           )}
           {mode === "view" && (photos?.length ?? 0) === 0 && (
-            <p className="text-sm text-muted-foreground text-center py-8">
-              ຍັງບໍ່ມີຮູບສຳລັບຜູ້ອາວຸໂສນີ້
-            </p>
+            <p className="text-sm text-muted-foreground text-center py-8">ຍັງບໍ່ມີຮູບສຳລັບຜູ້ອາວຸໂສນີ້</p>
           )}
         </div>
       </div>

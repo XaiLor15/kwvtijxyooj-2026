@@ -9,11 +9,7 @@ export function cn(...inputs: ClassValue[]) {
 // Strips Lao tone marks & combining vowels so "ສົມ" matches "ສົ່ມ", lowercase,
 // collapses whitespace. Makes member search forgiving of tone/vowel typing.
 export function normalizeSearchText(v?: string | null): string {
-  return (v ?? "")
-    .toLowerCase()
-    .replace(/[ັິີຶືຸູົຼ່້໊໋໌ໍ຺]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (v ?? "").toLowerCase().replace(/[ັິີຶືຸູົຼ່້໊໋໌ໍ຺]/g, "").replace(/\s+/g, " ").trim();
 }
 
 // All whitespace-separated tokens must be found somewhere in the haystack.
@@ -56,12 +52,7 @@ export function normalizeBranch(v?: string | null): string {
   const s = (v ?? "").trim();
   if (!s) return "";
   const l = s.toLowerCase();
-  if (
-    l.includes("txauj") ||
-    l.includes("pog loj") ||
-    l.includes("ກຸ່ມທີ 1") ||
-    l.includes("ກຸ່ມ 1")
-  )
+  if (l.includes("txauj") || l.includes("pog loj") || l.includes("ກຸ່ມທີ 1") || l.includes("ກຸ່ມ 1"))
     return BRANCH_GROUP_1;
   if (l.includes("liag") || l.includes("pog yau") || l.includes("ກຸ່ມທີ 2") || l.includes("ກຸ່ມ 2"))
     return BRANCH_GROUP_2;

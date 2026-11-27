@@ -145,7 +145,7 @@ function LoginPage() {
                 </Button>
               </form>
 
-              {authMode() !== "email" && (
+              {authMode() === "supabase" && (
                 <>
                   <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
                     <div className="flex-1 h-px bg-border" />

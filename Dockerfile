@@ -1,6 +1,5 @@
 # Production image for Railway (or any Docker host).
-# Builds the TanStack Start app as a Node server (Nitro "node-server" preset);
-# the Lovable build is unaffected and keeps targeting Cloudflare.
+# Builds the TanStack Start app as a Node server (Nitro "node-server" preset).
 
 # ---- build -------------------------------------------------------------------
 FROM node:22-slim AS build
@@ -23,7 +22,7 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN test -n "$VITE_SUPABASE_URL" -a -n "$VITE_SUPABASE_PUBLISHABLE_KEY" \
     || (echo "ERROR: set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Railway Variables" && exit 1)
-RUN npm test && NITRO_PRESET=node-server npx vite build
+RUN npm test && npx vite build
 
 # ---- runtime -----------------------------------------------------------------
 FROM node:22-slim AS runtime

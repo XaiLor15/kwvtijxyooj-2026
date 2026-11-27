@@ -39,7 +39,7 @@
 | `SUPABASE_URL`                  | ຄືກັບ `VITE_SUPABASE_URL`                                                     | ໃຊ້ຝັ່ງ server                                                |
 | `SUPABASE_PUBLISHABLE_KEY`      | ຄືກັບ `ANON_KEY`                                                              |                                                            |
 | `DATABASE_URL`                  | ອ້າງອີງ `DATABASE_URL` ຂອງ service Postgres, ເຊັ່ນ `${{Postgres.DATABASE_URL}}` | ໃຊ້ **ສະເພາະ** ຂັ້ນ migration ກ່ອນ deploy; ຄ່າຢູ່ໃນ Railway ເທົ່ານັ້ນ |
-| `VITE_AUTH_MODE`                | `email` (ຫຼື `supabase` ຖ້າເປີດ Google ໃນຂໍ້ 4)                                   | `lovable` ໃຊ້ບໍ່ໄດ້ນອກ Lovable                                 |
+| `VITE_AUTH_MODE`                | `email` (ຫຼື `supabase` ຖ້າເປີດ Google ໃນຂໍ້ 4)                                   | ຄ່າເລີ່ມຕົ້ນ `email`                                            |
 | `SITE_URL`                      | `https://<ເວັບ>.up.railway.app`                                              | ລິ້ງໃນ `/sitemap.xml`                                        |
 
 **ຫ້າມໃສ່:** `PORT` (Railway ກຳນົດເອງ), `SERVICE_ROLE_KEY`. 4. **Settings → Networking → Generate Domain** → ໄດ້ `https://<ເວັບ>.up.railway.app`. 5. **Deploy.** ໃນ log ຈະເຫັນ:

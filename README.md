@@ -11,13 +11,14 @@ Repo ນີ້ມີແຕ່ໂຄດ. ບໍ່ມີຂໍ້ມູນ ແລ
 3. **ຕັ້ງຄ່າເວັບ:** `cp .env.example .env` ແລ້ວໃສ່ຄ່າຈາກ Supabase → **Project Settings → API**
    (Project URL ແລະ publishable/anon key). ຫ້າມໃສ່ service-role key.
 4. **ເປີດການເຂົ້າລະບົບ:** Supabase → **Authentication → Providers** → ເປີດ Email.
-   (ປຸ່ມ "ເຂົ້າລະບົບດ້ວຍ Google" ໃຊ້ບໍລິການຂອງ Lovable — ໃຊ້ໄດ້ສະເພາະເມື່ອ host ຢູ່ Lovable.)
+   (ຢາກໃຫ້ມີປຸ່ມ "ເຂົ້າລະບົບດ້ວຍ Google": ເປີດ Google ໃນ Supabase Auth ແລ້ວຕັ້ງ `VITE_AUTH_MODE=supabase`.)
 5. **ແລ່ນເວັບ:** `npm install` ແລ້ວ `npm run dev`.
 6. **ຕັ້ງ admin ຄົນທຳອິດ:** ສະໝັກບັນຊີທີ່ໜ້າ `/login` ແລ້ວແລ່ນ SQL ໃນຫົວຂໍ້ "ຕັ້ງ admin ຄົນທຳອິດ" ຂ້າງລຸ່ມ.
    ຈາກນັ້ນ ເພີ່ມສະມາຊິກ, ກິດຈະກຳ, ຂ່າວ ແລະ ອື່ນໆ ຜ່ານໜ້າເວັບໄດ້ເລີຍ.
 7. **ເອົາຂຶ້ນອອນລາຍ:** ຖານຂໍ້ມູນ + ເວັບ ຢູ່ Railway ທັງໝົດ → ເບິ່ງ **[docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md)**
    (Dockerfile ແລະ `railway.json` ພ້ອມແລ້ວ; migration ແລ່ນອັດຕະໂນມັດທຸກຄັ້ງທີ່ deploy).
-   ຫຼື `npm run build` ສຳລັບ Cloudflare Workers / ເຊື່ອມກັບ Lovable. ຢ່າລືມໃສ່ຄ່າ `.env` ໃນບ່ອນ host ດ້ວຍ.
+   ຫຼື host ອື່ນ: `npm run build` ແລ້ວ `npm start` (Node server), ຫຼື `npm run build:cloudflare` (Cloudflare Workers).
+   ຢ່າລືມໃສ່ຄ່າ `.env` ໃນບ່ອນ host ດ້ວຍ.
 
 ຢາກທົດລອງດ້ວຍຂໍ້ມູນຕົວຢ່າງ (ຄອບຄົວສົມມຸດ)? ແລ່ນ `supabase/seed.sql` — **ສະເພາະໂປຣເຈັກທົດລອງ**, ບໍ່ແມ່ນຖານຂໍ້ມູນແທ້.
 
@@ -36,15 +37,15 @@ Repo ນີ້ມີແຕ່ໂຄດ. ບໍ່ມີຂໍ້ມູນ ແລ
 
 ## ວິທີເປີດໃຊ້
 
-ຕ້ອງການ Node.js 20+ (ແລະ bun ຫຼື npm).
+ຕ້ອງການ Node.js 22+ ແລະ npm.
 
 ```bash
 # ໂປຣເຈັກໃໝ່ເທົ່ານັ້ນ: cp .env.example .env ແລ້ວໃສ່ຄ່າຂອງໂປຣເຈັກ Supabase
-bun install
-bun run dev            # ເປີດໃນເຄື່ອງ (ປົກກະຕິ http://localhost:8080)
-bun run build          # build ສຳລັບ production
-bun run lint
-bun run typecheck
+npm ci
+npm run dev            # ເປີດໃນເຄື່ອງ (ປົກກະຕິ http://localhost:8080)
+npm run build          # build ສຳລັບ production
+npm run lint
+npm run typecheck
 ```
 
 ## ສິດຂອງຜູ້ໃຊ້
@@ -128,19 +129,19 @@ GitHub Actions (`.github/workflows/ci.yml`) ແລ່ນທັງໝົດນີ
 
 ### ລຶບຂໍ້ມູນຕົວຢ່າງ (demo)
 
-Migration ທຳອິດໃສ່ຂໍ້ມູນຕົວຢ່າງ (ສະມາຊິກ 15 ຄົນ, ກິດຈະກຳ 5, ທຸລະກຳ 15, ຂ່າວ 3). ຖ້າຍັງບໍ່ໄດ້ລຶບ, ແລ່ນ
+ຖານຂໍ້ມູນໃໝ່ບໍ່ມີຂໍ້ມູນຕົວຢ່າງ (ມັນຢູ່ `supabase/seed.sql` ແຍກຕ່າງຫາກ). ຖ້າເຄີຍແລ່ນ seed ຫຼື ໃຊ້ຖານຂໍ້ມູນເກົ່າທີ່ມີມັນ, ແລ່ນ
 `supabase/snippets/remove-demo-data.sql` ໃນ SQL editor: ມັນລຶບ **ສະເພາະແຖວທີ່ຍັງເປັນຄ່າຕົວຢ່າງເດີມ**
 (ແຖວທີ່ມີຄົນແກ້ໄຂແລ້ວຈະຖືກເກັບໄວ້), ສະແດງຈຳນວນ, ແລ້ວໃຫ້ເລືອກ `COMMIT` ຫຼື `ROLLBACK`.
 
 ### Dependency
 
-ແນະນຳໃຫ້ແລ່ນໃນ Lovable / ເຄື່ອງທີ່ເຂົ້າເຖິງ package registry ໄດ້ (ຈະອັບເດດ `bun.lock`):
+ໃຊ້ npm (`package-lock.json`):
 
 ```bash
 # ລຶບ package ທີ່ບໍ່ມີໂຄດໃຊ້ແລ້ວ
-bun remove @radix-ui/react-accordion @radix-ui/react-aspect-ratio @radix-ui/react-collapsible @radix-ui/react-context-menu @radix-ui/react-hover-card @radix-ui/react-menubar @radix-ui/react-navigation-menu @radix-ui/react-radio-group @radix-ui/react-scroll-area @radix-ui/react-slider @radix-ui/react-switch @radix-ui/react-toggle @radix-ui/react-toggle-group embla-carousel-react input-otp react-day-picker react-hook-form react-resizable-panels recharts vaul
+npm uninstall @radix-ui/react-accordion @radix-ui/react-aspect-ratio @radix-ui/react-collapsible @radix-ui/react-context-menu @radix-ui/react-hover-card @radix-ui/react-menubar @radix-ui/react-navigation-menu @radix-ui/react-radio-group @radix-ui/react-scroll-area @radix-ui/react-slider @radix-ui/react-switch @radix-ui/react-toggle @radix-ui/react-toggle-group embla-carousel-react input-otp react-day-picker react-hook-form react-resizable-panels recharts vaul
 # ອັບເດດເຄື່ອງມື build ທີ່ມີຊ່ອງໂຫວ່ (vite, postcss, …) — ບໍ່ກະທົບໂຄດທີ່ຜູ້ໃຊ້ດາວໂຫຼດ
-bun update vite
+npm update vite
 ```
 
 ### ທົດສອບສິດ (RLS) ໃນ staging

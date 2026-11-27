@@ -122,9 +122,7 @@ export function DetailPanel({
                 <>
                   <div className="bg-muted rounded-xl p-3 mb-3">
                     <MapPin className="w-4 h-4 text-muted-foreground mb-1.5" />
-                    <div className="text-xs text-muted-foreground mb-0.5">
-                      ທີ່ຢູ່ (ຈາກຂໍ້ມູນສະມາຊິກ)
-                    </div>
+                    <div className="text-xs text-muted-foreground mb-0.5">ທີ່ຢູ່ (ຈາກຂໍ້ມູນສະມາຊິກ)</div>
                     <div className="text-sm font-semibold text-foreground">{memberAddress}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">

@@ -150,25 +150,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const loginWithGoogle = useCallback(async () => {
+    if (authMode() !== "supabase") return { ok: false, error: "Google sign-in is turned off" };
     try {
-      if (authMode() === "email") return { ok: false, error: "Google sign-in is turned off" };
-      if (authMode() === "supabase") {
-        // Self-hosted Supabase (e.g. Railway): Google must be enabled in its Auth settings.
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: window.location.origin },
-        });
-        return error ? { ok: false, error: error.message } : { ok: true };
-      }
-      const { lovable } = await import("@/integrations/lovable");
-      const result = await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: window.location.origin,
+      // Google must be enabled in the Supabase Auth settings.
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin },
       });
-      if (result.error) {
-        const message = result.error instanceof Error ? result.error.message : String(result.error);
-        return { ok: false, error: message || "Google sign-in failed" };
-      }
-      return { ok: true };
+      return error ? { ok: false, error: error.message } : { ok: true };
     } catch (e) {
       return { ok: false, error: e instanceof Error ? e.message : "Google sign-in failed" };
     }

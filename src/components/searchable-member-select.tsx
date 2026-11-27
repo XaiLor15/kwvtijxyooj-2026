@@ -71,9 +71,7 @@ export function SearchableMemberSelect({
           <CommandInput placeholder="ຄົ້ນຫາຊື່..." className="text-sm" />
           <CommandList>
             <CommandEmpty>
-              <div className="px-3 py-6 text-center text-sm text-muted-foreground">
-                ບໍ່ພົບສະມາຊິກ
-              </div>
+              <div className="px-3 py-6 text-center text-sm text-muted-foreground">ບໍ່ພົບສະມາຊິກ</div>
             </CommandEmpty>
             <CommandGroup>
               {allowNone && (
@@ -121,10 +119,4 @@ export function SearchableMemberSelect({
 // Position tables
 export const LEADER_POSITIONS = ["ປະທານ", "ຮອງປະທານ", "ເລຂາ", "ຮອງເລຂາ", "ກຳມະການ"];
 
-export const ELDER_POSITIONS = [
-  "ປະທານຜູ້ອາວຸໂສ",
-  "ຮອງປະທານ",
-  "ທີ່ປຶກສາ",
-  "ຜູ້ໃຫ້ພອນ",
-  "ຜູ້ໄກ່ເກ່ຍ",
-];
+export const ELDER_POSITIONS = ["ປະທານຜູ້ອາວຸໂສ", "ຮອງປະທານ", "ທີ່ປຶກສາ", "ຜູ້ໃຫ້ພອນ", "ຜູ້ໄກ່ເກ່ຍ"];

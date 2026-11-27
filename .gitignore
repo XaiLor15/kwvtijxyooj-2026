@@ -32,13 +32,11 @@ dist-ssr
 *.sw?
 
 # Local environment overrides (never commit secret keys such as the
-# service-role key). The committed .env holds only public values and is
-# managed by Lovable.
+# service-role key).
 .env.local
 .env.*.local
 
-# package-lock.json IS committed: the Railway Dockerfile installs with `npm ci`
-# (bun.lock points at Lovable's package mirror, which other hosts cannot reach).
+# package-lock.json IS committed: installs use `npm ci` (CI and Docker).
 
 # Local Supabase settings (copy .env.example to .env)
 .env

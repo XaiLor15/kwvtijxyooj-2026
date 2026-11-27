@@ -266,9 +266,7 @@ export const AddMemberModal = ({
                 placeholder="ເລືອກພໍ່ຈາກລາຍຊື່ສະມາຊິກ..."
                 allowNone
               />
-              <p className="text-xs text-muted-foreground">
-                ຖ້າບໍ່ເລືອກພໍ່ ລະບົບກຳນົດ ລຸ້ນ = 1 ໂດຍອັດຕະໂນມັດ
-              </p>
+              <p className="text-xs text-muted-foreground">ຖ້າບໍ່ເລືອກພໍ່ ລະບົບກຳນົດ ລຸ້ນ = 1 ໂດຍອັດຕະໂນມັດ</p>
             </div>
             <FamilyLinkFields form={form} set={set} allMembers={allMembers} />
 

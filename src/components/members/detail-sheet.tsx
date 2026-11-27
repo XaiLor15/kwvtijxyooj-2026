@@ -248,8 +248,7 @@ export const DetailSheet = ({
             {elderSiblings.length > 0 && (
               <div className="mb-4">
                 <p className="text-xs text-muted-foreground mb-2">
-                  ອ້າຍນ້ອງ{" "}
-                  <span className="text-muted-foreground/70">({elderSiblings.length})</span>
+                  ອ້າຍນ້ອງ <span className="text-muted-foreground/70">({elderSiblings.length})</span>
                 </p>
                 <div className="space-y-2">
                   {elderSiblings.map((s) => (
@@ -286,9 +285,7 @@ export const DetailSheet = ({
               !mother &&
               spouses.length === 0 &&
               elderSiblings.length === 0 &&
-              children.length === 0 && (
-                <p className="text-sm text-muted-foreground">ບໍ່ມີຂໍ້ມູນຄອບຄົວ</p>
-              )}
+              children.length === 0 && <p className="text-sm text-muted-foreground">ບໍ່ມີຂໍ້ມູນຄອບຄົວ</p>}
           </section>
 
           {/* Actions — matching leadership detail panel footer */}

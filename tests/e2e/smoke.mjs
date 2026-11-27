@@ -22,14 +22,7 @@ const PAGES = [
 // Network failures to the backend are not app errors (CI has no Supabase project).
 const IGNORED = /Failed to load resource|ERR_|WebSocket|supabase\.co|net::/;
 // Action labels a visitor must never see.
-const FORBIDDEN = [
-  "ເພີ່ມສະມາຊິກ",
-  "ສ້າງກິດຈະກຳ",
-  "ສ້າງຂ່າວ",
-  "ເພີ່ມຜູ້ອາວຸໂສ",
-  "ເພີ່ມຄະນະນຳ",
-  "ບັນທຶກລາຍຮັບ",
-];
+const FORBIDDEN = ["ເພີ່ມສະມາຊິກ", "ສ້າງກິດຈະກຳ", "ສ້າງຂ່າວ", "ເພີ່ມຜູ້ອາວຸໂສ", "ເພີ່ມຄະນະນຳ", "ບັນທຶກລາຍຮັບ"];
 
 const browser = await chromium.launch();
 const page = await browser.newPage();

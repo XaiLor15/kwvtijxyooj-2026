@@ -24,9 +24,7 @@ export const MemberAvatar = ({
 // ── Status Badge ─────────────────────────────────────────────────────────────
 export const StatusBadge = ({ status }: { status: Member["status"] }) =>
   status === "alive" ? (
-    <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 text-[10px]">
-      ມີຊີວິດ
-    </Badge>
+    <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 text-[10px]">ມີຊີວິດ</Badge>
   ) : (
     <Badge className="bg-muted text-muted-foreground hover:bg-muted text-[10px]">ເສຍຊີວິດ</Badge>
   );
