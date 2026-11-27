@@ -39,3 +39,6 @@ dist-ssr
 
 # npm lockfile (this project uses bun.lock)
 package-lock.json
+
+# Local Supabase settings (copy .env.example to .env)
+.env

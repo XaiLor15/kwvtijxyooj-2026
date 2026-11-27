@@ -12,6 +12,8 @@ psql "$TEST_URL" -v ON_ERROR_STOP=1 -q -f supabase/tests/supabase-stub.sql 2>/de
 for f in $(ls supabase/migrations/*.sql | sort); do
   psql "$TEST_URL" -v ON_ERROR_STOP=1 -q -1 -f "$f" >/dev/null 2>&1 || { echo "migration failed: $f"; psql "$TEST_URL" -v ON_ERROR_STOP=1 -q -1 -f "$f"; exit 1; }
 done
+# Sample rows the tests rely on (never part of the migrations).
+psql "$TEST_URL" -v ON_ERROR_STOP=1 -q -1 -f supabase/seed.sql >/dev/null || { echo "seed failed"; psql "$TEST_URL" -v ON_ERROR_STOP=1 -q -1 -f supabase/seed.sql; exit 1; }
 status=0
 for t in supabase/tests/rls_*.sql; do
   echo "== $t"
