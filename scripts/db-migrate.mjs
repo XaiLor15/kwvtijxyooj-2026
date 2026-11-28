@@ -15,6 +15,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import postgres from "postgres";
+import { parseDbUrl } from "./lib/db-url.mjs";
 
 const args = new Set(process.argv.slice(2));
 const DRY = args.has("--dry-run");
@@ -32,12 +33,27 @@ const files = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
 const versionOf = (f) => f.split("_")[0];
 const nameOf = (f) => f.replace(/^\d+_?/, "").replace(/\.sql$/, "");
 
-const sql = postgres(url, {
+let conn;
+try {
+  conn = parseDbUrl(url);
+} catch (err) {
+  console.error(`[db-migrate] ${err.message}`);
+  process.exit(1);
+}
+// Hosted Supabase (and most clouds) accept TLS; local test servers may not.
+const isLocal = /^(localhost|127\.0\.0\.1|::1)$/.test(conn.host);
+const sql = postgres({
+  host: conn.host,
+  port: conn.port,
+  database: conn.database,
+  username: conn.username,
+  password: conn.password,
   max: 1,
   onnotice: () => {},
-  ssl: /sslmode=(require|verify)/.test(url) ? "require" : undefined,
+  ssl: conn.sslmode === "disable" || (isLocal && !conn.sslmode) ? false : "require",
   connect_timeout: 30,
 });
+console.log(`[db-migrate] connecting to ${conn.host}:${conn.port} as ${conn.username}`);
 
 try {
   // One runner at a time (two deploys starting together).

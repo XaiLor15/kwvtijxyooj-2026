@@ -34,6 +34,7 @@ ENV NODE_ENV=production \
 # one dependency come along for Railway's pre-deploy step (railway.json).
 COPY --from=build --chown=node:node /app/.output ./.output
 COPY --from=build --chown=node:node /app/scripts/db-migrate.mjs ./scripts/db-migrate.mjs
+COPY --from=build --chown=node:node /app/scripts/lib ./scripts/lib
 COPY --from=build --chown=node:node /app/supabase/migrations ./supabase/migrations
 COPY --from=build --chown=node:node /app/node_modules/postgres ./node_modules/postgres
 USER node

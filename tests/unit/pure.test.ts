@@ -205,3 +205,30 @@ describe("birth order (added first = elder)", () => {
     assert.deepEqual(birthOrder(added, [...all, added]), { position: 4, total: 4 });
   });
 });
+
+describe("DATABASE_URL parsing (passwords copied as-is)", () => {
+  it("accepts special characters in the password without URL-encoding", async () => {
+    const { parseDbUrl } = await import("../../scripts/lib/db-url.mjs");
+    const c = parseDbUrl(
+      "postgresql://postgres.abcdxyz:p%ss@w/rd#?x@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres",
+    );
+    assert.equal(c.username, "postgres.abcdxyz");
+    assert.equal(c.password, "p%ss@w/rd#?x");
+    assert.equal(c.host, "aws-0-ap-southeast-1.pooler.supabase.com");
+    assert.equal(c.port, 5432);
+    assert.equal(c.database, "postgres");
+  });
+  it("decodes an already URL-encoded password", async () => {
+    const { parseDbUrl } = await import("../../scripts/lib/db-url.mjs");
+    assert.equal(parseDbUrl("postgres://u:a%40b@h:6543/db?sslmode=require").password, "a@b");
+  });
+  it("explains a leftover [YOUR-PASSWORD] placeholder", async () => {
+    const { parseDbUrl } = await import("../../scripts/lib/db-url.mjs");
+    assert.throws(
+      () =>
+        parseDbUrl("postgresql://postgres.x:[YOUR-PASSWORD]@h.pooler.supabase.com:5432/postgres"),
+      /placeholder/,
+    );
+    assert.throws(() => parseDbUrl("https://example.com"), /not a postgres connection string/);
+  });
+});
