@@ -134,9 +134,9 @@ export function ElderRankRow({
               <b className="font-semibold text-foreground">{elder.grandchildren}</b> ຫຼານ
             </span>
             {(elder.descendants ?? 0) > elder.children + elder.grandchildren && (
-              <span className="inline-flex items-center gap-1" title="ລູກຫຼານທຸກລຸ້ນ">
+              <span className="inline-flex items-center gap-1" title="ລູກຫຼານທຸກ Phaj">
                 <GitBranch className="h-3.5 w-3.5" />
-                <b className="font-semibold text-foreground">{elder.descendants}</b> ທຸກລຸ້ນ
+                <b className="font-semibold text-foreground">{elder.descendants}</b> ທຸກ Phaj
               </span>
             )}
           </div>

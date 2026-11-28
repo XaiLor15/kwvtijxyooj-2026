@@ -22,9 +22,9 @@ export function deriveInitials(name: string): string {
 // ─── Derive elders from MEMBERS (gen 1–3 = ancestors / elders) ────────────────
 
 export const GEN_LABEL: Record<number, string> = {
-  1: "ລຸ້ນທີ 1 (Phaj 1)",
-  2: "ລຸ້ນທີ 2 (Phaj 2)",
-  3: "ລຸ້ນທີ 3 (Phaj 3)",
+  1: "Phaj 1",
+  2: "Phaj 2",
+  3: "Phaj 3",
 };
 
 // Priority/seniority rank for the list view: earlier generation first, and

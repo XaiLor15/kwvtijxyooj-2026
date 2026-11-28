@@ -108,7 +108,7 @@ SUPABASE_URL=https://xxx.supabase.co SUPABASE_SERVICE_ROLE_KEY=... node scripts/
 
 ### ຄວາມສຳພັນຄອບຄົວ
 
-- `members.parent_id` = ພໍ່ (ສາຍຕະກູນ / ລຸ້ນ). ຖານຂໍ້ມູນສ້າງ/ລຶບແຖວ `member_relations` ທີ່ກົງກັນໃຫ້ເອງ.
+- `members.parent_id` = ພໍ່ (ສາຍຕະກູນ / Phaj). ຖານຂໍ້ມູນສ້າງ/ລຶບແຖວ `member_relations` ທີ່ກົງກັນໃຫ້ເອງ.
 - ແມ່ ແລະ ຄູ່ສົມລົດ ເກັບໃນ `member_relations`; ຄູ່ສົມລົດຖືກບັນທຶກທັງສອງທິດອັດຕະໂນມັດ.
 
 ## ການທົດສອບ

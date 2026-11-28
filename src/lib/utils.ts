@@ -44,8 +44,8 @@ export function normalizeProvince(v: string) {
 
 // ── Group (ກຸ່ມ) helpers ────────────────────────────────────────────────────
 // Canonical group names. Any legacy spelling is folded into these two.
-export const BRANCH_GROUP_1 = "Pog Loj (Pog Txauj Tsim)";
-export const BRANCH_GROUP_2 = "Pog Yau (Pog Liag Leej)";
+export const BRANCH_GROUP_1 = "Pog Txauj Tsim";
+export const BRANCH_GROUP_2 = "Pog Liag Leej";
 export const BRANCHES = [BRANCH_GROUP_1, BRANCH_GROUP_2];
 
 export function normalizeBranch(v?: string | null): string {
@@ -54,7 +54,13 @@ export function normalizeBranch(v?: string | null): string {
   const l = s.toLowerCase();
   if (l.includes("txauj") || l.includes("pog loj") || l.includes("ກຸ່ມທີ 1") || l.includes("ກຸ່ມ 1"))
     return BRANCH_GROUP_1;
-  if (l.includes("liag") || l.includes("pog yau") || l.includes("ກຸ່ມທີ 2") || l.includes("ກຸ່ມ 2"))
+  if (
+    l.includes("liag") ||
+    l.includes("liaj") ||
+    l.includes("pog yau") ||
+    l.includes("ກຸ່ມທີ 2") ||
+    l.includes("ກຸ່ມ 2")
+  )
     return BRANCH_GROUP_2;
   return s;
 }

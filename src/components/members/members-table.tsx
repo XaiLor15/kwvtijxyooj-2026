@@ -198,7 +198,7 @@ export function MembersTable({
                 <SortHeader k="name" label="ສະມາຊິກ" />
               </th>
               <th className={th}>
-                <SortHeader k="gen" label="ລຸ້ນ" />
+                <SortHeader k="gen" label="Phaj" />
               </th>
               <th className={th}>
                 <SortHeader k="father" label="ພໍ່" />

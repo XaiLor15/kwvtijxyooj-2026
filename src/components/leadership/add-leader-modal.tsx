@@ -61,7 +61,7 @@ export function AddLeaderModal({
       position: form.position.trim(),
       department: form.department.trim(),
       personType: "leadership",
-      generation: `ລຸ້ນທີ ${member.gen} (Phaj ${member.gen})`,
+      generation: `Phaj ${member.gen}`,
       branch: member.branch,
       lineage: member.branch,
       status: form.status,
@@ -126,8 +126,8 @@ export function AddLeaderModal({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <label className="text-sm space-y-1">
-                  <span className="text-xs text-muted-foreground">ລຸ້ນ</span>
-                  <input className={inputCls} value={`ລຸ້ນ ${member.gen}`} readOnly disabled />
+                  <span className="text-xs text-muted-foreground">Phaj</span>
+                  <input className={inputCls} value={`Phaj ${member.gen}`} readOnly disabled />
                 </label>
                 <label className="text-sm space-y-1">
                   <span className="text-xs text-muted-foreground">ເບີໂທ</span>

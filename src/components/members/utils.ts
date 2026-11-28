@@ -13,7 +13,7 @@ export function buildMemberStats(list: readonly Member[]) {
   const generations = new Set(list.map((m) => m.gen)).size;
   return [
     { label: "ສະມາຊິກທັງໝົດ", value: total, hint: `${families} ກຸ່ມ`, Icon: Users },
-    { label: "ຈຳນວນຄອບຄົວ", value: families, hint: `${generations} ລຸ້ນ`, Icon: Network },
+    { label: "ຈຳນວນຄອບຄົວ", value: families, hint: `${generations} Phaj`, Icon: Network },
     { label: "ຜູ້ຊາຍ", value: males, hint: "ຄົນ", Icon: User },
     { label: "ຜູ້ຍິງ", value: females, hint: "ຄົນ", Icon: User },
     { label: "ຜູ້ມີຊີວິດ", value: alive, hint: "ຄົນ", Icon: UserCheck },
@@ -22,14 +22,14 @@ export function buildMemberStats(list: readonly Member[]) {
 }
 // ── Helpers ──────────────────────────────────────────────────────────────────
 export const GEN_NAMES: Record<number, string> = {
-  1: "ລຸ້ນທີ 1 (Phaj 1)",
-  2: "ລຸ້ນທີ 2 (Phaj 2)",
-  3: "ລຸ້ນທີ 3 (Phaj 3)",
-  4: "ລຸ້ນທີ 4 (Phaj 4)",
-  5: "ລຸ້ນທີ 5 (Phaj 5)",
-  6: "ລຸ້ນທີ 6 (Phaj 6)",
+  1: "Phaj 1",
+  2: "Phaj 2",
+  3: "Phaj 3",
+  4: "Phaj 4",
+  5: "Phaj 5",
+  6: "Phaj 6",
 };
-export const genLabel = (g: number) => GEN_NAMES[g] ?? `ລຸ້ນທີ ${g} (Phaj ${g})`;
+export const genLabel = (g: number) => GEN_NAMES[g] ?? `Phaj ${g}`;
 
 export const AVATAR_COLORS = [
   "bg-emerald-700",

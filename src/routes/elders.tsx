@@ -99,7 +99,7 @@ function EldersPage() {
         name: r.name,
         memberId: r.memberId,
         lineage: textOf(r.lineage) || r.branch || "",
-        generation: textOf(r.generation) || (m ? `ລຸ້ນທີ ${m.gen}` : ""),
+        generation: textOf(r.generation) || (m ? `Phaj ${m.gen}` : ""),
         province: textOf(r.province) || m?.province || "",
         age: m?.age || r.age,
         status,
@@ -147,7 +147,7 @@ function EldersPage() {
       ຊື່: e.name,
       ອາຍຸ: e.age ?? "",
       ບົດບາດ: e.position || e.role || "",
-      ລຸ້ນ: e.generation,
+      Phaj: e.generation,
       ສາຍຕະກູນ: e.lineage,
       ສະຖານະ: e.status === "deceased" ? "ລ່ວງລັບ" : e.status === "advisor" ? "ທີ່ປຶກສາ" : "ມີຊີວິດ",
     }));
@@ -220,7 +220,7 @@ function EldersPage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="ຄົ້ນຫາຊື່, ບົດບາດ, ລຸ້ນ, ບ້ານ..."
+              placeholder="ຄົ້ນຫາຊື່, ບົດບາດ, Phaj, ບ້ານ..."
               aria-label="ຄົ້ນຫາຜູ້ອາວຸໂສ"
               className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-border bg-muted text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
@@ -259,7 +259,7 @@ function EldersPage() {
         {/* Tabs */}
         <div className="flex gap-1 bg-muted p-1 rounded-xl w-fit">
           {[
-            { key: "grid", label: "ລາຍຊື່ຕາມລຸ້ນ", Icon: Users },
+            { key: "grid", label: "ລາຍຊື່ຕາມ Phaj", Icon: Users },
             { key: "cultural", label: "ຕາມບົດບາດ", Icon: Landmark },
           ].map((tab) => (
             <button

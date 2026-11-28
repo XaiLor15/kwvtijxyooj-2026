@@ -116,7 +116,7 @@ function MembersPage() {
       ຊື່ຫຼິ້ນ: m.nickname,
       ເພດ: m.gender === "F" ? "ຍິງ" : "ຊາຍ",
       ອາຍຸ: m.age || "",
-      ລຸ້ນ: m.gen,
+      Phaj: m.gen,
       ກຸ່ມ: m.branch,
       ບົດບາດ: m.role,
       ບ້ານ: m.village,
@@ -329,7 +329,7 @@ function MembersPage() {
           <CardContent className="p-4 flex flex-wrap gap-3 items-end">
             <div className="flex flex-col gap-1.5 min-w-[120px]">
               <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">
-                ລຸ້ນ
+                Phaj
               </label>
               <Select value={filterGen} onValueChange={setFilterGen}>
                 <SelectTrigger className="h-8 text-xs">
@@ -338,12 +338,12 @@ function MembersPage() {
                 <SelectContent>
                   {[
                     ["all", "ທັງໝົດ"],
-                    ["1", "ລຸ້ນທີ 1 (Phaj 1)"],
-                    ["2", "ລຸ້ນທີ 2 (Phaj 2)"],
-                    ["3", "ລຸ້ນທີ 3 (Phaj 3)"],
-                    ["4", "ລຸ້ນທີ 4 (Phaj 4)"],
-                    ["5", "ລຸ້ນທີ 5 (Phaj 5)"],
-                    ["6", "ລຸ້ນທີ 6 (Phaj 6)"],
+                    ["1", "Phaj 1"],
+                    ["2", "Phaj 2"],
+                    ["3", "Phaj 3"],
+                    ["4", "Phaj 4"],
+                    ["5", "Phaj 5"],
+                    ["6", "Phaj 6"],
                   ].map(([v, l]) => (
                     <SelectItem key={v} value={v} className="text-xs">
                       {l}

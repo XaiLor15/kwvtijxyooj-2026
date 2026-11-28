@@ -474,9 +474,9 @@ function DashboardPage() {
       to: "/elders",
     },
     {
-      label: "ຈຳນວນລຸ້ນ",
+      label: "ຈຳນວນ Phaj",
       value: String(totalGens),
-      growth: latestGen ? `ລຸ້ນລ່າສຸດ: ລຸ້ນທີ ${latestGen} (Phaj ${latestGen})` : `${totalBranches} ກຸ່ມ`,
+      growth: latestGen ? `Phaj ລ່າສຸດ: Phaj ${latestGen}` : `${totalBranches} ກຸ່ມ`,
       icon: "tree",
       colorClass: "text-primary",
       bgClass: "bg-primary/8",
@@ -509,7 +509,7 @@ function DashboardPage() {
     .map((m) => ({
       id: m.id,
       name: m.name,
-      gen: `ລຸ້ນທີ ${m.gen} (Phaj ${m.gen})`,
+      gen: `Phaj ${m.gen}`,
       role: m.role,
       initials: deriveInitials(m.name),
       roleColor: roleColorFor(m.role),
@@ -1017,7 +1017,7 @@ function DashboardPage() {
           <PortalSection title="ສະຖິຕິຕະກູນ" to="/members" linkLabel="ສະມາຊິກທັງໝົດ">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
               <div>
-                <p className="mb-3 text-xs font-semibold text-muted-foreground">ສະມາຊິກຕາມລຸ້ນ</p>
+                <p className="mb-3 text-xs font-semibold text-muted-foreground">ສະມາຊິກຕາມ Phaj</p>
                 <BarChart data={monthData} />
               </div>
               <div className="space-y-6">

@@ -275,7 +275,7 @@ export const AddMemberModal = ({
                 </p>
               ) : (
                 <p className="text-xs text-muted-foreground">
-                  ຖ້າບໍ່ເລືອກພໍ່ ລະບົບກຳນົດ ລຸ້ນ = 1 ໂດຍອັດຕະໂນມັດ
+                  ຖ້າບໍ່ເລືອກພໍ່ ລະບົບກຳນົດ Phaj = 1 ໂດຍອັດຕະໂນມັດ
                 </p>
               )}
             </div>
@@ -283,9 +283,9 @@ export const AddMemberModal = ({
 
             <label className="text-sm space-y-1">
               <span className="font-medium text-foreground">
-                ລຸ້ນ <span className="text-xs text-muted-foreground">(ຄຳນວນອັດຕະໂນມັດ)</span>
+                Phaj <span className="text-xs text-muted-foreground">(ຄຳນວນອັດຕະໂນມັດ)</span>
               </span>
-              <input className={INPUT_CLS} value={`ລຸ້ນ ${computedGen}`} readOnly disabled />
+              <input className={INPUT_CLS} value={`Phaj ${computedGen}`} readOnly disabled />
             </label>
 
             <label className="text-sm space-y-1">
@@ -557,8 +557,8 @@ export function EditMemberModal({
             </div>
             <FamilyLinkFields form={form} set={set} allMembers={allMembers} selfId={member.id} />
             <label className="text-sm space-y-1">
-              <span className="font-medium text-foreground">ລຸ້ນ</span>
-              <input className={INPUT_CLS} value={`ລຸ້ນ ${computedGen}`} readOnly disabled />
+              <span className="font-medium text-foreground">Phaj</span>
+              <input className={INPUT_CLS} value={`Phaj ${computedGen}`} readOnly disabled />
             </label>
             <label className="text-sm space-y-1">
               <span className="font-medium text-foreground">ກຸ່ມ</span>

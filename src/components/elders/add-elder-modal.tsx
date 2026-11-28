@@ -57,7 +57,7 @@ export function AddElderModal({
         form.status !== "deceased" && birthYear ? new Date().getFullYear() - birthYear : undefined,
       birthYear,
       deathYear: undefined,
-      generation: GEN_LABEL[member.gen] || `ລຸ້ນທີ ${member.gen}`,
+      generation: GEN_LABEL[member.gen] || `Phaj ${member.gen}`,
       lineage: member.branch,
       gender: member.gender === "F" ? "female" : "male",
       status: form.status,
@@ -149,8 +149,8 @@ export function AddElderModal({
                   <input className={inputCls} value={member.birthdate || "-"} readOnly disabled />
                 </label>
                 <label className="text-sm space-y-1">
-                  <span className="text-xs text-muted-foreground">ລຸ້ນ</span>
-                  <input className={inputCls} value={`ລຸ້ນ ${member.gen}`} readOnly disabled />
+                  <span className="text-xs text-muted-foreground">Phaj</span>
+                  <input className={inputCls} value={`Phaj ${member.gen}`} readOnly disabled />
                 </label>
                 <label className="text-sm space-y-1">
                   <span className="text-xs text-muted-foreground">ເບີໂທ</span>
