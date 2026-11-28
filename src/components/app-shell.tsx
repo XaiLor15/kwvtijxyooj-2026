@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { memberCodes, searchList } from "@/lib/search";
+import { useNews } from "@/lib/news-store";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
@@ -20,7 +22,6 @@ import { Link } from "@tanstack/react-router";
 import { LogIn, LogOut, ShieldCheck, User } from "lucide-react";
 import {
   CommandDialog,
-  CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -87,41 +88,101 @@ function GlobalSearch({
     { label: "ຕິດຕາມການບໍລິຈາກ", to: "/donation-tracking", icon: Wallet },
   ];
   const members = useMembers();
-  const matched = q
-    ? members
-        .filter((m) =>
-          `${m.name} ${m.nickname ?? ""} ${m.role ?? ""}`.toLowerCase().includes(q.toLowerCase()),
-        )
-        .slice(0, 8)
+  const events = useEvents();
+  const news = useNews();
+  const searching = q.trim().length > 0;
+  const nameById = useMemo(() => new Map(members.map((m) => [m.id, m.name])), [members]);
+  const shownPages = searching ? searchList(pages, q, (p) => [p.label, p.to]) : pages;
+  const matched = searching
+    ? searchList(members, q, (m) => [
+        m.name,
+        m.nickname,
+        m.role,
+        m.village,
+        `phaj ${m.gen}`,
+        ...memberCodes(m.id),
+      ]).slice(0, 8)
+    : [];
+  const matchedEvents = searching
+    ? searchList(events, q, (e) => [e.title, e.location, e.category, e.date]).slice(0, 5)
+    : [];
+  const matchedNews = searching
+    ? searchList(news, q, (n) => [n.title, n.author, n.category, ...(n.tags || [])]).slice(0, 5)
     : [];
 
   const go = (to: string, search?: Record<string, unknown>) => {
     onOpenChange(false);
+    setQ("");
     navigate({ to, search } as never);
   };
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="ຄົ້ນຫາສະມາຊິກ, ກິດຈະກຳ, ໜ້າ..." value={q} onValueChange={setQ} />
+    <CommandDialog open={open} onOpenChange={onOpenChange} shouldFilter={false}>
+      <CommandInput placeholder="ຄົ້ນຫາສະມາຊິກ, ກິດຈະກຳ, ຂ່າວ, ໜ້າ..." value={q} onValueChange={setQ} />
       <CommandList>
-        <CommandEmpty>ບໍ່ພົບຜົນລັບ.</CommandEmpty>
-        <CommandGroup heading="ໜ້າ">
-          {pages.map((p) => (
-            <CommandItem key={p.to} onSelect={() => go(p.to)}>
-              <p.icon className="mr-2 h-4 w-4" />
-              {p.label}
-            </CommandItem>
-          ))}
-        </CommandGroup>
+        {searching &&
+          shownPages.length + matched.length + matchedEvents.length + matchedNews.length === 0 && (
+            <div className="py-6 text-center text-sm text-muted-foreground">
+              ບໍ່ພົບ “{q.trim()}” — ລອງພິມສັ້ນລົງ ຫຼື ບາງສ່ວນຂອງຊື່
+            </div>
+          )}
         {matched.length > 0 && (
+          <CommandGroup heading="ສະມາຊິກ">
+            {matched.map((m) => (
+              <CommandItem
+                key={m.id}
+                value={`member-${m.id}`}
+                onSelect={() => go("/members", { member: m.id })}
+              >
+                <Users className="mr-2 h-4 w-4 text-primary" />
+                <span className="font-medium">{m.name}</span>
+                <span className="ml-2 truncate text-xs text-muted-foreground">
+                  Phaj {m.gen}
+                  {m.parent != null && nameById.get(m.parent)
+                    ? ` · ລູກ ${nameById.get(m.parent)}`
+                    : ""}
+                </span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        )}
+        {matchedEvents.length > 0 && (
+          <CommandGroup heading="ກິດຈະກຳ">
+            {matchedEvents.map((e) => (
+              <CommandItem
+                key={e.id}
+                value={`event-${e.id}`}
+                onSelect={() => go("/activities", { q: e.title })}
+              >
+                <Calendar className="mr-2 h-4 w-4 text-primary" />
+                <span className="truncate font-medium">{e.title}</span>
+                <span className="ml-2 shrink-0 text-xs text-muted-foreground">{e.date}</span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        )}
+        {matchedNews.length > 0 && (
+          <CommandGroup heading="ຂ່າວສານ">
+            {matchedNews.map((n) => (
+              <CommandItem
+                key={n.id}
+                value={`news-${n.id}`}
+                onSelect={() => go("/news", { id: n.id })}
+              >
+                <Bell className="mr-2 h-4 w-4 text-primary" />
+                <span className="truncate font-medium">{n.title}</span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        )}
+        {shownPages.length > 0 && (
           <>
-            <CommandSeparator />
-            <CommandGroup heading="ສະມາຊິກ">
-              {matched.map((m) => (
-                <CommandItem key={m.id} onSelect={() => go("/members", { member: m.id })}>
-                  <Users className="mr-2 h-4 w-4 text-primary" />
-                  <span className="font-medium">{m.name}</span>
-                  <span className="ml-2 text-xs text-muted-foreground">{m.role}</span>
+            {searching && <CommandSeparator />}
+            <CommandGroup heading="ໜ້າ">
+              {shownPages.map((p) => (
+                <CommandItem key={p.to} value={`page-${p.to}`} onSelect={() => go(p.to)}>
+                  <p.icon className="mr-2 h-4 w-4" />
+                  {p.label}
                 </CommandItem>
               ))}
             </CommandGroup>

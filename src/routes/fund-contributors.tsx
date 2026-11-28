@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { useMemo, useState } from "react";
 import {
@@ -225,11 +226,18 @@ function FundContributorsPage() {
       if (district !== ALL && r.member?.district !== district) return false;
       if (status !== ALL && r.status !== status) return false;
       if (q) {
-        const hay = [r.member?.name, r.member?.nickname, code(r.memberId), r.member?.village]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (
+          !matchesSearchTokens(
+            q,
+            r.member?.name,
+            r.member?.nickname,
+            r.member?.village,
+            r.member?.phone,
+            code(r.memberId),
+            ...memberCodes(r.memberId),
+          )
+        )
+          return false;
       }
       return true;
     });

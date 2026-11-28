@@ -13,6 +13,7 @@ import {
 import { newId } from "@/lib/ids";
 import { buildNotifications, daysUntilBirthday } from "@/lib/notifications";
 import { readSource } from "@/lib/public-read";
+import { matchesSearchTokens, searchList, searchScore } from "@/lib/search";
 import { ageFromBirthdate } from "@/lib/utils";
 
 describe("permissions (must match RLS)", () => {
@@ -230,5 +231,34 @@ describe("DATABASE_URL parsing (passwords copied as-is)", () => {
       /placeholder/,
     );
     assert.throws(() => parseDbUrl("https://example.com"), /not a postgres connection string/);
+  });
+});
+
+describe("search", () => {
+  it("ignores case, spaces, punctuation and word order", () => {
+    assert.ok(matchesSearchTokens("  zeb   NKAJ ", "Nkaj Zeb"));
+    assert.ok(matchesSearchTokens("nkaj-zeb", "Nkaj Zeb"));
+    assert.ok(!matchesSearchTokens("nkaj vam", "Nkaj Zeb"));
+  });
+  it("forgives Hmong tone letters and Lao marks", () => {
+    assert.ok(matchesSearchTokens("nkag", "Nkaj Zeb"));
+    assert.ok(matchesSearchTokens("txoo kua", "Txoos Kuam"));
+    assert.ok(matchesSearchTokens("ສມ", "ສົມ"));
+  });
+  it("matches member codes with or without zeros, and Lao digits", () => {
+    assert.ok(matchesSearchTokens("m12", "x", "m0012"));
+    assert.ok(matchesSearchTokens("M0012", "x", "m0012"));
+    assert.ok(matchesSearchTokens("໑໒", "x", "12"));
+  });
+  it("ranks name matches first", () => {
+    const rows = [
+      { name: "Vam Yob", village: "Nkaj" },
+      { name: "Tsav Nkaj" },
+      { name: "Nkaj Zeb" },
+      { name: "Nkaj" },
+    ];
+    const out = searchList(rows, "nkaj", (r) => [r.name, r.village]).map((r) => r.name);
+    assert.deepEqual(out, ["Nkaj", "Nkaj Zeb", "Tsav Nkaj", "Vam Yob"]);
+    assert.ok(searchScore("nkaj", "Nkaj") > searchScore("nkag", "Nkaj"));
   });
 });

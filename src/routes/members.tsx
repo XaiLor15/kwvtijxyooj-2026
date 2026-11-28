@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { memberCodes, searchList } from "@/lib/search";
 import { BackToHomeButton } from "@/components/enterprise/back-to-home-button";
 import { EmptyState, MemberAvatar } from "@/components/members/badges";
 import { DetailSheet } from "@/components/members/detail-sheet";
@@ -143,8 +144,7 @@ function MembersPage() {
         m.province,
         m.phone,
         m.branch,
-        `m${String(m.id).padStart(4, "0")}`,
-        String(m.id),
+        ...memberCodes(m.id),
       )
     ) {
       return false;
@@ -155,20 +155,15 @@ function MembersPage() {
     return matchGen && matchGender && matchStatus;
   });
 
+  const nameById = new Map(members.map((m) => [m.id, m.name]));
   // Quick-pick suggestions for the search box (top 8 matches)
   const suggestions = search.trim()
-    ? members
-        .filter((m) =>
-          matchesSearchTokens(
-            search,
-            m.name,
-            m.nickname,
-            m.village,
-            `m${String(m.id).padStart(4, "0")}`,
-            String(m.id),
-          ),
-        )
-        .slice(0, 8)
+    ? searchList(members, search, (m) => [
+        m.name,
+        m.nickname,
+        m.village,
+        ...memberCodes(m.id),
+      ]).slice(0, 8)
     : [];
 
   // Tree-view search sets: matches + ancestor paths
@@ -282,7 +277,10 @@ function MembersPage() {
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium truncate">{m.name}</p>
                     <p className="text-[11px] text-muted-foreground truncate">
-                      M{String(m.id).padStart(4, "0")}
+                      M{String(m.id).padStart(4, "0")} · Phaj {m.gen}
+                      {m.parent != null && nameById.get(m.parent)
+                        ? ` · ລູກ ${nameById.get(m.parent)}`
+                        : ""}
                       {m.village ? ` · ບ້ານ${m.village}` : ""}
                       {m.nickname ? ` · ${m.nickname}` : ""}
                     </p>

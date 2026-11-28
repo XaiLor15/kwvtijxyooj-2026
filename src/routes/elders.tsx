@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { SearchInput } from "@/components/search-input";
+import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { AddElderModal } from "@/components/elders/add-elder-modal";
 import { DetailPanel } from "@/components/elders/detail-panel";
@@ -30,17 +32,7 @@ import { useMembers } from "@/lib/members-data";
 import { usePermissions } from "@/lib/permissions";
 import { stringList, textOf } from "@/lib/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import {
-  Flame,
-  HeartPulse,
-  Landmark,
-  Medal,
-  Search,
-  TreePine,
-  UserPlus,
-  Users,
-  X,
-} from "lucide-react";
+import { Flame, HeartPulse, Landmark, Medal, TreePine, UserPlus, Users, X } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/elders")({
@@ -155,15 +147,15 @@ function EldersPage() {
   };
 
   const filtered = elders.filter((e) => {
-    const q = search.trim().toLowerCase();
-    const matchSearch =
-      !q ||
-      (e.name || "").toLowerCase().includes(q) ||
-      (e.generation || "").toLowerCase().includes(q) ||
-      (e.lineage || "").toLowerCase().includes(q) ||
-      (e.province || "").toLowerCase().includes(q) ||
-      (e.village || "").toLowerCase().includes(q) ||
-      (e.role || "").toLowerCase().includes(q);
+    const matchSearch = matchesSearchTokens(
+      search,
+      e.name,
+      e.role,
+      e.generation,
+      e.lineage,
+      e.village,
+      e.province,
+    );
     const matchStatus = filterStatus === "all" || e.status === filterStatus;
     return matchSearch && matchStatus && e.active !== false;
   });
@@ -215,16 +207,13 @@ function EldersPage() {
 
         {/* Search & Filter */}
         <div className="rounded-xl border bg-card shadow-sm p-4 flex flex-wrap gap-3 items-center">
-          <div className="relative flex-1 min-w-[200px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="ຄົ້ນຫາຊື່, ບົດບາດ, Phaj, ບ້ານ..."
-              aria-label="ຄົ້ນຫາຜູ້ອາວຸໂສ"
-              className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-border bg-muted text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
-          </div>
+          <SearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="ຄົ້ນຫາຊື່, ບົດບາດ, Phaj, ບ້ານ..."
+            aria-label="ຄົ້ນຫາຜູ້ອາວຸໂສ"
+            className="flex-1 min-w-[200px]"
+          />
           <div className="flex flex-wrap gap-2">
             {[
               { key: "all", label: "ທັງໝົດ" },

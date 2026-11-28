@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { commandFilter } from "@/lib/search";
 import { Check, ChevronsUpDown, CalendarDays, Plus, CircleDot } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -82,9 +83,7 @@ export function EventCombobox({
       </PopoverTrigger>
       <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
         {hasEvents ? (
-          <Command
-            filter={(val, search) => (val.toLowerCase().includes(search.toLowerCase()) ? 1 : 0)}
-          >
+          <Command filter={commandFilter}>
             <CommandInput placeholder="ຄົ້ນຫາກິດຈະກຳ..." className="text-sm" />
             <CommandList>
               <CommandEmpty>
@@ -96,7 +95,8 @@ export function EventCombobox({
                 {events.map((ev) => (
                   <CommandItem
                     key={ev.id}
-                    value={`${ev.title} ${ev.category} ${ev.date}`}
+                    value={`${ev.title} ${ev.date} #${ev.id}`}
+                    keywords={[ev.category || "", ev.location || ""]}
                     onSelect={() => {
                       onChange?.(ev.id);
                       setOpen(false);

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { SearchInput } from "@/components/search-input";
+import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { EventCard } from "@/components/activities/event-card";
 import { EventDetailModal } from "@/components/activities/event-detail-modal";
@@ -39,15 +41,15 @@ import {
   List,
   MapPin,
   Plus,
-  Search,
   Users,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/activities")({
-  validateSearch: (search: Record<string, unknown>): { action?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { action?: string; q?: string } => ({
     action: typeof search.action === "string" ? search.action : undefined,
+    q: typeof search.q === "string" ? search.q : undefined,
   }),
   head: () => ({
     meta: [
@@ -64,14 +66,18 @@ export const Route = createFileRoute("/activities")({
 
 // ── Main Component ──────────────────────────────────────────────────────────
 function ActivitiesPage() {
-  const { action: actionParam } = Route.useSearch();
+  const { action: actionParam, q: qParam } = Route.useSearch();
   const navigate = useNavigate();
   const events = useEvents();
   const allTxns = useTransactions();
   const allParticipants = useAllParticipants();
   const [statusFilter, setStatusFilter] = useState<"all" | "upcoming" | "past">("all");
   const [catFilter, setCatFilter] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(qParam ?? "");
+  // Opened from the global search: show that event.
+  useEffect(() => {
+    if (qParam != null) setSearch(qParam);
+  }, [qParam]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [showAdd, setShowAdd] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
@@ -199,12 +205,7 @@ function ActivitiesPage() {
   const q = search.trim().toLowerCase().replace(/\s+/g, " ");
   const withStatus = events.map((e) => ({ ev: e, status: getEventStatus(e) }));
   const matchesSearch = (e: (typeof events)[number]) =>
-    !q ||
-    [e.title, e.location, e.organizer, e.category, e.description]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase()
-      .includes(q);
+    matchesSearchTokens(q, e.title, e.location, e.organizer, e.category, e.date, e.description);
   const filtered = withStatus.filter(
     ({ ev, status }) =>
       (statusFilter === "all" || status === statusFilter) &&
@@ -437,16 +438,13 @@ function ActivitiesPage() {
       {/* ── Toolbar ── */}
       <div className="space-y-3 rounded-xl border bg-card p-3 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="relative min-w-[180px] flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              className="w-full rounded-lg border border-border bg-background py-2 pl-9 pr-3 text-sm transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-              placeholder="ຄົ້ນຫາຊື່, ສະຖານທີ່, ຜູ້ຈັດ..."
-              aria-label="ຄົ້ນຫາກິດຈະກຳ"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
+          <SearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="ຄົ້ນຫາຊື່, ສະຖານທີ່, ຜູ້ຈັດ..."
+            aria-label="ຄົ້ນຫາກິດຈະກຳ"
+            className="min-w-[180px] flex-1"
+          />
           <div className="flex overflow-hidden rounded-lg border" role="group" aria-label="ສະຖານະ">
             {(
               [

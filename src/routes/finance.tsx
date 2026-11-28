@@ -16,6 +16,8 @@ export const Route = createFileRoute("/finance")({
   component: FinancePage,
 });
 
+import { SearchInput } from "@/components/search-input";
+import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { useState, useEffect } from "react";
 
@@ -26,7 +28,6 @@ import {
   CalendarDays,
   Users,
   Gem,
-  Search,
   Plus,
   Eye,
   Pencil,
@@ -477,11 +478,18 @@ function FinancePage() {
   const formEventTotals = form.eventId ? eventTotals(storeTxns, form.eventId) : null;
 
   const filteredTxn = allTransactions.filter((t) => {
-    const matchSearch =
-      search === "" ||
-      (t.contributor || "").toLowerCase().includes(search.toLowerCase()) ||
-      (t.event || "").toLowerCase().includes(search.toLowerCase()) ||
-      t.id.toLowerCase().includes(search.toLowerCase());
+    const matchSearch = matchesSearchTokens(
+      search,
+      t.contributor,
+      t.event,
+      t.note,
+      t.category,
+      t.method,
+      t.date,
+      t.id,
+      Math.abs(t.amount),
+      ...(t.memberId ? memberCodes(t.memberId) : []),
+    );
     const matchFilter =
       activeFilter === "ທັງໝົດ" ||
       (activeFilter === "ລາຍຮັບ" && t.amount > 0) ||
@@ -821,15 +829,12 @@ function FinancePage() {
       <Card className="rounded-xl border bg-card shadow-sm">
         <CardContent className="p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-wrap">
-            <div className="relative w-full sm:w-56">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="ຄົ້ນຫາລາຍການ..."
-                className="pl-8 text-sm h-9"
-              />
-            </div>
+            <SearchInput
+              value={search}
+              onChange={setSearch}
+              placeholder="ຄົ້ນຫາລາຍການ..."
+              className="w-full sm:w-56"
+            />
             <div className="flex flex-wrap gap-1.5 flex-1">
               {filters.map((f) => (
                 <button

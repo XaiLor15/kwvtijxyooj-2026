@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { SearchInput } from "@/components/search-input";
+import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { BackToHomeButton } from "@/components/enterprise/back-to-home-button";
 import { ConfirmDialog } from "@/components/enterprise/confirm-dialog";
@@ -118,13 +120,7 @@ function LeadershipPage() {
   };
 
   const filtered = leaders.filter((l) => {
-    const q = search.trim().toLowerCase();
-    const matchSearch =
-      !q ||
-      (l.name || "").toLowerCase().includes(q) ||
-      (l.position || "").toLowerCase().includes(q) ||
-      (l.department || "").toLowerCase().includes(q) ||
-      (l.lineage || "").toLowerCase().includes(q);
+    const matchSearch = matchesSearchTokens(search, l.name, l.position, l.department, l.lineage);
     const matchStatus = filterStatus === "all" || l.status === filterStatus;
     const matchActive = showInactive || l.active !== false;
     return matchSearch && matchStatus && matchActive;
@@ -191,16 +187,13 @@ function LeadershipPage() {
 
         {/* Search & Filter */}
         <div className="rounded-xl border bg-card shadow-sm p-4 flex flex-wrap gap-3 items-center">
-          <div className="flex-1 min-w-[200px] relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="ຄົ້ນຫາຊື່, ຕຳແໜ່ງ, ພາກສ່ວນ, ສາຍ..."
-              aria-label="ຄົ້ນຫາຄະນະນຳ"
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
-          </div>
+          <SearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="ຄົ້ນຫາຊື່, ຕຳແໜ່ງ, ພາກສ່ວນ, ສາຍ..."
+            aria-label="ຄົ້ນຫາຄະນະນຳ"
+            className="flex-1 min-w-[200px]"
+          />
           <div className="flex gap-1.5 flex-wrap">
             {(["all", "active", "advisor", "former"] as const).map((s) => (
               <button

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { commandFilter } from "@/lib/search";
 import { Check, ChevronsUpDown, UserPlus, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -29,6 +30,9 @@ export function MemberCombobox({
   const [open, setOpen] = useState(false);
   const members = useMembers();
   const available = members.filter((m) => !excludeIds.includes(m.id));
+  const nameById = new Map(members.map((m) => [m.id, m.name]));
+  const fatherOf = (m: (typeof members)[number]) =>
+    m.parent != null ? nameById.get(m.parent) : undefined;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -42,9 +46,7 @@ export function MemberCombobox({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[280px] p-0" align="end">
-        <Command
-          filter={(val, search) => (val.toLowerCase().includes(search.toLowerCase()) ? 1 : 0)}
-        >
+        <Command filter={commandFilter}>
           <CommandInput placeholder="ຄົ້ນຫາສະມາຊິກ..." className="text-sm" />
           <CommandList>
             <CommandEmpty>
@@ -56,7 +58,8 @@ export function MemberCombobox({
               {available.map((m) => (
                 <CommandItem
                   key={m.id}
-                  value={`${m.name} ${m.nickname} ${m.branch}`}
+                  value={`${m.name} ${m.nickname || ""} m${String(m.id).padStart(4, "0")}`}
+                  keywords={[m.branch || "", m.role || "", `phaj ${m.gen}`, fatherOf(m) || ""]}
                   onSelect={() => {
                     onSelect?.(m.id);
                     setOpen(false);
@@ -69,7 +72,9 @@ export function MemberCombobox({
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm font-medium text-foreground">{m.name}</span>
                     <span className="truncate text-[11px] text-muted-foreground">
-                      {m.branch} · {m.role}
+                      Phaj {m.gen}
+                      {fatherOf(m) ? ` · ລູກ ${fatherOf(m)}` : ""}
+                      {m.branch ? ` · ${m.branch}` : ""}
                     </span>
                   </div>
                 </CommandItem>

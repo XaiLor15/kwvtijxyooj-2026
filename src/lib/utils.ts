@@ -5,23 +5,8 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-// ── Lao-friendly search normalization ─────────────────────────────────────────
-// Strips Lao tone marks & combining vowels so "ສົມ" matches "ສົ່ມ", lowercase,
-// collapses whitespace. Makes member search forgiving of tone/vowel typing.
-export function normalizeSearchText(v?: string | null): string {
-  return (v ?? "").toLowerCase().replace(/[ັິີຶືຸູົຼ່້໊໋໌ໍ຺]/g, "").replace(/\s+/g, " ").trim();
-}
-
-// All whitespace-separated tokens must be found somewhere in the haystack.
-export function matchesSearchTokens(
-  query: string,
-  ...fields: Array<string | null | undefined>
-): boolean {
-  const tokens = normalizeSearchText(query).split(" ").filter(Boolean);
-  if (tokens.length === 0) return true;
-  const hay = normalizeSearchText(fields.filter(Boolean).join(" "));
-  return tokens.every((t) => hay.includes(t));
-}
+// Search helpers live in "@/lib/search"; re-exported for older imports.
+export { normalizeSearchText, matchesSearchTokens } from "@/lib/search";
 
 // ── Address helpers ─────────────────────────────────────────────────────────
 // Users only type the bare names (e.g. "ໂນນສະຫວ່າງ"). The system prepends

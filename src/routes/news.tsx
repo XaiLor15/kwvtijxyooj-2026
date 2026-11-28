@@ -16,6 +16,8 @@ export const Route = createFileRoute("/news")({
   component: NewsPage,
 });
 
+import { SearchInput } from "@/components/search-input";
+import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { siteUrl } from "@/lib/site-url";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { useState, useRef, useEffect } from "react";
@@ -33,7 +35,6 @@ import {
   Wallet,
   Flame,
   Heart,
-  Search,
   Plus,
   ArrowRight,
   X,
@@ -448,11 +449,17 @@ function NewsPage() {
     .filter((n) => {
       const matchCat = activeCategory === "ທັງໝົດ" || n.category === activeCategory;
       if (!q) return matchCat;
-      const hay = [n.title, n.summary, n.author, n.category, ...(n.tags || [])]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      return matchCat && hay.includes(q);
+      return (
+        matchCat &&
+        matchesSearchTokens(
+          q.replace(/#/g, " "),
+          n.title,
+          n.summary,
+          n.author,
+          n.category,
+          ...(n.tags || []),
+        )
+      );
     })
 
     .sort((a, b) => {
@@ -663,16 +670,13 @@ function NewsPage() {
       {/* ── Toolbar ── */}
       <div className="rounded-xl border bg-card p-3 md:p-4 flex flex-col gap-3">
         <div className="flex gap-2 items-center">
-          <div className="relative flex-1 max-w-xs">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="ຄົ້ນຫາຫົວຂໍ້, ຜູ້ຂຽນ, #ແທັກ..."
-              aria-label="ຄົ້ນຫາຂ່າວ"
-              className="pl-8 h-9 text-sm"
-            />
-          </div>
+          <SearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="ຄົ້ນຫາຫົວຂໍ້, ຜູ້ຂຽນ, #ແທັກ..."
+            aria-label="ຄົ້ນຫາຂ່າວ"
+            className="flex-1 max-w-xs"
+          />
           <div className="flex gap-1 ml-auto">
             {(
               [

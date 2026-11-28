@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SearchInput } from "@/components/search-input";
+import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { RefreshCw, ShieldCheck } from "lucide-react";
@@ -8,7 +10,6 @@ import { usePermissions } from "@/lib/permissions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -71,10 +72,7 @@ function AdminPage() {
   };
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const list = q
-      ? users.filter((u) => `${u.email ?? ""} ${u.display_name ?? ""}`.toLowerCase().includes(q))
-      : users;
+    const list = users.filter((u) => matchesSearchTokens(search, u.display_name, u.email));
     // Pending accounts first, then newest.
     return [...list].sort((a, b) => Number(b.role === "guest") - Number(a.role === "guest"));
   }, [users, search]);
@@ -111,11 +109,7 @@ function AdminPage() {
             ບັນຊີໃໝ່ທຸກບັນຊີເລີ່ມເປັນ "ລໍຖ້າອະນຸມັດ" (ເບິ່ງໄດ້ຢ່າງດຽວ). ສະມາຊິກແກ້ໄຂຂໍ້ມູນຕະກູນໄດ້;
             ສະເພາະຜູ້ດູແລລະບົບທີ່ບັນທຶກການເງິນ, ກອງທຶນ ແລະ ລຶບສະມາຊິກໄດ້.
           </p>
-          <Input
-            placeholder="ຄົ້ນຫາອີເມວ ຫຼື ຊື່..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+          <SearchInput value={search} onChange={setSearch} placeholder="ຄົ້ນຫາອີເມວ ຫຼື ຊື່..." />
           <div className="divide-y divide-border rounded-lg border border-border">
             {filtered.length === 0 && (
               <div className="p-6 text-center text-sm text-muted-foreground">

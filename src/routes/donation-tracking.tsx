@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SearchInput } from "@/components/search-input";
+import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { PortalHeading } from "@/components/portal/portal-section";
 import { useMemo, useState } from "react";
 import {
@@ -15,7 +17,6 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -166,11 +167,13 @@ const owed = (r: Pick<Row, "expected" | "donation">) =>
 function matches(r: Row, q: string, statusFilter: string) {
   if (statusFilter !== ALL && r.status !== statusFilter) return false;
   if (!q) return true;
-  return [r.member.name, r.member.nickname, code(r.member.id)]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase()
-    .includes(q);
+  return matchesSearchTokens(
+    q,
+    r.member.name,
+    r.member.nickname,
+    code(r.member.id),
+    ...memberCodes(r.member.id),
+  );
 }
 
 function DonationTrackingPage() {
@@ -278,12 +281,13 @@ function DonationTrackingPage() {
       .filter(
         (s) =>
           (statusFilter === ALL || s.items.some((i) => i.status === statusFilter)) &&
-          (!q ||
-            [s.member.name, s.member.nickname, code(s.member.id)]
-              .filter(Boolean)
-              .join(" ")
-              .toLowerCase()
-              .includes(q)),
+          matchesSearchTokens(
+            q,
+            s.member.name,
+            s.member.nickname,
+            code(s.member.id),
+            ...memberCodes(s.member.id),
+          ),
       )
       .sort((a, b) => b.owed - a.owed || a.member.name.localeCompare(b.member.name));
   }, [activityViews, statusFilter, q]);
@@ -429,16 +433,12 @@ function DonationTrackingPage() {
       {/* ── Filters ── */}
       <SectionCard bodyClassName="p-3 space-y-3">
         <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-          <div className="relative">
-            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden />
-            <Input
-              className="pl-8"
-              placeholder="ຄົ້ນຫາຊື່ ຫຼື ລະຫັດ (M0001)..."
-              aria-label="ຄົ້ນຫາຊື່ສະມາຊິກ"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
+          <SearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="ຄົ້ນຫາຊື່ ຫຼື ລະຫັດ (M0001)..."
+            aria-label="ຄົ້ນຫາຊື່ສະມາຊິກ"
+          />
           <Select value={String(eventId)} onValueChange={(v) => setEventId(v)}>
             <SelectTrigger aria-label="ເລືອກກິດຈະກຳ">
               <Calendar className="h-4 w-4 mr-1" />
