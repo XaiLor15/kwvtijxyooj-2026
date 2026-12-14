@@ -774,7 +774,7 @@ function DashboardPage() {
               Kwv Tij Hmoob Xyooj
             </h1>
             <p className="mt-3 text-white/85 md:text-lg">
-              ລະບົບຄຸ້ມຄອງຕະກູນ — ສະມາຊິກ, ກິດຈະກຳ, ຂ່າວສານ ແລະ ກອງທຶນ
+              ລະບົບຄຸ້ມຄອງຂໍ້ມູນຕະກູນ — ສະມາຊິກ, ຄະນະນຳ, ກິດຈະກຳ, ຂ່າວສານ ແລະ ກອງທຶນ
             </p>
             {currentSlide && (
               <button
@@ -802,7 +802,7 @@ function DashboardPage() {
               ))}
             <span className="h-6 w-px bg-white/60" />
             <Link to="/news" className="flex items-center gap-2 text-sm hover:text-gold">
-              more <span className="h-px w-6 bg-current" />
+              ຂ່າວທັງໝົດ <span className="h-px w-6 bg-current" />
             </Link>
           </div>
         </div>
@@ -893,7 +893,7 @@ function DashboardPage() {
                 onClick={() =>
                   navigate({ to: a.to, search: "search" in a ? a.search : undefined } as never)
                 }
-                className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+                className="inline-flex items-center gap-2 border border-primary/40 bg-card px-4 py-2 text-sm text-primary transition-colors hover:bg-primary hover:text-white"
               >
                 <span className="h-3.5 w-3.5">{icons[a.icon] || icons.plus}</span>
                 {a.label}
@@ -927,6 +927,9 @@ function DashboardPage() {
                 >
                   <NewsImage src={featured.image} label={featured.cat} big />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-6 pb-6 pt-20 text-white sm:px-8">
+                    <span className="mb-2 block text-sm text-gold">
+                      【{featured.cat}】 {formatLaoDate(featured.date)} · ໂດຍ {featured.author}
+                    </span>
                     <span className="block text-xl font-bold leading-snug group-hover:text-gold md:text-2xl">
                       {featured.title}
                     </span>
@@ -956,6 +959,9 @@ function DashboardPage() {
                         <span className="mt-3 line-clamp-2 border-l-2 border-primary pl-2.5 text-[15px] leading-snug group-hover:text-primary">
                           {n.title}
                         </span>
+                        <span className="mt-1.5 block pl-3 text-xs text-muted-foreground">
+                          {n.cat} · ໂດຍ {n.author}
+                        </span>
                       </button>
                     ))}
                     <ul className="divide-y">
@@ -968,6 +974,9 @@ function DashboardPage() {
                           >
                             <span className="line-clamp-2 border-l-2 border-primary pl-2.5 text-[15px] leading-relaxed hover:text-primary">
                               {n.title}
+                            </span>
+                            <span className="mt-1 block pl-3 text-xs text-muted-foreground tabular-nums">
+                              {n.cat} · {dmy(n.date)}
                             </span>
                           </button>
                         </li>
@@ -995,7 +1004,10 @@ function DashboardPage() {
                     >
                       <NewsImage src={n.image} label={n.category} big />
                       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-4 pt-14 text-white">
-                        <span className="block text-sm">【{n.urgent ? "ດ່ວນ" : n.category}】</span>
+                        <span className="block text-sm">
+                          【{n.urgent ? "ດ່ວນ" : n.category}】{" "}
+                          <span className="tabular-nums">{dmy(n.date)}</span>
+                        </span>
                         <span className="mt-1 line-clamp-2 block font-bold group-hover:text-gold">
                           {n.title}
                         </span>
@@ -1107,7 +1119,12 @@ function DashboardPage() {
                         className="h-32 w-28 !rounded-b-[45%] !rounded-t-none text-2xl"
                       />
                       <span className="text-sm group-hover:text-gold">{l.name}</span>
-                      <span className="-mt-2 text-xs text-white/70">{l.position}</span>
+                      <span className="-mt-2 text-xs text-gold">{l.position}</span>
+                      {(l.gen || l.branch) && (
+                        <span className="-mt-2.5 text-[11px] text-white/60">
+                          {[l.gen, l.branch].filter(Boolean).join(" · ")}
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -1137,6 +1154,14 @@ function DashboardPage() {
                         i === 0 ? "bg-[#63065f] text-white" : "bg-card",
                       )}
                     >
+                      <span
+                        className={cn(
+                          "mb-3 self-start px-2 py-0.5 text-xs",
+                          i === 0 ? "bg-gold text-white" : "bg-primary-subtle text-primary",
+                        )}
+                      >
+                        {e.status === "upcoming" ? "ກຳລັງຈະຈັດ" : "ຈັດແລ້ວ"} · {relativeDay(e.date)}
+                      </span>
                       <span className="line-clamp-3 border-l-2 border-current pl-3 text-lg leading-relaxed">
                         {e.title}
                       </span>
@@ -1146,7 +1171,9 @@ function DashboardPage() {
                           i === 0 ? "text-white/75" : "text-muted-foreground",
                         )}
                       >
-                        {e.location || "—"} · {e.count} ຄົນເຂົ້າຮ່ວມ
+                        ສະຖານທີ່: {e.location || "—"}
+                        <br />
+                        ຜູ້ເຂົ້າຮ່ວມ: {e.count} ຄົນ
                       </span>
                       <span
                         className={cn(
@@ -1169,8 +1196,13 @@ function DashboardPage() {
                         className="flex w-full items-center gap-4 text-left"
                       >
                         <DateTile date={e.date} className="w-14 py-1" />
-                        <span className="line-clamp-2 text-[15px] hover:text-primary">
-                          {e.title}
+                        <span className="min-w-0">
+                          <span className="line-clamp-2 block text-[15px] hover:text-primary">
+                            {e.title}
+                          </span>
+                          <span className="block text-xs text-muted-foreground">
+                            {[e.time, e.location, `${e.count} ຄົນ`].filter(Boolean).join(" · ")}
+                          </span>
                         </span>
                       </button>
                     </li>

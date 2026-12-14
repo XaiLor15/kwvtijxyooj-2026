@@ -54,7 +54,8 @@
   --color-info-subtle: var(--info-subtle);
   --color-primary-subtle: var(--primary-subtle);
   --color-gold: var(--gold);
-  --font-serif: "Noto Serif Lao", "Noto Sans Lao", Georgia, serif;
+  /* Phetsarath OT (installed on most Lao PCs) first, then the same design from Google Fonts. */
+  --font-serif: "Phetsarath OT", "Phetsarath", "Noto Sans Lao", Georgia, serif;
   --color-destructive-subtle: var(--destructive-subtle);
 
   /* Elevation scale (shadow-* utilities) */
@@ -191,6 +192,8 @@
   html,
   body {
     font-family:
+      "Phetsarath OT",
+      "Phetsarath",
       "Noto Sans Lao",
       "Inter",
       ui-sans-serif,

@@ -3,7 +3,7 @@
 // the striped purple footer and the gold back-to-top button.
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUp, Calendar, ChevronDown, Menu, Newspaper, Users, Wallet } from "lucide-react";
+import { ArrowUp, Calendar, ChevronDown, Home, Menu, Newspaper, Users, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
@@ -15,20 +15,22 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 
 // Every URL is unchanged from the old sidebar, so bookmarks and RBAC rules keep working.
 export const NAV_GROUPS = [
-  { label: "ໜ້າຫຼັກ", items: [{ title: "ໜ້າຫຼັກ", url: "/dashboard" }] },
+  { label: "ໜ້າຫຼັກ", en: "Home", items: [{ title: "ໜ້າຫຼັກ", url: "/dashboard" }] },
   {
     label: "ຕະກູນ",
+    en: "The Clan",
     items: [
       { title: "ສະມາຊິກ", url: "/members" },
       { title: "ຄະນະນຳ", url: "/leadership" },
       { title: "ຜູ້ອາວຸໂສ", url: "/elders" },
     ],
   },
-  { label: "ກິດຈະກຳ", items: [{ title: "ກິດຈະກຳ", url: "/activities" }] },
-  { label: "ຂ່າວສານ", items: [{ title: "ຂ່າວສານ", url: "/news" }] },
-  { label: "ການເງິນ", items: [{ title: "ການເງິນ", url: "/finance" }] },
+  { label: "ກິດຈະກຳ", en: "Activities", items: [{ title: "ກິດຈະກຳ", url: "/activities" }] },
+  { label: "ຂ່າວສານ", en: "News & Announcements", items: [{ title: "ຂ່າວສານ", url: "/news" }] },
+  { label: "ການເງິນ", en: "Finance", items: [{ title: "ການເງິນ", url: "/finance" }] },
   {
     label: "ກອງທຶນ",
+    en: "Clan Fund",
     items: [
       { title: "ຜູ້ເຂົ້າຮ່ວມກອງທຶນ", url: "/fund-contributors" },
       { title: "ຕິດຕາມການບໍລິຈາກ", url: "/donation-tracking" },
@@ -197,6 +199,73 @@ export function MenuSheet({ pill = false }: { pill?: boolean }) {
   );
 }
 
+// Pages that are not in the menu still get a banner.
+const EXTRA_PAGES: Record<string, { label: string; en: string }> = {
+  "/admin": { label: "ຈັດການຜູ້ໃຊ້", en: "Administration" },
+  "/login": { label: "ເຂົ້າລະບົບສະມາຊິກ", en: "Member Sign-in" },
+};
+
+/** Inner-page banner: section name, English line, breadcrumb, then a tab per page of the section. */
+export function PageBanner({ path }: { path: string }) {
+  const group = NAV_GROUPS.find((g) => g.items.some((i) => i.url === path));
+  const page = group?.items.find((i) => i.url === path);
+  const extra = EXTRA_PAGES[path];
+  const label = group?.label ?? extra?.label ?? "Kwv Tij Hmoob Xyooj";
+  const en = group?.en ?? extra?.en ?? "";
+  const wrap = "mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-11";
+  return (
+    <div className="print:hidden">
+      <section className="portal-stripes relative overflow-hidden text-white">
+        <Emblem className="absolute -right-10 top-1/2 h-[140%] w-auto -translate-y-1/2 text-white/[0.06]" />
+        <div
+          className={cn(
+            wrap,
+            "relative flex min-h-[280px] flex-col justify-end pb-10 pt-28 lg:min-h-[400px] lg:pt-44",
+          )}
+        >
+          <p className="font-serif text-4xl font-bold tracking-wide lg:text-5xl">{label}</p>
+          {en && <p className="mt-2 text-sm uppercase tracking-[0.25em] text-white/70">{en}</p>}
+          <nav
+            aria-label="ທີ່ຢູ່ປັດຈຸບັນ"
+            className="mt-5 flex flex-wrap items-center gap-2 text-sm text-white/85"
+          >
+            <Home className="h-4 w-4" />
+            <Link to="/dashboard" className="hover:text-gold">
+              ໜ້າຫຼັກ
+            </Link>
+            <span className="text-white/50">/</span>
+            <span className={cn(!page || page.title === label ? "text-gold" : "")}>{label}</span>
+            {page && page.title !== label && (
+              <>
+                <span className="text-white/50">/</span>
+                <span className="text-gold">{page.title}</span>
+              </>
+            )}
+          </nav>
+        </div>
+      </section>
+      {group && (
+        <div className="border-b bg-card shadow-[0_8px_16px_-12px_rgb(0_0_0/0.25)]">
+          <nav aria-label={label} className={cn(wrap, "flex overflow-x-auto")}>
+            {group.items.map((i) => (
+              <Link
+                key={i.url}
+                to={i.url}
+                className={cn(
+                  "shrink-0 px-7 py-4 text-[15px] transition-colors",
+                  i.url === path ? "bg-primary text-white" : "hover:text-primary",
+                )}
+              >
+                {i.title}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const FOOTER_ICONS = [
   { icon: Users, to: "/members", label: "ສະມາຊິກ" },
   { icon: Calendar, to: "/activities", label: "ກິດຈະກຳ" },
@@ -221,9 +290,12 @@ export function SiteFooter() {
               </div>
             ))}
           </div>
-          <Link to="/dashboard" className="flex flex-col items-center gap-3 text-white">
+          <Link to="/dashboard" className="flex flex-col items-center gap-3 text-center text-white">
             <Emblem className="h-28 w-24" />
             <span className="font-serif text-2xl font-bold tracking-wide">Kwv Tij Hmoob Xyooj</span>
+            <span className="max-w-xs text-sm leading-6 text-white/75">
+              ລະບົບຄຸ້ມຄອງຂໍ້ມູນສະມາຊິກ, ກິດຈະກຳ, ຂ່າວສານ ແລະ ກອງທຶນຂອງຕະກູນ
+            </span>
           </Link>
           <div className="flex justify-center gap-4 lg:justify-end">
             {FOOTER_ICONS.map(({ icon: Icon, to, label }) => (
@@ -240,8 +312,8 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="bg-[#3d0339] px-4 py-4 text-center text-xs uppercase tracking-wide text-white/85">
-        Copyright © {new Date().getFullYear()} Kwv Tij Hmoob Xyooj · All rights reserved
+      <div className="bg-[#3d0339] px-4 py-4 text-center text-xs tracking-wide text-white/85">
+        ສະຫງວນລິຂະສິດ © {new Date().getFullYear()} Kwv Tij Hmoob Xyooj · ລະບົບຄຸ້ມຄອງຕະກູນ
       </div>
     </footer>
   );

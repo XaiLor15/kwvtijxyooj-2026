@@ -3,7 +3,14 @@ import { memberCodes, searchList } from "@/lib/search";
 import { useNews } from "@/lib/news-store";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { Bell, Calendar, LayoutDashboard, Moon, Search, Sun, Users, Wallet } from "lucide-react";
-import { BackToTop, MenuSheet, SiteBrand, SiteFooter, TopNav } from "@/components/site-nav";
+import {
+  BackToTop,
+  MenuSheet,
+  PageBanner,
+  SiteBrand,
+  SiteFooter,
+  TopNav,
+} from "@/components/site-nav";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -195,7 +202,7 @@ function useNotifications() {
 }
 
 // ---------- Header ----------
-function Header({ onOpenSearch, isHome }: { onOpenSearch: () => void; isHome: boolean }) {
+function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -204,8 +211,8 @@ function Header({ onOpenSearch, isHome }: { onOpenSearch: () => void; isHome: bo
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  // Home page: the header sits see-through over the full-screen banner until you scroll.
-  const overHero = isHome && !scrolled;
+  // Every page opens with a dark banner: the header sits see-through over it until you scroll.
+  const overHero = !scrolled;
 
   const notifications = useNotifications();
   const navigate = useNavigate();
@@ -381,8 +388,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-svh flex-col bg-background">
-      <Header onOpenSearch={() => setSearchOpen(true)} isHome={isHome} />
-      <main id="main-content" className={cn("flex-1", isHome ? "" : "pb-12 pt-[72px] print:pt-0")}>
+      <Header onOpenSearch={() => setSearchOpen(true)} />
+      {!isHome && <PageBanner path={path} />}
+      <main id="main-content" className={cn("flex-1", isHome ? "" : "pb-14 pt-8")}>
         {children}
       </main>
       <SiteFooter />

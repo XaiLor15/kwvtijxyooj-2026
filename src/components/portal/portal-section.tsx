@@ -1,5 +1,5 @@
 // University-portal section: a large serif title with a short rule and an
-// English subtitle under it, and a round "ເບິ່ງເພີ່ມ" link on the right.
+// English subtitle under it, and a round "ເບິ່ງທັງໝົດ" link on the right.
 // Used across the pages so every block of content reads the same way.
 import { Link } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
@@ -11,7 +11,7 @@ export function PortalSection({
   subtitle,
   to,
   search,
-  linkLabel = "ເບິ່ງເພີ່ມ",
+  linkLabel = "ເບິ່ງທັງໝົດ",
   actions,
   children,
   className,
@@ -21,7 +21,7 @@ export function PortalSection({
   title: ReactNode;
   /** Small English line under the title. */
   subtitle?: string;
-  /** Route for the "ເບິ່ງເພີ່ມ" link. */
+  /** Route for the "ເບິ່ງທັງໝົດ" link. */
   to?: string;
   search?: Record<string, unknown>;
   linkLabel?: string;
@@ -52,7 +52,7 @@ export function PortalSection({
 export function MoreLink({
   to,
   search,
-  label = "ເບິ່ງເພີ່ມ",
+  label = "ເບິ່ງທັງໝົດ",
   light = false,
 }: {
   to: string;
@@ -92,7 +92,7 @@ export function PortalHeading({
   subtitle,
   to,
   search,
-  linkLabel = "ເບິ່ງເພີ່ມ",
+  linkLabel = "ເບິ່ງທັງໝົດ",
   actions,
   flush = false,
   light = false,
