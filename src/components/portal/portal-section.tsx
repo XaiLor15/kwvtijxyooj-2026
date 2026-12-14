@@ -1,4 +1,4 @@
-// Portal-style section: a blue slanted label tab sitting on a blue rule,
+// Portal-style section: a bold purple title underlined by a short purple bar on a thin rule,
 // with an optional "ທັງໝົດ →" link on the right. Used across the pages so
 // every block of content reads the same way.
 import { Link } from "@tanstack/react-router";
@@ -31,9 +31,7 @@ export function PortalSection({
   flush?: boolean;
 }) {
   return (
-    <section
-      className={cn(flush ? "" : "overflow-hidden rounded-xl border bg-card shadow-sm", className)}
-    >
+    <section className={cn(flush ? "" : "overflow-hidden rounded-md border bg-card", className)}>
       <PortalHeading
         title={title}
         to={to}
@@ -42,7 +40,7 @@ export function PortalSection({
         actions={actions}
         flush={flush}
       />
-      <div className={cn(flush ? "pt-4" : "p-5 sm:p-6", bodyClassName)}>{children}</div>
+      <div className={cn(flush ? "pt-5" : "p-5 sm:p-6", bodyClassName)}>{children}</div>
     </section>
   );
 }
@@ -65,19 +63,14 @@ export function PortalHeading({
   return (
     <div
       className={cn(
-        "flex items-end justify-between gap-3 border-b-[3px] border-primary",
-        flush ? "" : "bg-card",
+        "flex items-end justify-between gap-3 border-b border-border",
+        flush ? "" : "bg-card px-5 pt-4 sm:px-6",
       )}
     >
-      <h2
-        className={cn(
-          "portal-tab relative bg-primary py-2.5 pl-5 pr-10 text-base font-bold text-primary-foreground sm:py-3 sm:pl-6 sm:text-lg",
-          flush ? "rounded-tl-lg" : "",
-        )}
-      >
+      <h2 className="-mb-px border-b-[3px] border-primary pb-2.5 text-lg font-bold text-primary sm:text-xl">
         {title}
       </h2>
-      <div className="flex min-w-0 items-center gap-3 pb-2 pr-4 sm:pr-6">
+      <div className="flex min-w-0 items-center gap-3 pb-2.5">
         {actions}
         {to && (
           <Link

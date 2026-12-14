@@ -717,19 +717,31 @@ function DashboardPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6 lg:p-8">
-      {/* Page header */}
-      <div className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
-            Kwv Tij Hmoob Xyooj
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            ລະບົບຄຸ້ມຄອງຕະກູນ — ສະມາຊິກ, ກິດຈະກຳ, ຂ່າວສານ ແລະ ກອງທຶນ
-          </p>
-        </div>
-        <div className="text-left sm:text-right">
-          <p className="text-sm font-semibold text-foreground">{today.weekday || " "}</p>
-          <p className="text-xs text-muted-foreground">{today.full}</p>
+      {/* Banner */}
+      <div className="relative overflow-hidden rounded-md bg-gradient-to-br from-[oklch(0.3_0.12_328)] via-primary to-[oklch(0.45_0.15_340)] px-6 py-10 text-primary-foreground sm:px-10 md:py-14">
+        <svg
+          aria-hidden
+          viewBox="0 0 200 200"
+          className="absolute -right-10 -top-10 h-72 w-72 text-white/10"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
+          <circle cx="100" cy="100" r="95" />
+          <circle cx="100" cy="100" r="70" />
+          <circle cx="100" cy="100" r="45" />
+        </svg>
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2">
+            <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Kwv Tij Hmoob Xyooj</h1>
+            <p className="text-sm text-white/85 md:text-base">
+              ລະບົບຄຸ້ມຄອງຕະກູນ — ສະມາຊິກ, ກິດຈະກຳ, ຂ່າວສານ ແລະ ກອງທຶນ
+            </p>
+          </div>
+          <div className="border-l-2 border-white/40 pl-4 text-left">
+            <p className="text-sm font-semibold">{today.weekday || " "}</p>
+            <p className="text-xs text-white/80">{today.full}</p>
+          </div>
         </div>
       </div>
 
@@ -740,7 +752,7 @@ function DashboardPage() {
             key={i}
             type="button"
             onClick={() => navigate({ to: s.to })}
-            className="group rounded-xl border border-border border-t-[3px] border-t-primary bg-card p-4 text-left shadow-sm transition-all hover:shadow-md"
+            className="group rounded-md border border-border border-t-[3px] border-t-primary bg-card p-4 text-left transition-all hover:shadow-md"
           >
             <div className="flex items-center justify-between">
               <span className="text-2xl font-bold tracking-tight text-foreground tabular-nums">
