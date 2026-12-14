@@ -68,10 +68,11 @@ export const MemberCard = ({
           >
             Phaj {member.gen}
           </Badge>
-          <Badge variant="secondary" className="text-[10px] px-2">
-            {member.gender === "M" ? "♂ ຊາຍ" : "♀ ຍິງ"}
-            {member.age ? ` · ${member.age}ປີ` : ""}
-          </Badge>
+          {member.age ? (
+            <Badge variant="secondary" className="text-[10px] px-2">
+              {member.age}ປີ
+            </Badge>
+          ) : null}
           <StatusBadge status={member.status} />
         </div>
 

@@ -344,49 +344,6 @@ function BarChart({ data }: { data: { label: string; value: number }[] }) {
   );
 }
 
-// Donut chart
-function DonutChart({
-  segments,
-}: {
-  segments: { label?: string; value: number; color: string }[];
-}) {
-  const total = segments.reduce((a, b) => a + b.value, 0);
-  let offset = 0;
-  const r = 36,
-    cx = 44,
-    cy = 44,
-    circ = 2 * Math.PI * r;
-  return (
-    <svg width="88" height="88" viewBox="0 0 88 88" className="shrink-0">
-      {segments.map((seg, i) => {
-        const pct = total > 0 ? seg.value / total : 0; // no data yet: draw nothing instead of NaN
-        const dash = pct * circ;
-        const gap = circ - dash;
-        const el = (
-          <circle
-            key={i}
-            cx={cx}
-            cy={cy}
-            r={r}
-            fill="none"
-            stroke={seg.color}
-            strokeWidth="12"
-            strokeDasharray={`${dash} ${gap}`}
-            strokeDashoffset={-offset * circ + circ / 4}
-            style={{ transition: "stroke-dasharray 0.5s ease" }}
-          />
-        );
-        offset += pct;
-        return el;
-      })}
-      <circle cx={cx} cy={cy} r="24" fill="white" />
-      <text x={cx} y={cy + 5} textAnchor="middle" fontSize="11" fill="#374151" fontWeight="600">
-        {total}
-      </text>
-    </svg>
-  );
-}
-
 function DashboardPage() {
   const navigate = useNavigate();
   const MEMBERS = useMembers();
@@ -618,9 +575,6 @@ function DashboardPage() {
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   const dataChecks = isMember
     ? [
-        MEMBERS.length > 20 && !MEMBERS.some((m) => m.gender === "F")
-          ? `ບໍ່ມີສະມາຊິກຍິງເລີຍ (${MEMBERS.length} ຄົນເປັນຊາຍໝົດ) — ອາດປ້ອນເພດບໍ່ຄົບ`
-          : "",
         MEMBERS.filter((m) => m.age > MAX_PLAUSIBLE_AGE).length
           ? `${MEMBERS.filter((m) => m.age > MAX_PLAUSIBLE_AGE).length} ຄົນ ອາຍຸເກີນ ${MAX_PLAUSIBLE_AGE} ປີ — ກວດວັນເກີດ`
           : "",
@@ -652,16 +606,6 @@ function DashboardPage() {
     .map((g) => Number(g))
     .sort((a, b) => a - b)
     .map((g) => ({ label: `Phaj ${g}`, value: genCounts[g] }));
-
-  // ----- Gender split -----
-  const maleCount = MEMBERS.filter((m) => m.gender === "M").length;
-  const femaleCount = MEMBERS.filter((m) => m.gender === "F").length;
-  const otherCount = totalMembers - maleCount - femaleCount;
-  const genderData = [
-    { label: "ຊາຍ", value: maleCount, color: "var(--brand-700)" },
-    { label: "ຍິງ", value: femaleCount, color: "var(--gold)" },
-    ...(otherCount > 0 ? [{ label: "ອື່ນໆ", value: otherCount, color: "#f59e0b" }] : []),
-  ];
 
   // ----- Elders preview (store first, fallback to derived list from members)
   const eldersSource = eldersAll;
@@ -1350,28 +1294,14 @@ function DashboardPage() {
             </div>
           </div>
         </div>
-        <div className={cn(wrap, "mt-12 grid grid-cols-1 gap-10 md:grid-cols-3")}>
+        <div className={cn(wrap, "mt-12 grid grid-cols-1 gap-10 md:grid-cols-2")}>
           <div>
             <p className="mb-3 border-l-2 border-primary pl-2.5 text-sm text-primary">
               ສະມາຊິກຕາມ Phaj
             </p>
             <BarChart data={monthData} />
           </div>
-          <div>
-            <p className="mb-3 border-l-2 border-primary pl-2.5 text-sm text-primary">ສັດສ່ວນເພດ</p>
-            <div className="flex items-center gap-5">
-              <DonutChart segments={genderData} />
-              <div className="space-y-1.5 text-sm">
-                {genderData.map((g) => (
-                  <div key={g.label} className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: g.color }} />
-                    {g.label}
-                    <span className="font-semibold tabular-nums">{g.value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+
           <div>
             <p className="mb-3 border-l-2 border-primary pl-2.5 text-sm text-primary">
               ກິດຈະກຳ 6 ເດືອນຍ້ອນຫຼັງ

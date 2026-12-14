@@ -66,7 +66,6 @@ function MembersPage() {
   const [viewMode, setViewMode] = useState("table"); // tree | table (card view removed)
   const [search, setSearch] = useState("");
   const [filterGen, setFilterGen] = useState("all");
-  const [filterGender, setFilterGender] = useState("all");
   const [filterStatus, setFilterStatus] = useState("all");
   const [selected, setSelected] = useState<Member | null>(null);
   const [showFilters, setShowFilters] = useState(false);
@@ -115,7 +114,6 @@ function MembersPage() {
       ລະຫັດ: m.id,
       ຊື່: m.name,
       ຊື່ຫຼິ້ນ: m.nickname,
-      ເພດ: m.gender === "F" ? "ຍິງ" : "ຊາຍ",
       ອາຍຸ: m.age || "",
       Phaj: m.gen,
       ກຸ່ມ: m.branch,
@@ -150,9 +148,8 @@ function MembersPage() {
       return false;
     }
     const matchGen = filterGen === "all" || String(m.gen) === filterGen;
-    const matchGender = filterGender === "all" || m.gender === filterGender;
     const matchStatus = filterStatus === "all" || m.status === filterStatus;
-    return matchGen && matchGender && matchStatus;
+    return matchGen && matchStatus;
   });
 
   const nameById = new Map(members.map((m) => [m.id, m.name]));
@@ -352,27 +349,6 @@ function MembersPage() {
             </div>
             <div className="flex flex-col gap-1.5 min-w-[120px]">
               <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">
-                ເພດ
-              </label>
-              <Select value={filterGender} onValueChange={setFilterGender}>
-                <SelectTrigger className="h-8 text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {[
-                    ["all", "ທັງໝົດ"],
-                    ["M", "ຊາຍ"],
-                    ["F", "ຍິງ"],
-                  ].map(([v, l]) => (
-                    <SelectItem key={v} value={v} className="text-xs">
-                      {l}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex flex-col gap-1.5 min-w-[120px]">
-              <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">
                 ສະຖານະ
               </label>
               <Select value={filterStatus} onValueChange={setFilterStatus}>
@@ -397,7 +373,7 @@ function MembersPage() {
               size="sm"
               onClick={() => {
                 setFilterGen("all");
-                setFilterGender("all");
+
                 setFilterStatus("all");
                 setSearch("");
               }}

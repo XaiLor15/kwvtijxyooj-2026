@@ -230,15 +230,7 @@ export function MembersTable({
                   <div className="flex items-center gap-3 min-w-0">
                     <MemberAvatar member={m} className="h-9 w-9 shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold truncate text-foreground">
-                        {m.name}
-                        <span
-                          className={`ml-1.5 text-xs font-normal ${m.gender === "F" ? "text-rose-500" : "text-sky-600"}`}
-                          title={m.gender === "F" ? "ຍິງ" : "ຊາຍ"}
-                        >
-                          {m.gender === "F" ? "♀" : "♂"}
-                        </span>
-                      </p>
+                      <p className="text-sm font-semibold truncate text-foreground">{m.name}</p>
                       <p className="text-[11px] text-muted-foreground truncate tabular-nums">
                         {memberCode(m.id)}
                         {m.nickname ? ` · ${m.nickname}` : ""}

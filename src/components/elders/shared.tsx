@@ -82,8 +82,6 @@ export function computeElderStats(eldersArr: Elder[]) {
   const living = eldersArr.filter((e) => e.status === "living").length;
   const advisors = eldersArr.filter((e) => e.status === "advisor").length;
   const deceased = eldersArr.filter((e) => e.status === "deceased").length;
-  const males = eldersArr.filter((e) => e.gender === "male").length;
-  const females = eldersArr.filter((e) => e.gender === "female").length;
   // Ages of living elders only, ignoring impossible values (data errors).
   const ages = eldersArr
     .filter((e) => e.status !== "deceased" && typeof e.age === "number" && e.age > 0)
@@ -96,7 +94,7 @@ export function computeElderStats(eldersArr: Elder[]) {
       label: "ຜູ້ອາວຸໂສທັງໝົດ",
       value: String(total),
       Icon: Users,
-      desc: `ຊາຍ ${males} · ຍິງ ${females}`,
+      desc: "ລາຍຊື່ຜູ້ອາວຸໂສ",
     },
     {
       label: "ຍັງມີຊີວິດ",
