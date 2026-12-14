@@ -3,9 +3,10 @@ import { memberCodes, searchList } from "@/lib/search";
 import { useNews } from "@/lib/news-store";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { Bell, Calendar, LayoutDashboard, Moon, Search, Sun, Users, Wallet } from "lucide-react";
-import { MobileNav, SiteBrand, SiteFooter, TopNav } from "@/components/site-nav";
+import { BackToTop, MenuSheet, SiteBrand, SiteFooter, TopNav } from "@/components/site-nav";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+
 import { useAuth, usePermissions } from "@/lib/permissions";
 import { Link } from "@tanstack/react-router";
 import { LogIn, LogOut, ShieldCheck, User } from "lucide-react";
@@ -194,86 +195,111 @@ function useNotifications() {
 }
 
 // ---------- Header ----------
-function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
+function Header({ onOpenSearch, isHome }: { onOpenSearch: () => void; isHome: boolean }) {
   const { theme, toggle } = useTheme();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  // Home page: the header sits see-through over the full-screen banner until you scroll.
+  const overHero = isHome && !scrolled;
 
   const notifications = useNotifications();
   const navigate = useNavigate();
 
   return (
-    <header className="print:hidden sticky top-0 z-40 bg-primary text-primary-foreground md:static">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-3 md:h-20 md:px-6 lg:px-8">
-        <MobileNav />
-        <SiteBrand className="mr-auto text-white" />
+    <header
+      className={cn(
+        "print:hidden fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300",
+        overHero
+          ? "bg-gradient-to-b from-black/60 via-black/25 to-transparent"
+          : "portal-bar shadow-md",
+      )}
+    >
+      <div
+        className={cn(
+          "flex w-full items-center gap-3 px-4 transition-[height] duration-300 lg:px-12",
+          overHero ? "h-24 lg:h-40" : "h-[72px]",
+        )}
+      >
+        <SiteBrand large={overHero} className="mr-auto" />
+        <div
+          className={cn("flex items-center gap-4", overHero && "lg:flex-col-reverse lg:items-end")}
+        >
+          <TopNav large={overHero} />
+          <div className="flex items-center gap-0.5 [&_button]:text-white/85 [&_button:hover]:bg-white/10 [&_button:hover]:text-white">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onOpenSearch}
+              aria-label="ຄົ້ນຫາ (⌘K)"
+              title="ຄົ້ນຫາ (⌘K)"
+              className="h-9 w-9"
+            >
+              <Search className="h-[18px] w-[18px]" strokeWidth={1.85} />
+            </Button>
 
-        <div className="flex items-center gap-1 [&_button]:text-white/85 [&_button:hover]:bg-white/10 [&_button:hover]:text-white">
-          <button
-            onClick={onOpenSearch}
-            className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-md border border-white/25 bg-white/10 px-0 text-xs transition md:w-auto md:min-w-[220px] md:px-3"
-          >
-            <Search className="h-4 w-4 md:h-3.5 md:w-3.5" />
-            <span className="hidden md:inline">ຄົ້ນຫາ...</span>
-            <kbd className="ml-auto hidden rounded border border-white/25 px-1.5 py-0.5 font-mono text-[10px] font-medium md:inline">
-              ⌘K
-            </kbd>
-          </button>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="relative h-9 w-9 text-muted-foreground hover:text-foreground"
-                aria-label={`ການແຈ້ງເຕືອນ (${notifications.length})`}
-              >
-                <Bell className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                {notifications.length > 0 && (
-                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-400 ring-2 ring-primary" />
-                )}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-72">
-              <DropdownMenuLabel>ການແຈ້ງເຕືອນ (7 ມື້)</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {notifications.length === 0 && (
-                <div className="px-2 py-4 text-center text-xs text-muted-foreground">
-                  ບໍ່ມີການແຈ້ງເຕືອນ
-                </div>
-              )}
-              {notifications.map((n) => (
-                <DropdownMenuItem
-                  key={n.key}
-                  className="flex-col items-start gap-0.5"
-                  onSelect={() =>
-                    navigate({ to: n.to, search: n.search } as unknown as Parameters<
-                      typeof navigate
-                    >[0])
-                  }
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative h-9 w-9"
+                  aria-label={`ການແຈ້ງເຕືອນ (${notifications.length})`}
                 >
-                  <span className="text-sm font-medium">
-                    {n.icon} {n.title}
-                  </span>
-                  <span className="text-xs text-muted-foreground">{n.detail}</span>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+                  <Bell className="h-[18px] w-[18px]" strokeWidth={1.85} />
+                  {notifications.length > 0 && (
+                    <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-400 ring-2 ring-primary" />
+                  )}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-72">
+                <DropdownMenuLabel>ການແຈ້ງເຕືອນ (7 ມື້)</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {notifications.length === 0 && (
+                  <div className="px-2 py-4 text-center text-xs text-muted-foreground">
+                    ບໍ່ມີການແຈ້ງເຕືອນ
+                  </div>
+                )}
+                {notifications.map((n) => (
+                  <DropdownMenuItem
+                    key={n.key}
+                    className="flex-col items-start gap-0.5"
+                    onSelect={() =>
+                      navigate({ to: n.to, search: n.search } as unknown as Parameters<
+                        typeof navigate
+                      >[0])
+                    }
+                  >
+                    <span className="text-sm font-medium">
+                      {n.icon} {n.title}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{n.detail}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9 text-muted-foreground hover:text-foreground"
-            onClick={toggle}
-            aria-label="theme"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-[18px] w-[18px]" strokeWidth={1.85} />
-            ) : (
-              <Moon className="h-[18px] w-[18px]" strokeWidth={1.85} />
-            )}
-          </Button>
-          <SessionControl />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hidden h-9 w-9 sm:inline-flex"
+              onClick={toggle}
+              aria-label="theme"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-[18px] w-[18px]" strokeWidth={1.85} />
+              ) : (
+                <Moon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+              )}
+            </Button>
+            <SessionControl />
+          </div>
         </div>
+        <MenuSheet pill={overHero} />
       </div>
     </header>
   );
@@ -284,11 +310,12 @@ function SessionControl() {
   if (session.role === "guest") {
     return (
       <div className="flex items-center gap-1.5">
-        <Badge className="hidden border-white/25 bg-white/10 text-[10px] font-medium text-white sm:inline-flex">
-          ຜູ້ຢ້ຽມຊົມ
-        </Badge>
         <Link to="/login">
-          <Button size="sm" className="h-9 gap-1.5 bg-white !text-primary hover:!bg-white/90">
+          <Button
+            size="sm"
+            variant="ghost"
+            className="h-8 gap-1.5 border border-white/40 px-2.5 text-white"
+          >
             <LogIn className="h-4 w-4" />
             <span className="hidden md:inline">ເຂົ້າລະບົບສະມາຊິກ</span>
           </Button>
@@ -333,6 +360,12 @@ function SessionControl() {
 // ---------- Main exported shell ----------
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const routerPath = useRouterState({ select: (s) => s.location.pathname });
+  // Static build: the shell was pre-rendered at "/", so the first render must match "/".
+  const [started, setStarted] = useState(!__STATIC_SPA__);
+  useEffect(() => setStarted(true), []);
+  const path = started ? routerPath : "/";
+  const isHome = path === "/dashboard" || path === "/";
 
   // Bind ⌘K / Ctrl+K
   useEffect(() => {
@@ -348,14 +381,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-svh flex-col bg-background">
-      <Header onOpenSearch={() => setSearchOpen(true)} />
-      <div className="print:hidden sticky top-0 z-40 hidden border-t border-white/15 bg-primary shadow-md md:block">
-        <TopNav />
-      </div>
-      <main id="main-content" className="flex-1 pb-10">
+      <Header onOpenSearch={() => setSearchOpen(true)} isHome={isHome} />
+      <main id="main-content" className={cn("flex-1", isHome ? "" : "pb-12 pt-[72px] print:pt-0")}>
         {children}
       </main>
       <SiteFooter />
+      <BackToTop />
       <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </div>
   );

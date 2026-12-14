@@ -1,4 +1,4 @@
-// Purple "20 / 11/2026" date block used next to announcements and events.
+// Gold date tag: big day over "2026.12", used next to announcements and events.
 import { parseDay } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
@@ -7,15 +7,15 @@ export function DateTile({ date, className }: { date: string; className?: string
   return (
     <div
       className={cn(
-        "flex w-[4.5rem] shrink-0 flex-col items-center justify-center overflow-hidden rounded-sm bg-primary text-center text-primary-foreground",
+        "flex w-[4.5rem] shrink-0 flex-col items-center justify-center bg-gold py-2 text-center text-white",
         className,
       )}
     >
-      <span className="pt-2 text-2xl font-bold leading-none tabular-nums">
-        {d ? d.getDate() : "?"}
+      <span className="text-2xl font-semibold leading-none tabular-nums">
+        {d ? String(d.getDate()).padStart(2, "0") : "?"}
       </span>
-      <span className="mt-1.5 w-full bg-black/15 py-1 text-xs tabular-nums">
-        {d ? `${d.getMonth() + 1}/${d.getFullYear()}` : "—"}
+      <span className="mt-1 text-[11px] tabular-nums">
+        {d ? `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}` : "—"}
       </span>
     </div>
   );
