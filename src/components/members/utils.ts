@@ -8,14 +8,12 @@ export function buildMemberStats(list: readonly Member[]) {
   const alive = list.filter((m) => m.status === "alive").length;
   const deceased = total - alive;
   const males = list.filter((m) => m.gender === "M").length;
-  const females = list.filter((m) => m.gender === "F").length;
   const families = new Set(list.map((m) => m.branch).filter(Boolean)).size;
   const generations = new Set(list.map((m) => m.gen)).size;
   return [
     { label: "ສະມາຊິກທັງໝົດ", value: total, hint: `${families} ກຸ່ມ`, Icon: Users },
     { label: "ຈຳນວນຄອບຄົວ", value: families, hint: `${generations} Phaj`, Icon: Network },
     { label: "ຜູ້ຊາຍ", value: males, hint: "ຄົນ", Icon: User },
-    { label: "ຜູ້ຍິງ", value: females, hint: "ຄົນ", Icon: User },
     { label: "ຜູ້ມີຊີວິດ", value: alive, hint: "ຄົນ", Icon: UserCheck },
     { label: "ຜູ້ເສຍຊີວິດ", value: deceased, hint: "ຄົນ", Icon: UserX },
   ];
