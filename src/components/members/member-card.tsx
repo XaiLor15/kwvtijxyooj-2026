@@ -24,9 +24,7 @@ export const MemberCard = ({
       className="group relative overflow-hidden rounded-2xl border bg-card shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-300 transition-all cursor-pointer"
     >
       {/* Gradient top accent */}
-      <div
-        className={`h-12 bg-gradient-to-br ${member.gender === "M" ? "from-emerald-600 to-teal-500" : "from-rose-500 to-pink-400"} opacity-90`}
-      />
+      <div className="portal-stripes h-12" />
 
       <CardContent className="p-4 pt-0 -mt-7 relative">
         {onEdit && (

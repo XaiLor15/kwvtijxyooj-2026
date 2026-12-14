@@ -208,13 +208,13 @@ function MembersPage() {
         {STATS.map((s) => (
           <div
             key={s.label}
-            className="rounded-2xl border bg-card shadow-sm p-3.5 sm:p-4 flex items-center gap-3 min-w-0"
+            className="border border-t-[3px] border-t-primary bg-card p-3.5 sm:p-4 flex items-center gap-3 min-w-0"
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
               <s.Icon className="w-5 h-5 text-primary" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-xl sm:text-2xl font-bold text-foreground leading-none tabular-nums">
+              <div className="font-serif text-xl sm:text-2xl font-bold text-primary leading-none tabular-nums">
                 {s.value}
               </div>
               <div className="text-[11px] sm:text-xs text-muted-foreground mt-1 truncate">

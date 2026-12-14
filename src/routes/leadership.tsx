@@ -280,18 +280,21 @@ function LeadershipPage() {
                               </span>
                             }
                           />
-                          <div className="h-1" />
-                          {group.map((leader) => (
-                            <LeaderRankRow
-                              key={leader.id}
-                              leader={leader}
-                              rank={ranked.indexOf(leader) + 1}
-                              onClick={() => setSelectedLeader(leader)}
-                              onViewMember={viewMember}
-                              onEdit={canEditLeader ? (l) => setEditing(l) : undefined}
-                              onDelete={canDeleteLeader ? (l) => requestRemoveLeader(l) : undefined}
-                            />
-                          ))}
+                          <div className="grid border-t border-border md:grid-cols-2 md:gap-x-10">
+                            {group.map((leader) => (
+                              <LeaderRankRow
+                                key={leader.id}
+                                leader={leader}
+                                rank={ranked.indexOf(leader) + 1}
+                                onClick={() => setSelectedLeader(leader)}
+                                onViewMember={viewMember}
+                                onEdit={canEditLeader ? (l) => setEditing(l) : undefined}
+                                onDelete={
+                                  canDeleteLeader ? (l) => requestRemoveLeader(l) : undefined
+                                }
+                              />
+                            ))}
+                          </div>
                         </section>
                       );
                     })}

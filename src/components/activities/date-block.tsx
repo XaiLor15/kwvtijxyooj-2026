@@ -5,12 +5,12 @@ export function DateBlock({ date, className = "" }: { date: string; className?: 
   const d = parseDay(date);
   return (
     <div
-      className={`flex w-14 shrink-0 flex-col items-center justify-center overflow-hidden rounded-lg border bg-card text-center shadow-xs ${className}`}
+      className={`flex w-14 shrink-0 flex-col items-center justify-center overflow-hidden bg-gold-soft text-center text-primary ${className}`}
     >
-      <span className="w-full bg-primary py-0.5 text-[10px] font-semibold text-primary-foreground">
+      <span className="pt-1 text-[10px] font-semibold text-muted-foreground">
         {d ? LAO_MONTHS[d.getMonth()] : "—"}
       </span>
-      <span className="py-0.5 text-xl font-bold leading-tight text-foreground tabular-nums">
+      <span className="font-serif text-2xl font-bold leading-tight tabular-nums">
         {d ? d.getDate() : "?"}
       </span>
       <span className="pb-1 text-[10px] text-muted-foreground tabular-nums">

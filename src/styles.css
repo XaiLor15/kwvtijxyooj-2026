@@ -354,3 +354,37 @@
     transparent 1px 8px
   );
 }
+
+/* NJU inner pages: square corners, flat panels, purple-and-cream tables. */
+.nju-inner
+  :is(
+    .rounded,
+    .rounded-sm,
+    .rounded-md,
+    .rounded-lg,
+    .rounded-xl,
+    .rounded-2xl,
+    .rounded-3xl,
+    .rounded-t-xl,
+    .rounded-t-2xl
+  ) {
+  border-radius: 2px;
+}
+.nju-inner [class*="shadow"] {
+  --tw-shadow: 0 0 #0000;
+}
+.nju-inner [class*="hover:-translate-y"]:hover {
+  translate: none;
+}
+.nju-inner h1 {
+  font-family: var(--font-serif);
+  color: var(--primary);
+}
+.nju-inner table thead th {
+  background: color-mix(in oklab, var(--primary) 9%, var(--card));
+  color: var(--primary);
+  font-weight: 700;
+}
+.nju-inner table tbody tr:hover {
+  background: color-mix(in oklab, var(--gold) 12%, var(--card));
+}

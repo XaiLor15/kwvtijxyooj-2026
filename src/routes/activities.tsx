@@ -370,13 +370,13 @@ function ActivitiesPage() {
         {summaryCards.map(({ Icon, label, value, sub }) => (
           <div
             key={label}
-            className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-sm"
+            className="flex items-center gap-3 border border-t-[3px] border-t-primary bg-card p-4"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Icon className="h-5 w-5" />
             </span>
             <div className="min-w-0">
-              <p className="text-2xl font-bold leading-none text-foreground tabular-nums">
+              <p className="font-serif text-2xl font-bold leading-none text-primary tabular-nums">
                 {value}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">{label}</p>
@@ -589,7 +589,7 @@ function ActivitiesPage() {
             className="bg-background rounded-2xl w-full max-w-md max-h-[90vh] overflow-auto shadow-2xl animate-in slide-in-from-bottom-4 duration-250"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-1.5 bg-gradient-to-r from-emerald-800 to-emerald-400 rounded-t-2xl" />
+            <div className="h-[3px] bg-primary" />
             <div className="p-6 space-y-5">
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-bold text-foreground flex items-center gap-2">

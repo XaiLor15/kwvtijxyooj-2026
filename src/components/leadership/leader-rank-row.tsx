@@ -38,10 +38,12 @@ export function LeaderRankRow({
           onClick();
         }
       }}
-      className={`group flex cursor-pointer items-center gap-3 rounded-xl border bg-card p-4 shadow-sm transition-all hover:border-primary/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-4 ${leader.status === "former" ? "opacity-80" : ""}`}
+      className={`group flex cursor-pointer items-center gap-3 border-b border-border py-4 transition-colors hover:bg-brand-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-4 ${leader.status === "former" ? "opacity-80" : ""}`}
     >
-      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground">
-        {rank}
+      {/* NJU leader list: purple position with a left bar, names to the right */}
+      <div className="hidden w-40 shrink-0 border-l-[3px] border-primary pl-3 sm:block">
+        <div className="text-[11px] tabular-nums text-muted-foreground">{rank}</div>
+        <div className="line-clamp-2 text-sm font-bold text-primary">{leader.position}</div>
       </div>
       <PersonAvatar
         name={leader.name}
@@ -57,7 +59,9 @@ export function LeaderRankRow({
             {sm.label}
           </span>
         </div>
-        <div className="mt-0.5 truncate text-xs font-semibold text-primary">{leader.position}</div>
+        <div className="mt-0.5 truncate text-xs font-semibold text-primary sm:hidden">
+          {leader.position}
+        </div>
         <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {leader.department && (
             <span className="inline-flex items-center gap-1">

@@ -390,7 +390,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-svh flex-col bg-background">
       <Header onOpenSearch={() => setSearchOpen(true)} />
       {!isHome && <PageBanner path={path} />}
-      <main id="main-content" className={cn("flex-1", isHome ? "" : "pb-14 pt-8")}>
+      <main id="main-content" className={cn("flex-1", isHome ? "" : "nju-inner pb-14 pt-8")}>
         {children}
       </main>
       <SiteFooter />

@@ -33,12 +33,7 @@ export function StatCard({
         : "text-muted-foreground";
 
   return (
-    <Card
-      className={cn(
-        "flex flex-col gap-3 p-4 shadow-xs transition-shadow hover:shadow-sm",
-        className,
-      )}
-    >
+    <Card className={cn("flex flex-col gap-3 border-t-[3px] border-t-primary p-4", className)}>
       <div className="flex items-center justify-between">
         {icon && (
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-subtle text-primary">
@@ -48,9 +43,7 @@ export function StatCard({
         {delta && <span className={cn("text-xs font-medium", trendClass)}>{delta}</span>}
       </div>
       <div>
-        <div className="text-2xl font-semibold tracking-tight tabular-nums text-foreground">
-          {value}
-        </div>
+        <div className="font-serif text-2xl font-bold tabular-nums text-primary">{value}</div>
         <div className="mt-0.5 text-sm text-muted-foreground">{label}</div>
         {hint && <div className="mt-1 text-xs text-muted-foreground/80">{hint}</div>}
       </div>

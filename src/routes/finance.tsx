@@ -627,7 +627,7 @@ function FinancePage() {
         {summaryCards.map((card, i) => {
           const Icon = card.icon;
           return (
-            <Card key={i} className="rounded-xl border bg-card shadow-sm">
+            <Card key={i} className="border border-t-[3px] border-t-primary bg-card">
               <CardContent className="p-4">
                 <div
                   className={`mb-3 flex h-8 w-8 items-center justify-center rounded-lg ${card.bgClass}`}
@@ -635,7 +635,7 @@ function FinancePage() {
                   <Icon className={`h-4 w-4 ${card.colorClass}`} />
                 </div>
                 <p className="text-xs text-muted-foreground mb-1">{card.label}</p>
-                <p className={`text-base font-bold break-all ${card.colorClass}`}>
+                <p className={`font-serif text-lg font-bold break-all ${card.colorClass}`}>
                   {card.isCount ? (
                     <CountUp target={card.value} />
                   ) : (

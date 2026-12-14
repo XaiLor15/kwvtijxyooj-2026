@@ -1,7 +1,7 @@
 // Part of the /activities page (split out of src/routes/activities.tsx).
 import { CategoryIcon } from "./category-icon";
 import { DateBlock, RelativeChip } from "./date-block";
-import { CATEGORY_BAND, CAT_COLORS, type EventCollection, type EventStats, fmtKip } from "./shared";
+import { CAT_COLORS, type EventCollection, type EventStats, fmtKip } from "./shared";
 import { formatLaoDate } from "@/lib/dates";
 import { getEventStatus } from "@/lib/events-data";
 import { percent } from "@/lib/money";
@@ -24,7 +24,6 @@ export function EventCard({
   onDelete?: () => void;
 }) {
   const past = getEventStatus(ev) === "past";
-  const bandClass = CATEGORY_BAND[ev.category] ?? "from-emerald-800 to-emerald-500";
   const cat = CAT_COLORS[ev.category];
   const pct = collection ? percent(collection.collected, collection.expected) : 0;
 
@@ -42,7 +41,7 @@ export function EventCard({
       className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${past ? "" : "border-primary/30"}`}
     >
       {/* Thin category band */}
-      <div className={`h-1.5 bg-gradient-to-r ${bandClass} ${past ? "opacity-50" : ""}`} />
+      <div className={`h-[3px] bg-primary ${past ? "opacity-40" : ""}`} />
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start gap-3">
