@@ -68,9 +68,15 @@ export function Emblem({ className }: { className?: string }) {
 
 export function SiteBrand({ className, large = false }: { className?: string; large?: boolean }) {
   return (
-    <Link to="/dashboard" className={cn("flex min-w-0 items-center gap-2 text-white sm:gap-3", className)}>
+    <Link
+      to="/dashboard"
+      className={cn("flex min-w-0 items-center gap-2 text-white sm:gap-3", className)}
+    >
       <Emblem
-        className={cn("shrink-0 transition-all", large ? "h-9 w-8 sm:h-12 sm:w-11 lg:h-16 lg:w-14" : "h-9 w-8 sm:h-11 sm:w-10")}
+        className={cn(
+          "shrink-0 transition-all",
+          large ? "h-9 w-8 sm:h-12 sm:w-11 lg:h-16 lg:w-14" : "h-9 w-8 sm:h-11 sm:w-10",
+        )}
       />
       <span className="min-w-0 leading-tight">
         <span
