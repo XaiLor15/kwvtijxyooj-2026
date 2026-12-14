@@ -334,7 +334,7 @@ function BarChart({ data }: { data: { label: string; value: number }[] }) {
             className="w-full rounded-t-sm transition-all duration-300"
             style={{
               height: `${Math.max(2, (d.value / max) * 64)}px`,
-              backgroundColor: i === data.length - 1 ? "#63065f" : "#e6c390",
+              backgroundColor: i === data.length - 1 ? "var(--brand-700)" : "var(--gold)",
             }}
           />
           <span className="text-[10px] text-muted-foreground">{d.label}</span>
@@ -658,8 +658,8 @@ function DashboardPage() {
   const femaleCount = MEMBERS.filter((m) => m.gender === "F").length;
   const otherCount = totalMembers - maleCount - femaleCount;
   const genderData = [
-    { label: "ຊາຍ", value: maleCount, color: "#63065f" },
-    { label: "ຍິງ", value: femaleCount, color: "#e6c390" },
+    { label: "ຊາຍ", value: maleCount, color: "var(--brand-700)" },
+    { label: "ຍິງ", value: femaleCount, color: "var(--gold)" },
     ...(otherCount > 0 ? [{ label: "ອື່ນໆ", value: otherCount, color: "#f59e0b" }] : []),
   ];
 
@@ -741,7 +741,7 @@ function DashboardPage() {
   return (
     <div className="bg-background">
       {/* ── Full-screen banner ── */}
-      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#3d0339] text-white">
+      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-brand-950 text-white">
         {heroSlides.length > 0 ? (
           heroSlides.map((n, i) => (
             <img
@@ -767,7 +767,7 @@ function DashboardPage() {
           )}
         >
           <div className="max-w-3xl">
-            <p className="text-sm text-gold">
+            <p className="text-sm text-gold-light">
               {today.weekday} · {today.full}
             </p>
             <h1 className="mt-2 font-serif text-4xl font-bold tracking-wide md:text-6xl">
@@ -780,7 +780,7 @@ function DashboardPage() {
               <button
                 type="button"
                 onClick={() => navigate({ to: "/news" })}
-                className="mt-5 line-clamp-1 border-l-2 border-gold pl-3 text-left text-base hover:text-gold"
+                className="mt-5 line-clamp-1 border-l-2 border-gold pl-3 text-left text-base hover:text-gold-light"
               >
                 {currentSlide.title}
               </button>
@@ -796,12 +796,12 @@ function DashboardPage() {
                   onClick={() => setSlide(i)}
                   className={cn(
                     "h-3 w-3 rounded-full transition-all",
-                    i === slide ? "scale-125 bg-gold" : "bg-white/80 hover:bg-white",
+                    i === slide ? "scale-125 bg-gold-light" : "bg-white/80 hover:bg-white",
                   )}
                 />
               ))}
             <span className="h-6 w-px bg-white/60" />
-            <Link to="/news" className="flex items-center gap-2 text-sm hover:text-gold">
+            <Link to="/news" className="flex items-center gap-2 text-sm hover:text-gold-light">
               ຂ່າວທັງໝົດ <span className="h-px w-6 bg-current" />
             </Link>
           </div>
@@ -927,10 +927,10 @@ function DashboardPage() {
                 >
                   <NewsImage src={featured.image} label={featured.cat} big />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-6 pb-6 pt-20 text-white sm:px-8">
-                    <span className="mb-2 block text-sm text-gold">
+                    <span className="mb-2 block text-sm text-gold-light">
                       【{featured.cat}】 {formatLaoDate(featured.date)} · ໂດຍ {featured.author}
                     </span>
-                    <span className="block text-xl font-bold leading-snug group-hover:text-gold md:text-2xl">
+                    <span className="block text-xl font-bold leading-snug group-hover:text-gold-light md:text-2xl">
                       {featured.title}
                     </span>
                     {featured.summary && (
@@ -1008,7 +1008,7 @@ function DashboardPage() {
                           【{n.urgent ? "ດ່ວນ" : n.category}】{" "}
                           <span className="tabular-nums">{dmy(n.date)}</span>
                         </span>
-                        <span className="mt-1 line-clamp-2 block font-bold group-hover:text-gold">
+                        <span className="mt-1 line-clamp-2 block font-bold group-hover:text-gold-light">
                           {n.title}
                         </span>
                       </span>
@@ -1044,7 +1044,7 @@ function DashboardPage() {
           ) : (
             <Emblem className="absolute left-1/2 top-1/2 h-3/4 w-auto -translate-x-1/2 -translate-y-1/2 text-primary/15" />
           )}
-          <div className="absolute bottom-0 right-0 w-full max-w-[380px] bg-gold/95 p-7 text-white">
+          <div className="absolute bottom-0 right-0 w-full max-w-[380px] bg-gold-deep p-7 text-white">
             <PortalHeading flush light title="ກິດຈະກຳຕໍ່ໄປ" subtitle="Upcoming" />
             {nextEvent ? (
               <div className="mt-4">
@@ -1072,8 +1072,8 @@ function DashboardPage() {
               <div className="mt-8 flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 sm:pl-6">
                   <p className="text-2xl">{mainLeader.name}</p>
-                  <span className="mt-4 block h-0.5 w-14 bg-gold" />
-                  <p className="mt-4 text-gold">{mainLeader.position}</p>
+                  <span className="mt-4 block h-0.5 w-14 bg-gold-light" />
+                  <p className="mt-4 text-gold-light">{mainLeader.position}</p>
                   <p className="mt-2 line-clamp-4 text-sm leading-7 text-white/85">
                     {mainLeader.bio ||
                       [mainLeader.gen, mainLeader.branch].filter(Boolean).join(" · ")}
@@ -1085,7 +1085,7 @@ function DashboardPage() {
                         ? navigate({ to: "/members", search: { member: mainLeader.id } })
                         : navigate({ to: "/leadership" })
                     }
-                    className="mt-5 inline-flex items-center gap-3 text-sm text-gold hover:text-white"
+                    className="mt-5 inline-flex items-center gap-3 text-sm text-gold-light hover:text-white"
                   >
                     ເບິ່ງລາຍລະອຽດ <span className="h-px w-6 bg-current" />
                   </button>
@@ -1118,8 +1118,8 @@ function DashboardPage() {
                         onPrimary
                         className="h-32 w-28 !rounded-b-[45%] !rounded-t-none text-2xl"
                       />
-                      <span className="text-sm group-hover:text-gold">{l.name}</span>
-                      <span className="-mt-2 text-xs text-gold">{l.position}</span>
+                      <span className="text-sm group-hover:text-gold-light">{l.name}</span>
+                      <span className="-mt-2 text-xs text-gold-light">{l.position}</span>
                       {(l.gen || l.branch) && (
                         <span className="-mt-2.5 text-[11px] text-white/60">
                           {[l.gen, l.branch].filter(Boolean).join(" · ")}
@@ -1135,7 +1135,7 @@ function DashboardPage() {
       </section>
 
       {/* ── Activities + elders ── */}
-      <section className="bg-[#f6f3f6] py-16 dark:bg-muted/30">
+      <section className="bg-brand-50 py-16 dark:bg-muted/30">
         <div className={cn(wrap, "grid grid-cols-1 gap-12 lg:grid-cols-2")}>
           <div className="min-w-0">
             <PortalHeading flush title="ກິດຈະກຳ" subtitle="Clan Activities" to="/activities" />
@@ -1151,13 +1151,13 @@ function DashboardPage() {
                       onClick={() => navigate({ to: "/activities" })}
                       className={cn(
                         "group flex min-h-56 flex-col p-7 text-left",
-                        i === 0 ? "bg-[#63065f] text-white" : "bg-card",
+                        i === 0 ? "bg-primary text-white" : "bg-card",
                       )}
                     >
                       <span
                         className={cn(
                           "mb-3 self-start px-2 py-0.5 text-xs",
-                          i === 0 ? "bg-gold text-white" : "bg-primary-subtle text-primary",
+                          i === 0 ? "bg-gold-deep text-white" : "bg-primary-subtle text-primary",
                         )}
                       >
                         {e.status === "upcoming" ? "ກຳລັງຈະຈັດ" : "ຈັດແລ້ວ"} · {relativeDay(e.date)}
@@ -1178,7 +1178,7 @@ function DashboardPage() {
                       <span
                         className={cn(
                           "mt-auto pt-4 text-sm",
-                          i === 0 ? "text-gold" : "text-primary",
+                          i === 0 ? "text-gold-light" : "text-primary",
                         )}
                       >
                         {formatLaoDate(e.date)}
@@ -1263,7 +1263,7 @@ function DashboardPage() {
 
       {/* ── Gold band: finance ── */}
       <section className="relative py-16">
-        <div className="absolute inset-x-0 top-0 h-[62%] bg-gold/85" />
+        <div className="absolute inset-x-0 top-0 h-[62%] bg-gold-soft" />
         <div className={cn(wrap, "relative")}>
           <PortalHeading flush center title="ສະຫຼຸບການເງິນ" subtitle="Clan Finance" />
           {!canSeeMoney ? (
@@ -1283,7 +1283,7 @@ function DashboardPage() {
                     key={f.label}
                     type="button"
                     onClick={() => navigate({ to: "/finance" })}
-                    className="bg-gradient-to-br from-[#75237d] to-[#9b3379] px-4 py-8 text-center text-white shadow-lg transition-transform hover:-translate-y-1"
+                    className="bg-gradient-to-br from-brand-800 to-brand-600 px-4 py-8 text-center text-white shadow-lg transition-transform hover:-translate-y-1"
                   >
                     <span className="block text-sm text-white/80">{f.label}</span>
                     <span className="mt-2 block font-serif text-xl font-bold tabular-nums sm:text-2xl">
@@ -1418,7 +1418,7 @@ function DashboardPage() {
       </section>
 
       {/* ── Quick links on a dashed line ── */}
-      <section className="bg-gradient-to-b from-background to-[#f3eef3] pb-20 pt-6 dark:to-muted/30">
+      <section className="bg-gradient-to-b from-background to-brand-50 pb-20 pt-6 dark:to-muted/30">
         <div className="relative">
           <span className="absolute inset-x-0 bottom-2.5 border-t border-dashed border-primary/60" />
           <div className={cn(wrap, "relative flex justify-between gap-2 overflow-x-auto")}>
@@ -1435,7 +1435,7 @@ function DashboardPage() {
                 to={q.to}
                 className="group flex shrink-0 flex-col items-center gap-5"
               >
-                <span className="font-serif text-lg font-bold text-primary group-hover:text-gold sm:text-xl">
+                <span className="font-serif text-lg font-bold text-primary group-hover:text-gold-deep sm:text-xl">
                   {q.label}
                 </span>
                 <span className="h-5 w-5 rounded-full border border-dashed border-primary bg-background group-hover:bg-gold" />

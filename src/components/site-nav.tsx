@@ -100,11 +100,11 @@ export function SiteBrand({ className, large = false }: { className?: string; la
 export function TopNav({ large = false }: { large?: boolean }) {
   const isActive = useIsActive();
   const item = cn(
-    "relative inline-flex items-center gap-1 px-3 py-2 font-bold text-white outline-none transition-colors hover:text-gold xl:px-3.5",
-    "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100",
+    "relative inline-flex items-center gap-1 px-3 py-2 font-bold text-white outline-none transition-colors hover:text-gold-light xl:px-3.5",
+    "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-gold-light after:transition-transform hover:after:scale-x-100",
     large ? "text-[19px]" : "text-[17px]",
   );
-  const active = "text-gold after:scale-x-100";
+  const active = "text-gold-light after:scale-x-100";
   return (
     <nav aria-label="ເມນູຫຼັກ" className="hidden items-center lg:flex">
       {NAV_GROUPS.map((g) => {
@@ -123,15 +123,15 @@ export function TopNav({ large = false }: { large?: boolean }) {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              className="min-w-48 rounded-none border-0 border-t-[3px] border-t-gold bg-[#63065f]/95 p-1 text-white"
+              className="min-w-48 rounded-none border-0 border-t-[3px] border-t-gold bg-brand-800/95 p-1 text-white"
             >
               {g.items.map((i) => (
                 <DropdownMenuItem
                   key={i.url}
                   asChild
-                  className="rounded-none px-4 py-2.5 text-[15px] text-white focus:bg-white/10 focus:text-gold"
+                  className="rounded-none px-4 py-2.5 text-[15px] text-white focus:bg-white/10 focus:text-gold-light"
                 >
-                  <Link to={i.url} className={cn(isActive(i.url) && "text-gold")}>
+                  <Link to={i.url} className={cn(isActive(i.url) && "text-gold-light")}>
                     {i.title}
                   </Link>
                 </DropdownMenuItem>
@@ -155,8 +155,8 @@ export function MenuSheet({ pill = false }: { pill?: boolean }) {
           type="button"
           aria-label="ເປີດເມນູ"
           className={cn(
-            "flex shrink-0 items-center justify-center text-white transition-colors hover:text-gold",
-            pill ? "h-10 w-12 rounded-l-full bg-[#63065f] pl-1 sm:w-16 lg:-mr-12" : "h-10 w-10",
+            "flex shrink-0 items-center justify-center text-white transition-colors hover:text-gold-light",
+            pill ? "h-10 w-12 rounded-l-full bg-brand-800 pl-1 sm:w-16 lg:-mr-12" : "h-10 w-10",
           )}
         >
           <Menu className="h-7 w-7" strokeWidth={1.75} />
@@ -173,7 +173,7 @@ export function MenuSheet({ pill = false }: { pill?: boolean }) {
           {NAV_GROUPS.map((g) => (
             <div key={g.label} className="border-b border-white/10 py-2 last:border-0">
               {g.items.length > 1 && (
-                <div className="px-3 pb-1 pt-2 font-serif text-lg font-bold text-gold">
+                <div className="px-3 pb-1 pt-2 font-serif text-lg font-bold text-gold-light">
                   {g.label}
                 </div>
               )}
@@ -183,9 +183,9 @@ export function MenuSheet({ pill = false }: { pill?: boolean }) {
                   to={i.url}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "block px-3 py-2.5 text-base transition-colors hover:text-gold",
+                    "block px-3 py-2.5 text-base transition-colors hover:text-gold-light",
                     g.items.length === 1 && "font-serif text-lg font-bold",
-                    isActive(i.url) && "text-gold",
+                    isActive(i.url) && "text-gold-light",
                   )}
                 >
                   {i.title}
@@ -230,15 +230,17 @@ export function PageBanner({ path }: { path: string }) {
             className="mt-5 flex flex-wrap items-center gap-2 text-sm text-white/85"
           >
             <Home className="h-4 w-4" />
-            <Link to="/dashboard" className="hover:text-gold">
+            <Link to="/dashboard" className="hover:text-gold-light">
               ໜ້າຫຼັກ
             </Link>
             <span className="text-white/50">/</span>
-            <span className={cn(!page || page.title === label ? "text-gold" : "")}>{label}</span>
+            <span className={cn(!page || page.title === label ? "text-gold-light" : "")}>
+              {label}
+            </span>
             {page && page.title !== label && (
               <>
                 <span className="text-white/50">/</span>
-                <span className="text-gold">{page.title}</span>
+                <span className="text-gold-light">{page.title}</span>
               </>
             )}
           </nav>
@@ -283,7 +285,11 @@ export function SiteFooter() {
               <div key={g.label}>
                 <p className="font-bold">{g.label}</p>
                 {g.items.map((i) => (
-                  <Link key={i.url} to={i.url} className="block text-white/85 hover:text-gold">
+                  <Link
+                    key={i.url}
+                    to={i.url}
+                    className="block text-white/85 hover:text-gold-light"
+                  >
                     {i.title}
                   </Link>
                 ))}
@@ -304,7 +310,7 @@ export function SiteFooter() {
                 to={to}
                 aria-label={label}
                 title={label}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/70 text-[#63065f] transition-colors hover:bg-gold hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 transition-colors hover:bg-gold-deep hover:ring-gold-deep"
               >
                 <Icon className="h-5 w-5" />
               </Link>
@@ -312,7 +318,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="bg-[#3d0339] px-4 py-4 text-center text-xs tracking-wide text-white/85">
+      <div className="bg-brand-950 px-4 py-4 text-center text-xs tracking-wide text-white/85">
         ສະຫງວນລິຂະສິດ © {new Date().getFullYear()} Kwv Tij Hmoob Xyooj · ລະບົບຄຸ້ມຄອງຕະກູນ
       </div>
     </footer>
@@ -333,7 +339,7 @@ export function BackToTop() {
       type="button"
       aria-label="ກັບຂຶ້ນເທິງ"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="print:hidden fixed bottom-8 right-6 z-40 flex h-10 w-10 items-center justify-center bg-gold/90 text-white shadow transition-colors hover:bg-gold"
+      className="print:hidden fixed bottom-8 right-6 z-40 flex h-10 w-10 items-center justify-center bg-gold-deep/95 text-white shadow transition-colors hover:bg-gold-deep"
     >
       <ArrowUp className="h-5 w-5" />
     </button>

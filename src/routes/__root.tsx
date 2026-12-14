@@ -86,15 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "ລະບົບຄຸ້ມຄອງຂໍ້ມູນສະມາຊິກ, ກິດຈະກຳ ແລະ ການເງິນຕະກູນ",
       },
     ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Phetsarath:wght@400;700&display=swap",
-      },
-      { rel: "stylesheet", href: appCss },
-    ],
+    links: [{ rel: "stylesheet", href: appCss }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
