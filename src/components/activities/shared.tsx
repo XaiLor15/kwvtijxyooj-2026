@@ -41,16 +41,6 @@ export const CATEGORY_ICON: Record<string, LucideIcon> = {
   ຊ່ວຍເຫຼືອຜ່າຕັດ: HeartPulse,
 };
 
-// Category → accent classes for the card cover band
-export const CATEGORY_BAND: Record<string, string> = {
-  ງານຕະກູນ: "from-emerald-800 to-emerald-500",
-  ງານສົບ: "from-slate-700  to-slate-500",
-  ປະຊຸມ: "from-sky-800    to-sky-500",
-  ງານບຸນ: "from-amber-800  to-amber-500",
-  ງານດອງ: "from-pink-700   to-pink-400",
-  ຊ່ວຍເຫຼືອຜ່າຕັດ: "from-rose-800   to-rose-500",
-};
-
 /** Money collected from fund members for one event (members/admins only). */
 export interface EventCollection {
   collected: number;

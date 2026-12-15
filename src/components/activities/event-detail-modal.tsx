@@ -6,7 +6,7 @@ import { ExpensesTab } from "./expenses-tab";
 import { GalleryTab } from "./gallery-tab";
 import { InfoTab } from "./info-tab";
 import { ParticipantsTab } from "./participants-tab";
-import { CATEGORY_BAND, eventStatus, fmt } from "./shared";
+import { eventStatus, fmt } from "./shared";
 import { useEvents } from "@/lib/events-store";
 import { useGallery } from "@/lib/gallery-store";
 import { useParticipants } from "@/lib/participants-store";
@@ -62,9 +62,7 @@ export function EventDetailModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hero band */}
-        <div
-          className={`bg-gradient-to-br ${CATEGORY_BAND[selected.category] ?? "from-emerald-800 to-emerald-500"} p-8 relative`}
-        >
+        <div className="portal-stripes relative p-8">
           <div className="absolute top-4 right-4 flex items-center gap-2">
             {onRequestDelete && (
               <button
@@ -149,7 +147,7 @@ export function EventDetailModal({
                 onClick={() => setDetailTab(id)}
                 className={`flex items-center gap-1.5 px-4 py-3 border-b-2 text-xs whitespace-nowrap transition ${
                   detailTab === id
-                    ? "border-emerald-700 text-emerald-800 font-bold"
+                    ? "border-primary text-primary font-bold"
                     : "border-transparent text-muted-foreground hover:text-foreground hover:border-emerald-300"
                 }`}
               >

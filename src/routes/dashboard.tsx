@@ -13,7 +13,10 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 import { useState, useEffect } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
+import { PersonAvatar } from "@/components/person-avatar";
+import { Emblem } from "@/components/site-nav";
 import { Crown, Award } from "lucide-react";
 import { useMembers } from "@/lib/members-data";
 import { getEventStatus } from "@/lib/events-data";
@@ -25,12 +28,11 @@ import { useElders } from "@/lib/elders-store";
 import { useNews } from "@/lib/news-store";
 import { usePermissions, type Module } from "@/lib/permissions";
 import { textOf } from "@/lib/utils";
-import { RelativeChip } from "@/components/activities/date-block";
 import { positionRank } from "@/components/leadership/shared";
 import { canReadPrivate } from "@/lib/auth-state";
-import { dm, dmy, formatLaoDate, LAO_MONTHS, LAO_WEEKDAYS, relativeDay } from "@/lib/dates";
+import { dmy, formatLaoDate, LAO_MONTHS, LAO_WEEKDAYS, relativeDay } from "@/lib/dates";
 import { DateTile } from "@/components/portal/date-tile";
-import { PortalSection } from "@/components/portal/portal-section";
+import { MoreLink, PortalHeading } from "@/components/portal/portal-section";
 import { activityParticipantStats } from "@/lib/fund-finance";
 import { useFundMembers } from "@/lib/fund-members-store";
 import { MAX_PLAUSIBLE_AGE } from "@/lib/lineage";
@@ -332,59 +334,13 @@ function BarChart({ data }: { data: { label: string; value: number }[] }) {
             className="w-full rounded-t-sm transition-all duration-300"
             style={{
               height: `${Math.max(2, (d.value / max) * 64)}px`,
-              backgroundColor:
-                i === data.length - 1
-                  ? "var(--color-emerald-500, #10b981)"
-                  : "var(--color-emerald-200, #a7f3d0)",
+              backgroundColor: i === data.length - 1 ? "var(--brand-700)" : "var(--gold)",
             }}
           />
           <span className="text-[10px] text-muted-foreground">{d.label}</span>
         </div>
       ))}
     </div>
-  );
-}
-
-// Donut chart
-function DonutChart({
-  segments,
-}: {
-  segments: { label?: string; value: number; color: string }[];
-}) {
-  const total = segments.reduce((a, b) => a + b.value, 0);
-  let offset = 0;
-  const r = 36,
-    cx = 44,
-    cy = 44,
-    circ = 2 * Math.PI * r;
-  return (
-    <svg width="88" height="88" viewBox="0 0 88 88" className="shrink-0">
-      {segments.map((seg, i) => {
-        const pct = total > 0 ? seg.value / total : 0; // no data yet: draw nothing instead of NaN
-        const dash = pct * circ;
-        const gap = circ - dash;
-        const el = (
-          <circle
-            key={i}
-            cx={cx}
-            cy={cy}
-            r={r}
-            fill="none"
-            stroke={seg.color}
-            strokeWidth="12"
-            strokeDasharray={`${dash} ${gap}`}
-            strokeDashoffset={-offset * circ + circ / 4}
-            style={{ transition: "stroke-dasharray 0.5s ease" }}
-          />
-        );
-        offset += pct;
-        return el;
-      })}
-      <circle cx={cx} cy={cy} r="24" fill="white" />
-      <text x={cx} y={cy + 5} textAnchor="middle" fontSize="11" fill="#374151" fontWeight="600">
-        {total}
-      </text>
-    </svg>
   );
 }
 
@@ -505,7 +461,7 @@ function DashboardPage() {
   // ----- Recent members (highest id = newest) -----
   const recentMembers = [...MEMBERS]
     .sort((a, b) => b.id - a.id)
-    .slice(0, 5)
+    .slice(0, 6)
     .map((m) => ({
       id: m.id,
       name: m.name,
@@ -527,7 +483,7 @@ function DashboardPage() {
         positionRank(a.position) - positionRank(b.position) ||
         a.id - b.id,
     )
-    .slice(0, 3)
+    .slice(0, 5)
     .map((l) => {
       const m = l.memberId ? membersById.get(l.memberId) : undefined;
       return {
@@ -538,6 +494,8 @@ function DashboardPage() {
         gen: textOf(l.generation) || (m ? `Phaj ${m.gen}` : ""),
         branch: textOf(l.lineage) || l.branch || "",
         initials: textOf(l.initials) || deriveInitials(l.name || ""),
+        photo: l.photo,
+        bio: l.bio,
       };
     });
 
@@ -617,9 +575,6 @@ function DashboardPage() {
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   const dataChecks = isMember
     ? [
-        MEMBERS.length > 20 && !MEMBERS.some((m) => m.gender === "F")
-          ? `ບໍ່ມີສະມາຊິກຍິງເລີຍ (${MEMBERS.length} ຄົນເປັນຊາຍໝົດ) — ອາດປ້ອນເພດບໍ່ຄົບ`
-          : "",
         MEMBERS.filter((m) => m.age > MAX_PLAUSIBLE_AGE).length
           ? `${MEMBERS.filter((m) => m.age > MAX_PLAUSIBLE_AGE).length} ຄົນ ອາຍຸເກີນ ${MAX_PLAUSIBLE_AGE} ປີ — ກວດວັນເກີດ`
           : "",
@@ -652,20 +607,11 @@ function DashboardPage() {
     .sort((a, b) => a - b)
     .map((g) => ({ label: `Phaj ${g}`, value: genCounts[g] }));
 
-  // ----- Gender split -----
-  const maleCount = MEMBERS.filter((m) => m.gender === "M").length;
-  const femaleCount = MEMBERS.filter((m) => m.gender === "F").length;
-  const otherCount = totalMembers - maleCount - femaleCount;
-  const genderData = [
-    { label: "ຊາຍ", value: maleCount, color: "#1e3a5f" },
-    { label: "ຍິງ", value: femaleCount, color: "#8b5cf6" },
-    ...(otherCount > 0 ? [{ label: "ອື່ນໆ", value: otherCount, color: "#f59e0b" }] : []),
-  ];
-
   // ----- Elders preview (store first, fallback to derived list from members)
   const eldersSource = eldersAll;
-  const eldersPreview = [...eldersSource].slice(0, 4).map((e) => ({
+  const eldersPreview = [...eldersSource].slice(0, 5).map((e) => ({
     id: e.id,
+    photo: e.photo,
     name: e.name || "—",
     role: e.position || textOf(e.role) || "ຜູ້ອາວຸໂສ",
     gen: textOf(e.generation),
@@ -715,147 +661,204 @@ function DashboardPage() {
       </div>
     );
 
+  // ----- Banner slides: news that has a picture -----
+  const heroSlides = newsPreview.filter((n) => imageUrl(n.image)).slice(0, 5);
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    if (heroSlides.length < 2) return;
+    const t = setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 6000);
+    return () => clearInterval(t);
+  }, [heroSlides.length]);
+  const currentSlide = heroSlides[slide % Math.max(1, heroSlides.length)];
+  const [mainLeader, ...otherLeaders] = leadersDisplay;
+  const [mainElder, ...otherElders] = eldersPreview;
+  const bandImage = imageUrl(featured?.image);
+  const wrap = "mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-11";
+  const empty = (text: string, light = false) => (
+    <p
+      className={cn("py-10 text-center text-sm", light ? "text-white/70" : "text-muted-foreground")}
+    >
+      {text}
+    </p>
+  );
+
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6 lg:p-8">
-      {/* Page header */}
-      <div className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
-            Kwv Tij Hmoob Xyooj
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            ລະບົບຄຸ້ມຄອງຕະກູນ — ສະມາຊິກ, ກິດຈະກຳ, ຂ່າວສານ ແລະ ກອງທຶນ
-          </p>
+    <div className="bg-background">
+      {/* ── Full-screen banner ── */}
+      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-brand-950 text-white">
+        {heroSlides.length > 0 ? (
+          heroSlides.map((n, i) => (
+            <img
+              key={n.id}
+              src={imageUrl(n.image)!}
+              alt=""
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover transition-opacity duration-1000",
+                i === slide ? "opacity-100" : "opacity-0",
+              )}
+            />
+          ))
+        ) : (
+          <div className="portal-stripes absolute inset-0">
+            <Emblem className="absolute right-[6%] top-1/2 h-[62%] w-auto -translate-y-1/2 text-white/10" />
+          </div>
+        )}
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+        <div
+          className={cn(
+            wrap,
+            "absolute inset-x-0 bottom-0 flex flex-col gap-8 pb-12 sm:flex-row sm:items-end sm:justify-between",
+          )}
+        >
+          <div className="max-w-3xl">
+            <p className="text-sm text-gold-light">
+              {today.weekday} · {today.full}
+            </p>
+            <h1 className="mt-2 font-serif text-4xl font-bold tracking-wide md:text-6xl">
+              Kwv Tij Hmoob Xyooj
+            </h1>
+            <p className="mt-3 text-white/85 md:text-lg">
+              ລະບົບຄຸ້ມຄອງຂໍ້ມູນຕະກູນ — ສະມາຊິກ, ຄະນະນຳ, ກິດຈະກຳ, ຂ່າວສານ ແລະ ກອງທຶນ
+            </p>
+            {currentSlide && (
+              <button
+                type="button"
+                onClick={() => navigate({ to: "/news" })}
+                className="mt-5 line-clamp-1 border-l-2 border-gold pl-3 text-left text-base hover:text-gold-light"
+              >
+                {currentSlide.title}
+              </button>
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-4">
+            {heroSlides.length > 1 &&
+              heroSlides.map((n, i) => (
+                <button
+                  key={n.id}
+                  type="button"
+                  aria-label={`ຮູບທີ ${i + 1}`}
+                  onClick={() => setSlide(i)}
+                  className={cn(
+                    "h-3 w-3 rounded-full transition-all",
+                    i === slide ? "scale-125 bg-gold-light" : "bg-white/80 hover:bg-white",
+                  )}
+                />
+              ))}
+            <span className="h-6 w-px bg-white/60" />
+            <Link to="/news" className="flex items-center gap-2 text-sm hover:text-gold-light">
+              ຂ່າວທັງໝົດ <span className="h-px w-6 bg-current" />
+            </Link>
+          </div>
         </div>
-        <div className="text-left sm:text-right">
-          <p className="text-sm font-semibold text-foreground">{today.weekday || " "}</p>
-          <p className="text-xs text-muted-foreground">{today.full}</p>
-        </div>
-      </div>
+      </section>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {stats.map((s, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => navigate({ to: s.to })}
-            className="group rounded-xl border border-border border-t-[3px] border-t-primary bg-card p-4 text-left shadow-sm transition-all hover:shadow-md"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-2xl font-bold tracking-tight text-foreground tabular-nums">
-                {s.value}
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary">
-                <span className="h-4 w-4">{icons[s.icon] || icons.members}</span>
-              </span>
-            </div>
-            <p className="mt-1 text-xs font-semibold text-foreground/80">{s.label}</p>
-            <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{s.growth}</p>
-          </button>
-        ))}
-      </div>
-
-      {/* Things worth knowing */}
-      {(nextEvent || urgentNews || (overdue && overdue.rows > 0) || dataChecks.length > 0) && (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
-          {nextEvent && (
-            <button
-              type="button"
-              onClick={() => navigate({ to: "/activities" })}
-              className="flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/5 p-3 text-left transition hover:bg-primary/10"
-            >
-              <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-              <span className="min-w-0">
-                <span className="block text-[11px] font-semibold text-primary">
-                  ກິດຈະກຳຕໍ່ໄປ · {relativeDay(nextEvent.date)}
-                </span>
-                <span className="block truncate text-sm font-semibold">{nextEvent.title}</span>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {formatLaoDate(nextEvent.date)}
-                  {nextEvent.location ? ` · ${nextEvent.location}` : ""}
-                </span>
-              </span>
-            </button>
-          )}
-          {urgentNews && (
-            <button
-              type="button"
-              onClick={() => navigate({ to: "/news" })}
-              className={`flex items-start gap-3 rounded-lg border p-3 text-left transition hover:bg-muted/50 ${urgentNews.urgent ? "border-rose-200 bg-rose-50/50 dark:bg-rose-950/20" : "border-amber-200 bg-amber-50/40 dark:bg-amber-950/20"}`}
-            >
-              <Megaphone
-                className={`mt-0.5 h-5 w-5 shrink-0 ${urgentNews.urgent ? "text-rose-600" : "text-amber-600"}`}
-              />
-              <span className="min-w-0">
-                <span
-                  className={`block text-[11px] font-semibold ${urgentNews.urgent ? "text-rose-700" : "text-amber-700"}`}
-                >
-                  {urgentNews.urgent ? "ປະກາດດ່ວນ" : "ປະກາດສຳຄັນ"} · {dmy(urgentNews.date)}
-                </span>
-                <span className="line-clamp-2 text-sm font-semibold">{urgentNews.title}</span>
-              </span>
-            </button>
-          )}
-          {overdue && overdue.rows > 0 && (
-            <button
-              type="button"
-              onClick={() => navigate({ to: "/donation-tracking" })}
-              className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive-subtle p-3 text-left transition hover:opacity-90"
-            >
-              <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
-              <span className="min-w-0">
-                <span className="block text-[11px] font-semibold text-destructive">ຄ້າງຈ່າຍ</span>
-                <span className="block text-sm font-semibold tabular-nums">
-                  {formatKip(overdue.amount)}
-                </span>
-                <span className="block text-xs text-muted-foreground">
-                  {overdue.people} ຄົນ · {overdue.rows} ລາຍການ
-                </span>
-              </span>
-            </button>
-          )}
-          {dataChecks.length > 0 && (
-            <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/40 p-3 dark:bg-amber-950/20">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-              <span className="min-w-0">
-                <span className="block text-[11px] font-semibold text-amber-700">ຂໍ້ມູນທີ່ຄວນກວດ</span>
-                {dataChecks.map((c) => (
-                  <span key={c} className="block text-xs text-foreground/80">
-                    {c}
+      <div className={cn(wrap, "space-y-4 pt-10")}>
+        {/* Things worth knowing */}
+        {(nextEvent || urgentNews || (overdue && overdue.rows > 0) || dataChecks.length > 0) && (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+            {nextEvent && (
+              <button
+                type="button"
+                onClick={() => navigate({ to: "/activities" })}
+                className="flex items-start gap-3 border border-primary/30 bg-primary/5 p-3 text-left transition hover:bg-primary/10"
+              >
+                <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-semibold text-primary">
+                    ກິດຈະກຳຕໍ່ໄປ · {relativeDay(nextEvent.date)}
                   </span>
-                ))}
-              </span>
-            </div>
+                  <span className="block truncate text-sm font-semibold">{nextEvent.title}</span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {formatLaoDate(nextEvent.date)}
+                    {nextEvent.location ? ` · ${nextEvent.location}` : ""}
+                  </span>
+                </span>
+              </button>
+            )}
+            {urgentNews && (
+              <button
+                type="button"
+                onClick={() => navigate({ to: "/news" })}
+                className={`flex items-start gap-3 border p-3 text-left transition hover:bg-muted/50 ${urgentNews.urgent ? "border-rose-200 bg-rose-50/50 dark:bg-rose-950/20" : "border-amber-200 bg-amber-50/40 dark:bg-amber-950/20"}`}
+              >
+                <Megaphone
+                  className={`mt-0.5 h-5 w-5 shrink-0 ${urgentNews.urgent ? "text-rose-600" : "text-amber-600"}`}
+                />
+                <span className="min-w-0">
+                  <span
+                    className={`block text-[11px] font-semibold ${urgentNews.urgent ? "text-rose-700" : "text-amber-700"}`}
+                  >
+                    {urgentNews.urgent ? "ປະກາດດ່ວນ" : "ປະກາດສຳຄັນ"} · {dmy(urgentNews.date)}
+                  </span>
+                  <span className="line-clamp-2 text-sm font-semibold">{urgentNews.title}</span>
+                </span>
+              </button>
+            )}
+            {overdue && overdue.rows > 0 && (
+              <button
+                type="button"
+                onClick={() => navigate({ to: "/donation-tracking" })}
+                className="flex items-start gap-3 border border-destructive/30 bg-destructive-subtle p-3 text-left transition hover:opacity-90"
+              >
+                <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-semibold text-destructive">ຄ້າງຈ່າຍ</span>
+                  <span className="block text-sm font-semibold tabular-nums">
+                    {formatKip(overdue.amount)}
+                  </span>
+                  <span className="block text-xs text-muted-foreground">
+                    {overdue.people} ຄົນ · {overdue.rows} ລາຍການ
+                  </span>
+                </span>
+              </button>
+            )}
+            {dataChecks.length > 0 && (
+              <div className="flex items-start gap-3 border border-amber-200 bg-amber-50/40 p-3 dark:bg-amber-950/20">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-semibold text-amber-700">ຂໍ້ມູນທີ່ຄວນກວດ</span>
+                  {dataChecks.map((c) => (
+                    <span key={c} className="block text-xs text-foreground/80">
+                      {c}
+                    </span>
+                  ))}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Quick actions */}
+        {visibleQuickActions.length > 0 && (
+          <div className="quick-actions flex flex-wrap gap-2">
+            {visibleQuickActions.map((a, i) => (
+              <button
+                key={i}
+                onClick={() =>
+                  navigate({ to: a.to, search: "search" in a ? a.search : undefined } as never)
+                }
+                className="inline-flex items-center gap-2 border border-primary/40 bg-card px-4 py-2 text-sm text-primary transition-colors hover:bg-primary hover:text-white"
+              >
+                <span className="h-3.5 w-3.5">{icons[a.icon] || icons.plus}</span>
+                {a.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* ── News + announcements ── */}
+      <section className="py-14">
+        <div
+          className={cn(
+            wrap,
+            "grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-0",
           )}
-        </div>
-      )}
-
-      {/* Quick actions */}
-      {visibleQuickActions.length > 0 && (
-        <div className="quick-actions flex flex-wrap gap-2">
-          {visibleQuickActions.map((a, i) => (
-            <button
-              key={i}
-              onClick={() =>
-                navigate({ to: a.to, search: "search" in a ? a.search : undefined } as never)
-              }
-              className="inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:border-primary hover:text-primary"
-            >
-              <span className="h-3.5 w-3.5 text-primary">{icons[a.icon] || icons.plus}</span>
-              {a.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* ── Portal: main column + sidebar ── */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0 space-y-6">
-          {/* News */}
-          <PortalSection title="ຂ່າວສານ" to="/news" linkLabel="ຂ່າວທັງໝົດ">
+        >
+          <div className="min-w-0 lg:border-r lg:pr-8">
+            <PortalHeading flush title="ຂ່າວສານ" subtitle="Clan News" to="/news" />
             {!featured ? (
-              <div className="flex flex-col items-center gap-2 py-10 text-center text-muted-foreground">
+              <div className="flex flex-col items-center gap-2 py-14 text-center text-muted-foreground">
                 <Newspaper className="h-10 w-10 opacity-40" />
                 <p className="text-sm">ຍັງບໍ່ມີຂ່າວ</p>
               </div>
@@ -864,326 +867,513 @@ function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => navigate({ to: "/news" })}
-                  className="grid w-full grid-cols-1 gap-5 text-left md:grid-cols-2"
+                  className="group relative mt-7 block aspect-[16/9] w-full overflow-hidden text-left"
                 >
-                  <div className="aspect-[16/9] overflow-hidden rounded-md md:aspect-auto md:min-h-56">
-                    <NewsImage src={featured.image} label={featured.cat} big />
-                  </div>
-                  <div className="min-w-0 space-y-3">
-                    <div className="flex flex-wrap items-center gap-2 text-sm">
-                      <span className="rounded bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-                        {featured.cat}
-                      </span>
-                      <span className="text-muted-foreground tabular-nums">
-                        {dmy(featured.date)}
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold leading-snug text-primary sm:text-2xl">
+                  <NewsImage src={featured.image} label={featured.cat} big />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-6 pb-6 pt-20 text-white sm:px-8">
+                    <span className="mb-2 block text-sm text-gold-light">
+                      【{featured.cat}】 {formatLaoDate(featured.date)} · ໂດຍ {featured.author}
+                    </span>
+                    <span className="block text-xl font-bold leading-snug group-hover:text-gold-light md:text-2xl">
                       {featured.title}
-                    </h3>
+                    </span>
                     {featured.summary && (
-                      <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                        {featured.summary} <span className="text-primary">…( ອ່ານຕໍ່ )</span>
-                      </p>
+                      <span className="mt-3 line-clamp-2 border-t border-white/40 pt-3 text-sm text-white/85">
+                        {featured.summary}
+                      </span>
                     )}
-                    <p className="text-xs text-muted-foreground">ໂດຍ {featured.author}</p>
-                  </div>
+                  </span>
                 </button>
                 {moreNews.length > 0 && (
-                  <>
-                    <div className="my-6 border-t border-dashed" />
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                      {moreNews.slice(0, 3).map((n) => (
-                        <button
-                          key={n.id}
-                          type="button"
-                          onClick={() => navigate({ to: "/news" })}
-                          className="group space-y-2 self-start text-left"
-                        >
-                          <div className="aspect-[16/9] overflow-hidden rounded-md">
-                            <NewsImage src={n.image} label={n.cat} />
-                          </div>
-                          <p className="text-xs text-muted-foreground">
-                            <span className="font-semibold text-primary">{n.cat}</span> ·{" "}
-                            <span className="tabular-nums">{dmy(n.date)}</span>
-                          </p>
-                          <p className="line-clamp-2 text-sm font-bold leading-snug text-primary group-hover:underline">
-                            {n.title}
-                          </p>
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </>
-            )}
-          </PortalSection>
-
-          {/* Activities */}
-          <PortalSection title="ກິດຈະກຳ" to="/activities" linkLabel="ກິດຈະກຳທັງໝົດ">
-            {eventsPreview.length === 0 ? (
-              <p className="py-6 text-center text-sm text-muted-foreground">ຍັງບໍ່ມີກິດຈະກຳ</p>
-            ) : (
-              <ul className="divide-y [&>li:first-child>button]:pt-0 [&>li:last-child>button]:pb-0">
-                {eventsPreview.map((e) => (
-                  <li key={e.id}>
-                    <button
-                      type="button"
-                      onClick={() => navigate({ to: "/activities" })}
-                      className="group flex w-full items-center gap-4 py-3 text-left"
-                    >
-                      <DateTile date={e.date} />
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-start justify-between gap-2">
-                          <span className="font-semibold leading-snug text-primary group-hover:underline">
-                            {e.title}
-                          </span>
-                          <RelativeChip date={e.date} />
+                  <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-3">
+                    {moreNews.slice(0, 2).map((n) => (
+                      <button
+                        key={n.id}
+                        type="button"
+                        onClick={() => navigate({ to: "/news" })}
+                        className="group self-start text-left"
+                      >
+                        <span className="relative block aspect-[16/10] overflow-hidden">
+                          <NewsImage src={n.image} label={n.cat} />
+                          <DateTile
+                            date={n.date}
+                            className="absolute bottom-0 left-0 w-16 py-1.5"
+                          />
                         </span>
-                        <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-                          <span>
-                            {formatLaoDate(e.date)}
-                            {e.time ? ` · ${e.time}` : ""}
-                          </span>
-                          {e.location && <span>{e.location}</span>}
-                          <span>{e.count} ຄົນເຂົ້າຮ່ວມ</span>
+                        <span className="mt-3 line-clamp-2 border-l-2 border-primary pl-2.5 text-[15px] leading-snug group-hover:text-primary">
+                          {n.title}
                         </span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </PortalSection>
-
-          {/* Finance (members only) */}
-          <PortalSection title="ສະຫຼຸບການເງິນ" to="/finance" linkLabel="ການເງິນທັງໝົດ">
-            {!canSeeMoney ? (
-              <FinanceUnavailable state={finState} compact />
-            ) : (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { label: "ຍອດຄົງເຫຼືອ", value: formatKip(balance), cls: "text-foreground" },
-                    {
-                      label: "ລາຍຮັບ",
-                      value: formatKip(income),
-                      cls: "text-emerald-700 dark:text-emerald-400",
-                    },
-                    {
-                      label: "ລາຍຈ່າຍ",
-                      value: formatKip(expense),
-                      cls: "text-rose-700 dark:text-rose-400",
-                    },
-                    { label: "ທຸລະກຳ", value: String(txns.length), cls: "text-foreground" },
-                  ].map((f) => (
-                    <div key={f.label} className="rounded-md border bg-muted/40 p-3">
-                      <p className="text-[11px] font-medium text-muted-foreground">{f.label}</p>
-                      <p className={`mt-0.5 text-base font-semibold tabular-nums ${f.cls}`}>
-                        {f.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-                <div>
-                  <p className="mb-1 text-xs font-semibold text-muted-foreground">ທຸລະກຳລ່າສຸດ</p>
-                  {recentTxns.length === 0 ? (
-                    <p className="py-3 text-xs text-muted-foreground">ຍັງບໍ່ມີທຸລະກຳ</p>
-                  ) : (
-                    <ul className="divide-y [&>li:first-child>button]:pt-0 [&>li:last-child>button]:pb-0">
-                      {recentTxns.map((t, i) => (
-                        <li key={i} className="flex items-center justify-between gap-3 py-2">
-                          <span className="min-w-0">
-                            <span className="block truncate text-sm">{t.desc}</span>
-                            <span className="text-xs text-muted-foreground tabular-nums">
-                              {dmy(t.date)}
-                            </span>
-                          </span>
-                          <span
-                            className={`shrink-0 text-sm font-semibold tabular-nums ${t.type === "in" ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}
+                        <span className="mt-1.5 block pl-3 text-xs text-muted-foreground">
+                          {n.cat} · ໂດຍ {n.author}
+                        </span>
+                      </button>
+                    ))}
+                    <ul className="divide-y">
+                      {moreNews.slice(2, 5).map((n) => (
+                        <li key={n.id}>
+                          <button
+                            type="button"
+                            onClick={() => navigate({ to: "/news" })}
+                            className="w-full py-3 text-left first:pt-0"
                           >
-                            {t.amount}
-                          </span>
+                            <span className="line-clamp-2 border-l-2 border-primary pl-2.5 text-[15px] leading-relaxed hover:text-primary">
+                              {n.title}
+                            </span>
+                            <span className="mt-1 block pl-3 text-xs text-muted-foreground tabular-nums">
+                              {n.cat} · {dmy(n.date)}
+                            </span>
+                          </button>
                         </li>
                       ))}
                     </ul>
-                  )}
-                </div>
-              </div>
-            )}
-          </PortalSection>
-
-          {/* Statistics */}
-          <PortalSection title="ສະຖິຕິຕະກູນ" to="/members" linkLabel="ສະມາຊິກທັງໝົດ">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <div>
-                <p className="mb-3 text-xs font-semibold text-muted-foreground">ສະມາຊິກຕາມ Phaj</p>
-                <BarChart data={monthData} />
-              </div>
-              <div className="space-y-6">
-                <div>
-                  <p className="mb-3 text-xs font-semibold text-muted-foreground">ສັດສ່ວນເພດ</p>
-                  <div className="flex items-center gap-5">
-                    <DonutChart segments={genderData} />
-                    <div className="space-y-1.5 text-sm">
-                      {genderData.map((g) => (
-                        <div key={g.label} className="flex items-center gap-2">
-                          <span
-                            className="h-2.5 w-2.5 rounded-full"
-                            style={{ background: g.color }}
-                          />
-                          {g.label}
-                          <span className="font-semibold tabular-nums">{g.value}</span>
-                        </div>
-                      ))}
-                    </div>
                   </div>
-                </div>
-                <div>
-                  <p className="mb-3 text-xs font-semibold text-muted-foreground">
-                    ກິດຈະກຳ 6 ເດືອນຍ້ອນຫຼັງ
-                  </p>
-                  <BarChart data={monthsArr} />
-                </div>
-              </div>
-            </div>
-          </PortalSection>
-        </div>
+                )}
+              </>
+            )}
+          </div>
 
-        {/* ── Sidebar ── */}
-        <aside className="space-y-6">
-          <PortalSection title="ປະກາດ" to="/news">
+          <aside className="min-w-0 lg:pl-8">
+            <PortalHeading flush title="ປະກາດ" subtitle="Announcements" to="/news" />
             {announcements.length === 0 ? (
-              <p className="text-sm text-muted-foreground">ຍັງບໍ່ມີປະກາດ</p>
+              empty("ຍັງບໍ່ມີປະກາດ")
             ) : (
-              <ul className="divide-y [&>li:first-child>button]:pt-0 [&>li:last-child>button]:pb-0">
-                {announcements.map((n) => (
-                  <li key={n.id}>
+              <div className="mt-7 space-y-6">
+                {announcements.map((n, i) =>
+                  i === 0 ? (
                     <button
+                      key={n.id}
                       type="button"
                       onClick={() => navigate({ to: "/news" })}
-                      className="group flex w-full items-start gap-4 py-4 text-left"
+                      className="group relative block aspect-[16/9] w-full overflow-hidden text-left"
                     >
-                      <DateTile date={n.date} />
-                      <span className="min-w-0">
-                        {n.urgent && (
-                          <span className="mb-1 inline-block rounded bg-rose-50 px-1.5 py-0.5 text-[10px] font-bold text-rose-700">
-                            ດ່ວນ
-                          </span>
-                        )}
-                        <span className="line-clamp-3 text-sm leading-relaxed text-primary group-hover:underline">
+                      <NewsImage src={n.image} label={n.category} big />
+                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-4 pt-14 text-white">
+                        <span className="block text-sm">
+                          【{n.urgent ? "ດ່ວນ" : n.category}】{" "}
+                          <span className="tabular-nums">{dmy(n.date)}</span>
+                        </span>
+                        <span className="mt-1 line-clamp-2 block font-bold group-hover:text-gold-light">
                           {n.title}
                         </span>
                       </span>
                     </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </PortalSection>
-
-          <PortalSection title="ຂ່າວລ່າສຸດ" to="/news">
-            {newsPreview.length === 0 ? (
-              <p className="text-sm text-muted-foreground">ຍັງບໍ່ມີຂ່າວ</p>
-            ) : (
-              <ul className="divide-y [&>li:first-child>button]:pt-0 [&>li:last-child>button]:pb-0">
-                {newsPreview.map((n) => (
-                  <li key={n.id}>
+                  ) : (
                     <button
+                      key={n.id}
                       type="button"
                       onClick={() => navigate({ to: "/news" })}
-                      className="flex w-full items-center justify-between gap-3 py-3 text-left text-sm hover:text-primary"
+                      className="block w-full text-left"
                     >
-                      <span className="truncate">{n.title}</span>
-                      <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                        {dm(n.date)}
+                      <span className="block text-sm text-primary">
+                        【{n.urgent ? "ດ່ວນ" : n.category}】{" "}
+                        <span className="tabular-nums">{dmy(n.date)}</span>
+                      </span>
+                      <span className="mt-1 line-clamp-2 block text-base leading-relaxed hover:text-primary">
+                        {n.title}
                       </span>
                     </button>
-                  </li>
-                ))}
-              </ul>
+                  ),
+                )}
+              </div>
             )}
-          </PortalSection>
+          </aside>
+        </div>
+      </section>
 
-          <PortalSection title="ຄະນະນຳ" to="/leadership">
-            <ul className="divide-y [&>li:first-child>button]:pt-0 [&>li:last-child>button]:pb-0">
-              {leadersDisplay.map((l, i) => (
-                <li key={i}>
+      {/* ── Purple band: leadership, with the next event in a gold box ── */}
+      <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <div className="relative min-h-[380px] overflow-hidden bg-primary-subtle">
+          {bandImage ? (
+            <img src={bandImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            <Emblem className="absolute left-1/2 top-1/2 h-3/4 w-auto -translate-x-1/2 -translate-y-1/2 text-primary/15" />
+          )}
+          <div className="absolute bottom-0 right-0 w-full max-w-[380px] bg-gold-deep p-7 text-white">
+            <PortalHeading flush light title="ກິດຈະກຳຕໍ່ໄປ" subtitle="Upcoming" />
+            {nextEvent ? (
+              <div className="mt-4">
+                <p className="line-clamp-2 text-lg font-bold">{nextEvent.title}</p>
+                <p className="mt-1 text-sm text-white/90">
+                  {formatLaoDate(nextEvent.date)}
+                  {nextEvent.location ? ` · ${nextEvent.location}` : ""}
+                </p>
+              </div>
+            ) : (
+              <p className="mt-4 text-sm text-white/90">ຍັງບໍ່ມີກິດຈະກຳທີ່ກຳລັງຈະຈັດ</p>
+            )}
+            <div className="mt-5 flex justify-end">
+              <MoreLink to="/activities" light />
+            </div>
+          </div>
+        </div>
+
+        <div className="portal-stripes px-6 py-12 text-white sm:px-10 lg:px-14">
+          <PortalHeading flush light title="ຄະນະນຳ" subtitle="Clan Leadership" to="/leadership" />
+          {!mainLeader ? (
+            empty("ຍັງບໍ່ມີຂໍ້ມູນ", true)
+          ) : (
+            <>
+              <div className="mt-8 flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0 sm:pl-6">
+                  <p className="text-2xl">{mainLeader.name}</p>
+                  <span className="mt-4 block h-0.5 w-14 bg-gold-light" />
+                  <p className="mt-4 text-gold-light">{mainLeader.position}</p>
+                  <p className="mt-2 line-clamp-4 text-sm leading-7 text-white/85">
+                    {mainLeader.bio ||
+                      [mainLeader.gen, mainLeader.branch].filter(Boolean).join(" · ")}
+                  </p>
                   <button
                     type="button"
                     onClick={() =>
-                      l.linked
-                        ? navigate({ to: "/members", search: { member: l.id } })
+                      mainLeader.linked
+                        ? navigate({ to: "/members", search: { member: mainLeader.id } })
                         : navigate({ to: "/leadership" })
                     }
-                    className="flex w-full items-center gap-3 py-3 text-left"
+                    className="mt-5 inline-flex items-center gap-3 text-sm text-gold-light hover:text-white"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-sm font-semibold text-primary">
-                      {l.initials}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold">{l.name}</span>
-                      <span className="block truncate text-xs text-primary">{l.position}</span>
-                      <span className="block truncate text-[11px] text-muted-foreground">
-                        {[l.gen, l.branch].filter(Boolean).join(" · ")}
-                      </span>
-                    </span>
+                    ເບິ່ງລາຍລະອຽດ <span className="h-px w-6 bg-current" />
                   </button>
-                </li>
-              ))}
-              {leadersDisplay.length === 0 && (
-                <li className="text-sm text-muted-foreground">ຍັງບໍ່ມີຂໍ້ມູນ</li>
+                </div>
+                <PersonAvatar
+                  name={mainLeader.name}
+                  photo={mainLeader.photo}
+                  initials={mainLeader.initials}
+                  onPrimary
+                  className="h-52 w-40 !rounded-none text-4xl"
+                />
+              </div>
+              {otherLeaders.length > 0 && (
+                <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+                  {otherLeaders.map((l) => (
+                    <button
+                      key={l.id}
+                      type="button"
+                      onClick={() =>
+                        l.linked
+                          ? navigate({ to: "/members", search: { member: l.id } })
+                          : navigate({ to: "/leadership" })
+                      }
+                      className="group flex flex-col items-center gap-3 text-center"
+                    >
+                      <PersonAvatar
+                        name={l.name}
+                        photo={l.photo}
+                        initials={l.initials}
+                        onPrimary
+                        className="h-32 w-28 !rounded-b-[45%] !rounded-t-none text-2xl"
+                      />
+                      <span className="text-sm group-hover:text-gold-light">{l.name}</span>
+                      <span className="-mt-2 text-xs text-gold-light">{l.position}</span>
+                      {(l.gen || l.branch) && (
+                        <span className="-mt-2.5 text-[11px] text-white/60">
+                          {[l.gen, l.branch].filter(Boolean).join(" · ")}
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
               )}
-            </ul>
-          </PortalSection>
+            </>
+          )}
+        </div>
+      </section>
 
-          <PortalSection title="ຜູ້ອາວຸໂສ" to="/elders">
-            <ul className="divide-y [&>li:first-child>button]:pt-0 [&>li:last-child>button]:pb-0">
-              {eldersPreview.map((e) => (
-                <li key={e.id}>
+      {/* ── Activities + elders ── */}
+      <section className="bg-brand-50 py-16 dark:bg-muted/30">
+        <div className={cn(wrap, "grid grid-cols-1 gap-12 lg:grid-cols-2")}>
+          <div className="min-w-0">
+            <PortalHeading flush title="ກິດຈະກຳ" subtitle="Clan Activities" to="/activities" />
+            {eventsPreview.length === 0 ? (
+              empty("ຍັງບໍ່ມີກິດຈະກຳ")
+            ) : (
+              <>
+                <div className="mt-7 grid grid-cols-1 sm:grid-cols-2">
+                  {eventsPreview.slice(0, 2).map((e, i) => (
+                    <button
+                      key={e.id}
+                      type="button"
+                      onClick={() => navigate({ to: "/activities" })}
+                      className={cn(
+                        "group flex min-h-56 flex-col p-7 text-left",
+                        i === 0 ? "bg-primary text-white" : "bg-card",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "mb-3 self-start px-2 py-0.5 text-xs",
+                          i === 0 ? "bg-gold-deep text-white" : "bg-primary-subtle text-primary",
+                        )}
+                      >
+                        {e.status === "upcoming" ? "ກຳລັງຈະຈັດ" : "ຈັດແລ້ວ"} · {relativeDay(e.date)}
+                      </span>
+                      <span className="line-clamp-3 border-l-2 border-current pl-3 text-lg leading-relaxed">
+                        {e.title}
+                      </span>
+                      <span
+                        className={cn(
+                          "mt-4 text-sm",
+                          i === 0 ? "text-white/75" : "text-muted-foreground",
+                        )}
+                      >
+                        ສະຖານທີ່: {e.location || "—"}
+                        <br />
+                        ຜູ້ເຂົ້າຮ່ວມ: {e.count} ຄົນ
+                      </span>
+                      <span
+                        className={cn(
+                          "mt-auto pt-4 text-sm",
+                          i === 0 ? "text-gold-light" : "text-primary",
+                        )}
+                      >
+                        {formatLaoDate(e.date)}
+                        {e.time ? ` · ${e.time}` : ""}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <ul className="mt-6 space-y-4">
+                  {eventsPreview.slice(2).map((e) => (
+                    <li key={e.id}>
+                      <button
+                        type="button"
+                        onClick={() => navigate({ to: "/activities" })}
+                        className="flex w-full items-center gap-4 text-left"
+                      >
+                        <DateTile date={e.date} className="w-14 py-1" />
+                        <span className="min-w-0">
+                          <span className="line-clamp-2 block text-[15px] hover:text-primary">
+                            {e.title}
+                          </span>
+                          <span className="block text-xs text-muted-foreground">
+                            {[e.time, e.location, `${e.count} ຄົນ`].filter(Boolean).join(" · ")}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+
+          <div className="min-w-0">
+            <PortalHeading flush title="ຜູ້ອາວຸໂສ" subtitle="Clan Elders" to="/elders" />
+            {!mainElder ? (
+              empty("ຍັງບໍ່ມີຂໍ້ມູນ")
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate({ to: "/elders" })}
+                  className="group mt-7 flex w-full items-center gap-6 border-b pb-6 text-left"
+                >
+                  <PersonAvatar
+                    name={mainElder.name}
+                    photo={mainElder.photo}
+                    initials={mainElder.initials}
+                    className="h-44 w-36 !rounded-none text-3xl"
+                  />
+                  <span className="min-w-0">
+                    <span className="block text-xl leading-relaxed group-hover:text-primary">
+                      {mainElder.name}
+                    </span>
+                    <span className="mt-3 block text-sm text-primary">
+                      {[mainElder.role, mainElder.gen].filter(Boolean).join(" · ")}
+                    </span>
+                  </span>
+                </button>
+                <ul className="mt-5 space-y-4">
+                  {otherElders.map((e) => (
+                    <li key={e.id}>
+                      <button
+                        type="button"
+                        onClick={() => navigate({ to: "/elders" })}
+                        className="w-full border-l-2 border-primary pl-3 text-left text-[15px] hover:text-primary"
+                      >
+                        {e.name}
+                        <span className="text-muted-foreground">
+                          {" "}
+                          — {[e.role, e.gen].filter(Boolean).join(" · ")}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Gold band: finance ── */}
+      <section className="relative py-16">
+        <div className="absolute inset-x-0 top-0 h-[62%] bg-gold-soft" />
+        <div className={cn(wrap, "relative")}>
+          <PortalHeading flush center title="ສະຫຼຸບການເງິນ" subtitle="Clan Finance" />
+          {!canSeeMoney ? (
+            <div className="mx-auto mt-10 max-w-2xl bg-card p-6 shadow-lg">
+              <FinanceUnavailable state={finState} compact />
+            </div>
+          ) : (
+            <>
+              <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+                {[
+                  { label: "ຍອດຄົງເຫຼືອ", value: formatKip(balance) },
+                  { label: "ລາຍຮັບ", value: formatKip(income) },
+                  { label: "ລາຍຈ່າຍ", value: formatKip(expense) },
+                  { label: "ທຸລະກຳ", value: String(txns.length) },
+                ].map((f) => (
                   <button
+                    key={f.label}
                     type="button"
-                    onClick={() => navigate({ to: "/elders" })}
-                    className="flex w-full items-center gap-3 py-3 text-left"
+                    onClick={() => navigate({ to: "/finance" })}
+                    className="bg-gradient-to-br from-brand-800 to-brand-600 px-4 py-8 text-center text-white shadow-lg transition-transform hover:-translate-y-1"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-sm font-semibold text-primary">
-                      {e.initials}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold">{e.name}</span>
-                      <span className="block truncate text-xs text-muted-foreground">
-                        {[e.role, e.gen].filter(Boolean).join(" · ")}
-                      </span>
+                    <span className="block text-sm text-white/80">{f.label}</span>
+                    <span className="mt-2 block font-serif text-xl font-bold tabular-nums sm:text-2xl">
+                      {f.value}
                     </span>
                   </button>
-                </li>
-              ))}
-              {eldersPreview.length === 0 && (
-                <li className="text-sm text-muted-foreground">ຍັງບໍ່ມີຂໍ້ມູນ</li>
-              )}
-            </ul>
-          </PortalSection>
+                ))}
+              </div>
+              <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2">
+                {recentTxns.map((t, i) => (
+                  <div key={i} className="flex items-center justify-between gap-3 border-b py-2">
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm">{t.desc}</span>
+                      <span className="text-xs text-muted-foreground tabular-nums">
+                        {dmy(t.date)}
+                      </span>
+                    </span>
+                    <span
+                      className={`shrink-0 text-sm font-semibold tabular-nums ${t.type === "in" ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}
+                    >
+                      {t.amount}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          <div className="mt-8 flex justify-center">
+            <MoreLink to="/finance" />
+          </div>
+        </div>
+      </section>
 
-          <PortalSection title="ສະມາຊິກໃໝ່" to="/members">
-            <ul className="divide-y [&>li:first-child>button]:pt-0 [&>li:last-child>button]:pb-0">
+      {/* ── Clan in numbers ── */}
+      <section className="py-16">
+        <div className={cn(wrap, "grid grid-cols-1 items-center gap-10 lg:grid-cols-[220px_1fr]")}>
+          <div>
+            <PortalHeading flush title="ສະຖິຕິຕະກູນ" subtitle="Clan in Numbers" />
+            <div className="mt-5 flex items-center gap-1">
+              <span className="h-3 w-3 rounded-full bg-gold" />
+              <span className="h-px w-2 border-t border-dashed border-primary" />
+              <span className="h-3 w-3 rounded-full bg-primary" />
+              <span className="h-px w-2 border-t border-dashed border-primary" />
+              <span className="h-3 w-3 rounded-full bg-gold" />
+            </div>
+          </div>
+          <div className="relative">
+            <span className="absolute inset-x-0 top-1/2 hidden border-t border-dashed border-primary/50 lg:block" />
+            <div className="relative grid grid-cols-2 justify-items-center gap-6 sm:grid-cols-3 lg:grid-cols-6">
+              {stats.map((s) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={() => navigate({ to: s.to })}
+                  className="flex h-36 w-36 flex-col items-center justify-center rounded-full border border-dashed border-primary bg-background px-3 text-center transition-colors hover:bg-primary-subtle"
+                >
+                  <span className="font-serif text-4xl font-bold text-primary tabular-nums">
+                    {s.value}
+                  </span>
+                  <span className="mt-1 text-sm">{s.label}</span>
+                  <span className="line-clamp-1 text-[10px] text-muted-foreground">{s.growth}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className={cn(wrap, "mt-12 grid grid-cols-1 gap-10 md:grid-cols-2")}>
+          <div>
+            <p className="mb-3 border-l-2 border-primary pl-2.5 text-sm text-primary">
+              ສະມາຊິກຕາມ Phaj
+            </p>
+            <BarChart data={monthData} />
+          </div>
+
+          <div>
+            <p className="mb-3 border-l-2 border-primary pl-2.5 text-sm text-primary">
+              ກິດຈະກຳ 6 ເດືອນຍ້ອນຫຼັງ
+            </p>
+            <BarChart data={monthsArr} />
+          </div>
+        </div>
+      </section>
+
+      {/* ── New members ── */}
+      <section className="pb-16">
+        <div className={wrap}>
+          <PortalHeading flush title="ສະມາຊິກໃໝ່" subtitle="New Members" to="/members" />
+          {recentMembers.length === 0 ? (
+            empty("ຍັງບໍ່ມີຂໍ້ມູນ")
+          ) : (
+            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {recentMembers.map((m) => (
-                <li key={m.id}>
-                  <button
-                    type="button"
-                    onClick={() => navigate({ to: "/members", search: { member: m.id } })}
-                    className="flex w-full items-center justify-between gap-3 py-2.5 text-left text-sm hover:text-primary"
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => navigate({ to: "/members", search: { member: m.id } })}
+                  className="group relative overflow-hidden border border-gold/60 bg-card px-7 py-6 text-left transition-shadow hover:shadow-md"
+                >
+                  <span className="block text-base group-hover:text-primary">{m.name}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    {[m.gen, m.role].filter(Boolean).join(" · ")}
+                  </span>
+                  <svg
+                    viewBox="0 0 200 40"
+                    className="absolute -bottom-1 right-0 h-10 w-48 text-gold"
+                    fill="none"
+                    stroke="currentColor"
+                    aria-hidden
                   >
-                    <span className="truncate">{m.name}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground">
-                      {m.gen.replace(/^.*\((.*)\)$/, "$1")}
-                    </span>
-                  </button>
-                </li>
+                    <path d="M0 38 C40 38 60 10 100 10 S160 38 200 30" strokeWidth="1.5" />
+                    <path d="M20 40 C55 40 75 18 110 18 S165 40 200 36" strokeWidth="1" />
+                  </svg>
+                </button>
               ))}
-            </ul>
-          </PortalSection>
-        </aside>
-      </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Quick links on a dashed line ── */}
+      <section className="bg-gradient-to-b from-background to-brand-50 pb-20 pt-6 dark:to-muted/30">
+        <div className="relative">
+          <span className="absolute inset-x-0 bottom-2.5 border-t border-dashed border-primary/60" />
+          <div className={cn(wrap, "relative flex justify-between gap-2 overflow-x-auto")}>
+            {[
+              { label: "ສະມາຊິກ", to: "/members" },
+              { label: "ຄະນະນຳ", to: "/leadership" },
+              { label: "ຜູ້ອາວຸໂສ", to: "/elders" },
+              { label: "ກິດຈະກຳ", to: "/activities" },
+              { label: "ການເງິນ", to: "/finance" },
+              { label: "ກອງທຶນ", to: "/fund-contributors" },
+            ].map((q) => (
+              <Link
+                key={q.to}
+                to={q.to}
+                className="group flex shrink-0 flex-col items-center gap-5"
+              >
+                <span className="font-serif text-lg font-bold text-primary group-hover:text-gold-deep sm:text-xl">
+                  {q.label}
+                </span>
+                <span className="h-5 w-5 rounded-full border border-dashed border-primary bg-background group-hover:bg-gold" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

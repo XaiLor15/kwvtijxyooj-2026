@@ -136,15 +136,6 @@ export function AddElderModal({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <label className="text-sm space-y-1">
-                  <span className="text-xs text-muted-foreground">ເພດ</span>
-                  <input
-                    className={inputCls}
-                    value={member.gender === "F" ? "ຍິງ" : "ຊາຍ"}
-                    readOnly
-                    disabled
-                  />
-                </label>
-                <label className="text-sm space-y-1">
                   <span className="text-xs text-muted-foreground">ວັນເກີດ</span>
                   <input className={inputCls} value={member.birthdate || "-"} readOnly disabled />
                 </label>

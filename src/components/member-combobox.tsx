@@ -40,7 +40,7 @@ export function MemberCombobox({
         <Button
           type="button"
           size="sm"
-          className="flex items-center gap-1.5 bg-emerald-700 text-white hover:bg-emerald-600 h-8"
+          className="flex items-center gap-1.5 bg-primary text-white hover:bg-brand-600 h-8"
         >
           <UserPlus className="h-3.5 w-3.5" /> ເພີ່ມຜູ້ຮ່ວມ
         </Button>
@@ -66,8 +66,8 @@ export function MemberCombobox({
                   }}
                   className="flex items-center gap-2 py-2"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100">
-                    <User className="h-3.5 w-3.5 text-emerald-700" />
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                    <User className="h-3.5 w-3.5 text-primary" />
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm font-medium text-foreground">{m.name}</span>

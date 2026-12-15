@@ -151,102 +151,57 @@ function NewsCard({
   onEdit?: (n: NewsItem) => void;
   onDelete?: (n: NewsItem) => void;
 }) {
+  // NJU news-list row: cream date block + grey title strip.
+  const [y = "", m = "", d = ""] = String(news.date ?? "")
+    .slice(0, 10)
+    .split("-");
   return (
-    <Card
-      className="group cursor-pointer rounded-xl border bg-card shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-1 overflow-hidden flex flex-col"
-      onClick={() => onClick(news)}
-    >
-      {/* Image, or a coloured header strip */}
-      <div
-        className={`h-32 flex items-center justify-center relative overflow-hidden ${
-          catStyle[news.category]
-            ? catStyle[news.category].badge.replace("text-", "bg-").split(" ")[0]
-            : "bg-muted"
-        } bg-opacity-30`}
-      >
-        {imageUrl(news) && (
-          <img
-            src={imageUrl(news)!}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        )}
-        {(() => {
-          if (imageUrl(news)) return null;
-          const s = catStyle[news.category];
-          if (!s) return <Newspaper className="h-10 w-10 text-muted-foreground/20" />;
-          const Icon = s.icon;
-          return <Icon className="h-10 w-10 opacity-10 text-foreground" />;
-        })()}
-        {/* overlay badges */}
-        <div className="absolute top-2 left-2 flex gap-1.5 flex-wrap">
-          <CategoryBadge cat={news.category} />
-          {isNew(news) && (
-            <span className="inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
-              <Sparkles className="h-3 w-3" /> ໃໝ່
-            </span>
-          )}
+    <div className="group flex cursor-pointer items-stretch gap-3" onClick={() => onClick(news)}>
+      <div className="flex w-[84px] shrink-0 flex-col items-center justify-center bg-gold-soft py-3 text-primary">
+        <span className="font-serif text-xl font-bold leading-none tabular-nums">
+          {d && m ? `${d}-${m}` : "—"}
+        </span>
+        <span className="mt-1.5 text-xs tabular-nums text-muted-foreground">{y}</span>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 bg-muted/60 px-4 py-3 transition-colors group-hover:bg-brand-50">
+        <div className="flex flex-wrap items-center gap-1.5">
           {news.pinned && (
-            <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
+            <span className="inline-flex items-center gap-1 bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
               <Pin className="h-3 w-3" /> ປັກໝຸດ
             </span>
           )}
           {news.urgent && (
-            <span className="inline-flex items-center gap-1 rounded-md border border-rose-300 bg-rose-50 px-2 py-0.5 text-xs font-bold text-rose-700 animate-pulse">
+            <span className="inline-flex items-center gap-1 bg-destructive px-1.5 py-0.5 text-[11px] font-semibold text-destructive-foreground">
               <Zap className="h-3 w-3" /> ດ່ວນ
             </span>
           )}
+          {isNew(news) && (
+            <span className="inline-flex items-center gap-1 bg-gold-deep px-1.5 py-0.5 text-[11px] font-semibold text-white">
+              <Sparkles className="h-3 w-3" /> ໃໝ່
+            </span>
+          )}
+          <span className="text-[11px] text-muted-foreground">{news.category}</span>
         </div>
-        <div className="absolute bottom-2 right-2 flex gap-3 rounded-md bg-background/80 px-2 py-0.5 text-xs text-muted-foreground backdrop-blur">
+        <h3 className="line-clamp-1 text-[15px] font-semibold text-foreground group-hover:text-primary">
+          {news.title}
+        </h3>
+        <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+          <span className="truncate">{news.author}</span>
           <span className="flex items-center gap-1">
             <Eye className="h-3 w-3" /> {news.views}
           </span>
           <span className="flex items-center gap-1">
             <MessageSquare className="h-3 w-3" /> {news.comments}
           </span>
-        </div>
-      </div>
-
-      <CardContent className="flex flex-col flex-1 p-4 gap-3">
-        <h3 className="text-sm font-bold leading-snug text-foreground line-clamp-2">
-          {news.title}
-        </h3>
-        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 flex-1">
-          {news.summary}
-        </p>
-        <div className="flex gap-1.5 flex-wrap">
-          {news.tags.map((tag: string) => (
-            <span
-              key={tag}
-              className="text-[10px] bg-muted text-muted-foreground rounded px-1.5 py-0.5"
-            >
-              #{tag}
-            </span>
-          ))}
-        </div>
-        <Separator />
-        <div className="flex items-center justify-between">
-          <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-foreground">{news.author}</p>
-            <p
-              className="mt-0.5 flex items-center gap-1 text-[11px] text-muted-foreground"
-              title={formatLaoDate(news.date)}
-            >
-              <Calendar className="h-3 w-3" /> {relativeDay(news.date) || news.date}
-              <span aria-hidden>·</span>
-              <Clock className="h-3 w-3" /> {readMinutes(news)} ນາທີ
-            </p>
-          </div>
-          <div className="flex gap-1.5">
-            <Button size="sm" variant="secondary" className="h-7 text-xs px-3">
-              ອ່ານ
-            </Button>
+          <span className="flex items-center gap-1">
+            <Clock className="h-3 w-3" /> {readMinutes(news)} ນາທີ
+          </span>
+          <span className="ml-auto flex shrink-0 gap-1">
             {onEdit && (
               <Button
                 size="sm"
                 variant="ghost"
-                className="h-7 w-7 p-0"
+                className="h-6 w-6 p-0"
                 title="ແກ້ໄຂ"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -260,7 +215,7 @@ function NewsCard({
               <Button
                 size="sm"
                 variant="ghost"
-                className="h-7 w-7 p-0 text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+                className="h-6 w-6 p-0 text-rose-600 hover:bg-rose-50 hover:text-rose-700"
                 title="ລຶບ"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -270,10 +225,10 @@ function NewsCard({
                 <Trash2 className="h-3.5 w-3.5" />
               </Button>
             )}
-          </div>
+          </span>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 
@@ -539,10 +494,7 @@ function NewsPage() {
         {stats.map((s) => {
           const Icon = s.icon;
           return (
-            <Card
-              key={s.label}
-              className="rounded-xl border bg-card shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
-            >
+            <Card key={s.label} className="rounded-xl border bg-card shadow-xs">
               <CardContent className="p-4">
                 <div
                   className={`inline-flex items-center justify-center rounded-lg p-2 mb-3 ${s.color}`}
@@ -550,7 +502,7 @@ function NewsPage() {
                   <Icon className="h-4 w-4" />
                 </div>
                 <p className="text-xs text-muted-foreground mb-0.5">{s.label}</p>
-                <p className="text-2xl font-extrabold text-foreground">{s.value}</p>
+                <p className="font-serif text-2xl font-bold text-primary">{s.value}</p>
                 <p className="truncate text-[11px] text-muted-foreground">{s.sub}</p>
               </CardContent>
             </Card>
@@ -573,7 +525,7 @@ function NewsPage() {
             {pinned.map((n) => (
               <Card
                 key={n.id}
-                className={`rounded-xl border cursor-pointer transition-all duration-200 hover:translate-x-1 hover:shadow-md ${n.urgent ? "border-rose-200 bg-rose-50/40" : "border-amber-200 bg-amber-50/30"}`}
+                className={`rounded-xl border cursor-pointer transition-all duration-200 hover:translate-x-1 hover:shadow-md border-l-[3px] bg-card ${n.urgent ? "border-l-destructive" : "border-l-primary"}`}
                 onClick={() => {
                   setSelectedNews(n);
                   setActiveTab("content");
@@ -581,7 +533,7 @@ function NewsPage() {
               >
                 <CardContent className="p-4 flex items-center gap-4">
                   <div
-                    className={`rounded-lg p-2 shrink-0 ${n.urgent ? "bg-rose-100 text-rose-600" : "bg-amber-100 text-amber-600"}`}
+                    className={`rounded-lg p-2 shrink-0 ${n.urgent ? "bg-destructive/10 text-destructive" : "bg-gold-soft text-primary"}`}
                   >
                     {n.urgent ? <Zap className="h-5 w-5" /> : <Pin className="h-5 w-5" />}
                   </div>
@@ -727,7 +679,7 @@ function NewsPage() {
         }
       />
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
           {filtered.map((n) => (
             <NewsCard
               key={n.id}

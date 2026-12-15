@@ -8,14 +8,12 @@ export function buildMemberStats(list: readonly Member[]) {
   const alive = list.filter((m) => m.status === "alive").length;
   const deceased = total - alive;
   const males = list.filter((m) => m.gender === "M").length;
-  const females = list.filter((m) => m.gender === "F").length;
   const families = new Set(list.map((m) => m.branch).filter(Boolean)).size;
   const generations = new Set(list.map((m) => m.gen)).size;
   return [
     { label: "ສະມາຊິກທັງໝົດ", value: total, hint: `${families} ກຸ່ມ`, Icon: Users },
     { label: "ຈຳນວນຄອບຄົວ", value: families, hint: `${generations} Phaj`, Icon: Network },
     { label: "ຜູ້ຊາຍ", value: males, hint: "ຄົນ", Icon: User },
-    { label: "ຜູ້ຍິງ", value: females, hint: "ຄົນ", Icon: User },
     { label: "ຜູ້ມີຊີວິດ", value: alive, hint: "ຄົນ", Icon: UserCheck },
     { label: "ຜູ້ເສຍຊີວິດ", value: deceased, hint: "ຄົນ", Icon: UserX },
   ];
@@ -32,16 +30,13 @@ export const GEN_NAMES: Record<number, string> = {
 export const genLabel = (g: number) => GEN_NAMES[g] ?? `Phaj ${g}`;
 
 export const AVATAR_COLORS = [
-  "bg-emerald-700",
-  "bg-emerald-600",
-  "bg-teal-700",
-  "bg-teal-600",
-  "bg-green-700",
-  "bg-green-600",
-  "bg-cyan-700",
+  "bg-brand-800",
+  "bg-brand-700",
+  "bg-brand-600",
   "bg-sky-700",
+  "bg-blue-800",
+  "bg-indigo-700",
   "bg-slate-700",
-  "bg-gray-700",
 ];
 export const avatarColor = (id: number) => AVATAR_COLORS[id % AVATAR_COLORS.length];
 export const initials = (name: string) =>

@@ -66,7 +66,6 @@ function MembersPage() {
   const [viewMode, setViewMode] = useState("table"); // tree | table (card view removed)
   const [search, setSearch] = useState("");
   const [filterGen, setFilterGen] = useState("all");
-  const [filterGender, setFilterGender] = useState("all");
   const [filterStatus, setFilterStatus] = useState("all");
   const [selected, setSelected] = useState<Member | null>(null);
   const [showFilters, setShowFilters] = useState(false);
@@ -115,7 +114,6 @@ function MembersPage() {
       ລະຫັດ: m.id,
       ຊື່: m.name,
       ຊື່ຫຼິ້ນ: m.nickname,
-      ເພດ: m.gender === "F" ? "ຍິງ" : "ຊາຍ",
       ອາຍຸ: m.age || "",
       Phaj: m.gen,
       ກຸ່ມ: m.branch,
@@ -150,9 +148,8 @@ function MembersPage() {
       return false;
     }
     const matchGen = filterGen === "all" || String(m.gen) === filterGen;
-    const matchGender = filterGender === "all" || m.gender === filterGender;
     const matchStatus = filterStatus === "all" || m.status === filterStatus;
-    return matchGen && matchGender && matchStatus;
+    return matchGen && matchStatus;
   });
 
   const nameById = new Map(members.map((m) => [m.id, m.name]));
@@ -207,17 +204,17 @@ function MembersPage() {
       </div>
 
       {/* Stats Grid — leadership-style icon-left cards, mobile-first 2 cols */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {STATS.map((s) => (
           <div
             key={s.label}
-            className="rounded-2xl border bg-card shadow-sm p-3.5 sm:p-4 flex items-center gap-3 min-w-0"
+            className="rounded-xl border bg-card shadow-xs p-3.5 sm:p-4 flex items-center gap-3 min-w-0"
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
               <s.Icon className="w-5 h-5 text-primary" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-xl sm:text-2xl font-bold text-foreground leading-none tabular-nums">
+              <div className="font-serif text-xl sm:text-2xl font-bold text-primary leading-none tabular-nums">
                 {s.value}
               </div>
               <div className="text-[11px] sm:text-xs text-muted-foreground mt-1 truncate">
@@ -352,27 +349,6 @@ function MembersPage() {
             </div>
             <div className="flex flex-col gap-1.5 min-w-[120px]">
               <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">
-                ເພດ
-              </label>
-              <Select value={filterGender} onValueChange={setFilterGender}>
-                <SelectTrigger className="h-8 text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {[
-                    ["all", "ທັງໝົດ"],
-                    ["M", "ຊາຍ"],
-                    ["F", "ຍິງ"],
-                  ].map(([v, l]) => (
-                    <SelectItem key={v} value={v} className="text-xs">
-                      {l}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex flex-col gap-1.5 min-w-[120px]">
-              <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">
                 ສະຖານະ
               </label>
               <Select value={filterStatus} onValueChange={setFilterStatus}>
@@ -397,7 +373,7 @@ function MembersPage() {
               size="sm"
               onClick={() => {
                 setFilterGen("all");
-                setFilterGender("all");
+
                 setFilterStatus("all");
                 setSearch("");
               }}
