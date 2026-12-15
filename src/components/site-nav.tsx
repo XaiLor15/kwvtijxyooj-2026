@@ -1,6 +1,6 @@
 // University-portal chrome: emblem + name, large white section links (groups
 // open a dropdown), a round menu button that opens the full menu on the right,
-// the striped purple footer and the gold back-to-top button.
+// the blue footer and the back-to-top button.
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUp, Calendar, ChevronDown, Home, Menu, Newspaper, Users, Wallet } from "lucide-react";
@@ -123,13 +123,13 @@ export function TopNav({ large = false }: { large?: boolean }) {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              className="min-w-48 rounded-none border-0 border-t-[3px] border-t-gold bg-brand-800/95 p-1 text-white"
+              className="min-w-48 rounded-xl border-0 border-t-[3px] border-t-gold-light bg-brand-800/95 p-1 text-white"
             >
               {g.items.map((i) => (
                 <DropdownMenuItem
                   key={i.url}
                   asChild
-                  className="rounded-none px-4 py-2.5 text-[15px] text-white focus:bg-white/10 focus:text-gold-light"
+                  className="rounded-lg px-4 py-2.5 text-[15px] text-white focus:bg-white/10 focus:text-gold-light"
                 >
                   <Link to={i.url} className={cn(isActive(i.url) && "text-gold-light")}>
                     {i.title}
@@ -216,15 +216,17 @@ export function PageBanner({ path }: { path: string }) {
   return (
     <div className="print:hidden">
       <section className="portal-stripes relative overflow-hidden text-white">
-        <Emblem className="absolute -right-10 top-1/2 h-[140%] w-auto -translate-y-1/2 text-white/[0.06]" />
+        {/* two red slanted bars, the banner's accent */}
+        <span className="absolute -right-6 top-[46%] h-6 w-[38%] max-w-[420px] -skew-x-[35deg] bg-gold-deep" />
+        <span className="absolute -right-6 top-[46%] mt-10 h-6 w-[28%] max-w-[300px] -skew-x-[35deg] bg-gold" />
         <div
           className={cn(
             wrap,
-            "relative flex min-h-[280px] flex-col justify-end pb-10 pt-28 lg:min-h-[400px] lg:pt-44",
+            "relative flex min-h-[240px] flex-col justify-end pb-10 pt-28 lg:min-h-[320px] lg:pt-36",
           )}
         >
-          <p className="font-serif text-4xl font-bold tracking-wide lg:text-5xl">{label}</p>
-          {en && <p className="mt-2 text-sm uppercase tracking-[0.25em] text-white/70">{en}</p>}
+          <p className="text-3xl font-bold lg:text-[2.6rem] lg:leading-tight">{label}</p>
+          {en && <p className="mt-2 text-sm uppercase tracking-[0.25em] text-gold-light">{en}</p>}
           <nav
             aria-label="ທີ່ຢູ່ປັດຈຸບັນ"
             className="mt-5 flex flex-wrap items-center gap-2 text-sm text-white/85"
@@ -253,9 +255,12 @@ export function PageBanner({ path }: { path: string }) {
               <Link
                 key={i.url}
                 to={i.url}
+                aria-current={i.url === path ? "page" : undefined}
                 className={cn(
-                  "shrink-0 px-7 py-4 text-[15px] transition-colors",
-                  i.url === path ? "bg-primary text-white" : "hover:text-primary",
+                  "relative shrink-0 px-6 py-4 text-[15px] transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-[3px] after:rounded-full",
+                  i.url === path
+                    ? "font-bold text-primary after:bg-primary"
+                    : "text-muted-foreground hover:text-primary",
                 )}
               >
                 {i.title}
@@ -278,7 +283,7 @@ const FOOTER_ICONS = [
 export function SiteFooter() {
   return (
     <footer className="print:hidden mt-auto text-white">
-      <div className="portal-stripes">
+      <div className="bg-brand-700">
         <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 px-6 py-14 lg:grid-cols-[1fr_auto_1fr] lg:px-11">
           <div className="grid grid-cols-2 gap-x-8 gap-y-6 text-sm leading-7">
             {FOOTER_COLS.map((g) => (
@@ -310,7 +315,7 @@ export function SiteFooter() {
                 to={to}
                 aria-label={label}
                 title={label}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 transition-colors hover:bg-gold-deep hover:ring-gold-deep"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 transition-colors hover:bg-white hover:text-primary hover:ring-white"
               >
                 <Icon className="h-5 w-5" />
               </Link>
@@ -318,7 +323,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="bg-brand-950 px-4 py-4 text-center text-xs tracking-wide text-white/85">
+      <div className="bg-brand-900 px-4 py-4 text-center text-xs tracking-wide text-white/85">
         ສະຫງວນລິຂະສິດ © {new Date().getFullYear()} Kwv Tij Hmoob Xyooj · ລະບົບຄຸ້ມຄອງຕະກູນ
       </div>
     </footer>
@@ -339,7 +344,7 @@ export function BackToTop() {
       type="button"
       aria-label="ກັບຂຶ້ນເທິງ"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="print:hidden fixed bottom-8 right-6 z-40 flex h-10 w-10 items-center justify-center bg-gold-deep/95 text-white shadow transition-colors hover:bg-gold-deep"
+      className="print:hidden fixed bottom-8 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition-colors hover:bg-brand-700"
     >
       <ArrowUp className="h-5 w-5" />
     </button>

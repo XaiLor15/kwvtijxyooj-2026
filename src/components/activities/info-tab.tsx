@@ -45,16 +45,16 @@ export function InfoTab({ event }: { event: ClanEvent }) {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-emerald-600 mb-1">ຊື່ກິດຈະກຳ *</label>
+            <label className="block text-xs font-bold text-primary mb-1">ຊື່ກິດຈະກຳ *</label>
             <input
               type="text"
               value={form.title ?? ""}
               onChange={(e) => set("title", e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-emerald-600 mb-1">ຜູ້ຈັດງານ *</label>
+            <label className="block text-xs font-bold text-primary mb-1">ຜູ້ຈັດງານ *</label>
             <SearchableMemberSelect
               value={MEMBERS.find((m) => m.name === form.organizer)?.id ?? ""}
               onChange={(id) => set("organizer", getMemberById(id)?.name ?? "")}
@@ -62,11 +62,11 @@ export function InfoTab({ event }: { event: ClanEvent }) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-emerald-600 mb-1">ປະເພດກິດຈະກຳ</label>
+            <label className="block text-xs font-bold text-primary mb-1">ປະເພດກິດຈະກຳ</label>
             <select
               value={form.category}
               onChange={(e) => set("category", e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition text-foreground"
+              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition text-foreground"
             >
               {EVENT_CATEGORIES.map((c) => (
                 <option key={c}>{c}</option>
@@ -74,59 +74,57 @@ export function InfoTab({ event }: { event: ClanEvent }) {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-bold text-emerald-600 mb-1">ວັນທີຈັດງານ *</label>
+            <label className="block text-xs font-bold text-primary mb-1">ວັນທີຈັດງານ *</label>
             <input
               type="date"
               value={form.date ?? ""}
               onChange={(e) => set("date", e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-emerald-600 mb-1">ເວລາຈັດງານ *</label>
+            <label className="block text-xs font-bold text-primary mb-1">ເວລາຈັດງານ *</label>
             <input
               type="text"
               placeholder="08:00 – 16:00"
               value={form.time ?? ""}
               onChange={(e) => set("time", e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-emerald-600 mb-1">ສະຖານທີ່ *</label>
+            <label className="block text-xs font-bold text-primary mb-1">ສະຖານທີ່ *</label>
             <input
               type="text"
               value={form.location ?? ""}
               onChange={(e) => set("location", e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-emerald-600 mb-1">
-              ຈຳນວນເງິນຕໍ່ຄົນ (ກີບ) *
-            </label>
+            <label className="block text-xs font-bold text-primary mb-1">ຈຳນວນເງິນຕໍ່ຄົນ (ກີບ) *</label>
             <input
               type="number"
               placeholder="50000"
               value={form.expectedPerMember ?? ""}
               onChange={(e) => set("expectedPerMember", Number(e.target.value) || 0)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+              className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
             />
           </div>
         </div>
         <div>
-          <label className="block text-xs font-bold text-emerald-600 mb-1">ລາຍລະອຽດ</label>
+          <label className="block text-xs font-bold text-primary mb-1">ລາຍລະອຽດ</label>
           <textarea
             rows={3}
             value={form.description ?? ""}
             onChange={(e) => set("description", e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition resize-vertical"
+            className="w-full px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition resize-vertical"
           />
         </div>
         <div className="flex gap-2">
           <button
             onClick={save}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-800 text-white text-sm font-semibold hover:bg-emerald-700 transition"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary transition"
           >
             <Save className="w-3.5 h-3.5" /> ບັນທຶກ
           </button>
@@ -148,7 +146,7 @@ export function InfoTab({ event }: { event: ClanEvent }) {
         {canEditEvent && (
           <button
             onClick={startEdit}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100 transition shrink-0"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/5 text-primary text-xs font-semibold hover:bg-primary/10 transition shrink-0"
           >
             <Edit className="w-3 h-3" /> ແກ້ໄຂ
           </button>
@@ -184,7 +182,7 @@ export function InfoTab({ event }: { event: ClanEvent }) {
           {event.tags.map((t: string) => (
             <span
               key={t}
-              className="bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full px-3 py-0.5 text-xs"
+              className="bg-primary/5 text-primary border border-primary/20 rounded-full px-3 py-0.5 text-xs"
             >
               #{t}
             </span>

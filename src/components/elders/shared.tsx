@@ -3,10 +3,10 @@ import { MAX_PLAUSIBLE_AGE } from "@/lib/lineage";
 import { Cake, Flame, HeartPulse, Image, UserPlus, Users } from "lucide-react";
 
 export const ELDER_PALETTE = [
-  { color: "#1b4332", accentColor: "#2d6a4f" },
-  { color: "#40916c", accentColor: "#52b788" },
-  { color: "#52b788", accentColor: "#74c69d" },
-  { color: "#2d6a4f", accentColor: "#40916c" },
+  { color: "#0a3f7d", accentColor: "#0054a8" },
+  { color: "#0860bd", accentColor: "#3d86d4" },
+  { color: "#3d86d4", accentColor: "#6fa6e2" },
+  { color: "#0054a8", accentColor: "#0860bd" },
 ];
 
 export function deriveInitials(name: string): string {

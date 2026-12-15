@@ -7,7 +7,7 @@ export function DateTile({ date, className }: { date: string; className?: string
   return (
     <div
       className={cn(
-        "flex w-[4.5rem] shrink-0 flex-col items-center justify-center bg-gold-deep py-2 text-center text-white",
+        "flex w-[4.5rem] shrink-0 flex-col items-center justify-center bg-primary py-2 text-center text-white",
         className,
       )}
     >

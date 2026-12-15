@@ -13,7 +13,7 @@ export function StatCard({
   Icon: LucideIcon;
 }) {
   return (
-    <div className="flex min-w-0 items-center gap-3 border border-t-[3px] border-t-primary bg-card p-4">
+    <div className="flex min-w-0 items-center gap-3 rounded-xl border bg-card shadow-xs p-4">
       <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10">
         <Icon className="h-5 w-5 text-primary" />
       </div>

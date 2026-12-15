@@ -1,7 +1,7 @@
 // Part of the /leadership page (split out of src/routes/leadership.tsx).
 import { Award, CheckCircle2, ScrollText, Users, type LucideIcon } from "lucide-react";
 
-export const PALETTE = ["#2d6a4f", "#40916c", "#52b788", "#74c69d", "#95d5b2", "#b7e4c7"];
+export const PALETTE = ["#0a3f7d", "#0054a8", "#0860bd", "#3d86d4", "#6fa6e2", "#a3c6ee"];
 
 export function deriveInitials(name: string): string {
   const cleaned = name.replace(/^(ທ່ານ|ນາງ|ທ້າວ)\s+/g, "").trim();

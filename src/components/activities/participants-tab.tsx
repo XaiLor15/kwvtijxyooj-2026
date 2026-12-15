@@ -43,14 +43,14 @@ export function ParticipantsTab({
             key={m.id}
             className="flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted/50 transition"
           >
-            <div className="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
-              <User className="w-4 h-4 text-emerald-700" />
+            <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+              <User className="w-4 h-4 text-primary" />
             </div>
             <div className="flex-1 min-w-0">
               <button
                 type="button"
                 onClick={() => navigate({ to: "/members", search: { member: m.id } })}
-                className="font-semibold text-sm text-foreground hover:text-emerald-700 hover:underline text-left break-words"
+                className="font-semibold text-sm text-foreground hover:text-primary hover:underline text-left break-words"
               >
                 {m.name}{" "}
                 <span className="text-xs text-muted-foreground font-normal">

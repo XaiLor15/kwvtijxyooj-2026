@@ -28,7 +28,7 @@ export function ExpensesTab({
           {onOpenFinance && (
             <button
               onClick={onOpenFinance}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-600 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-brand-600 transition"
             >
               <ExternalLink className="w-3.5 h-3.5" /> ເພີ່ມລາຍຈ່າຍໃນຄັງເງິນ
             </button>

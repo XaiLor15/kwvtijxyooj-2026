@@ -1,8 +1,8 @@
-// University-portal section: a large serif title with a short rule and an
-// English subtitle under it, and a round "ເບິ່ງທັງໝົດ" link on the right.
+// Portal section: a bold title marked with two slanted bars, an English
+// subtitle under it, and a "ເບິ່ງທັງໝົດ →" link on the right.
 // Used across the pages so every block of content reads the same way.
 import { Link } from "@tanstack/react-router";
-import { BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -66,23 +66,12 @@ export function MoreLink({
       to={to as never}
       search={search as never}
       className={cn(
-        "group inline-flex shrink-0 items-center gap-2 text-sm",
+        "group inline-flex shrink-0 items-center gap-1.5 text-sm font-bold",
         light ? "text-white" : "text-primary",
       )}
     >
-      <span className="relative flex items-center">
-        <span className={cn("h-px w-4", light ? "bg-white/70" : "bg-primary/60")} />
-        <span
-          className={cn(
-            "flex h-9 w-9 items-center justify-center rounded-full transition-transform group-hover:scale-110",
-            light ? "bg-white text-primary" : "bg-primary text-white",
-          )}
-        >
-          <BookOpen className="h-4 w-4" />
-        </span>
-        <span className={cn("h-px w-4", light ? "bg-white/70" : "bg-primary/60")} />
-      </span>
       {label}
+      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
     </Link>
   );
 }
@@ -120,22 +109,32 @@ export function PortalHeading({
       <div>
         <h2
           className={cn(
-            "font-serif text-2xl font-bold leading-tight sm:text-[2rem]",
-            light ? "text-white" : "text-primary",
-          )}
-        >
-          {title}
-        </h2>
-        <p
-          className={cn(
-            "mt-1.5 flex items-center gap-2.5 text-[13px]",
-            light ? "text-white/85" : "text-primary",
+            "flex items-center gap-3 text-2xl font-bold leading-tight sm:text-[1.75rem]",
+            light ? "text-white" : "text-brand-800 dark:text-foreground",
             center && "justify-center",
           )}
         >
-          <span className={cn("h-0.5 w-7", light ? "bg-white" : "bg-primary")} />
-          {subtitle}
-        </p>
+          {!center && <SlashMark light={light} />}
+          {title}
+        </h2>
+        {subtitle && (
+          <p
+            className={cn(
+              "mt-1 text-xs font-semibold uppercase tracking-[0.22em]",
+              light ? "text-gold-light" : "text-gold",
+              !center && "pl-[30px]",
+            )}
+          >
+            {subtitle}
+          </p>
+        )}
+        {center && (
+          <span aria-hidden className="mx-auto mt-2 flex w-fit items-center gap-2">
+            <span className="h-px w-14 bg-gold/70" />
+            <span className="h-1.5 w-1.5 rotate-45 border border-gold" />
+            <span className="h-px w-14 bg-gold/70" />
+          </span>
+        )}
       </div>
       {(actions || to) && (
         <div className="flex min-w-0 items-center gap-3">
@@ -144,5 +143,15 @@ export function PortalHeading({
         </div>
       )}
     </div>
+  );
+}
+
+/** Two slanted bars that mark a section title. */
+function SlashMark({ light }: { light?: boolean }) {
+  return (
+    <span aria-hidden className="flex shrink-0 -skew-x-[18deg] gap-1">
+      <span className={cn("h-6 w-[5px] rounded-sm", light ? "bg-white" : "bg-primary")} />
+      <span className="h-6 w-[5px] rounded-sm bg-gold-light" />
+    </span>
   );
 }

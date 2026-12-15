@@ -33,7 +33,7 @@ export function StatCard({
         : "text-muted-foreground";
 
   return (
-    <Card className={cn("flex flex-col gap-3 border-t-[3px] border-t-primary p-4", className)}>
+    <Card className={cn("flex flex-col gap-3 p-4 shadow-xs", className)}>
       <div className="flex items-center justify-between">
         {icon && (
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-subtle text-primary">

@@ -50,7 +50,7 @@ export function EventCard({
             <div className="mb-1 flex flex-wrap items-center gap-1.5">
               <span
                 className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
-                style={{ background: cat?.bg || "#f0f7f4", color: cat?.text || "#2d6a4f" }}
+                style={{ background: cat?.bg || "#eaf2fc", color: cat?.text || "#0054a8" }}
               >
                 <CategoryIcon category={ev.category} className="h-3 w-3" />
                 {ev.category}

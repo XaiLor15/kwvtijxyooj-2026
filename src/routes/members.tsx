@@ -208,7 +208,7 @@ function MembersPage() {
         {STATS.map((s) => (
           <div
             key={s.label}
-            className="border border-t-[3px] border-t-primary bg-card p-3.5 sm:p-4 flex items-center gap-3 min-w-0"
+            className="rounded-xl border bg-card shadow-xs p-3.5 sm:p-4 flex items-center gap-3 min-w-0"
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
               <s.Icon className="w-5 h-5 text-primary" />

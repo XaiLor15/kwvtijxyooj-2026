@@ -39,7 +39,7 @@ export const EmptyState = ({ onAdd }: { onAdd?: () => void }) => (
       <Button
         size="sm"
         onClick={onAdd}
-        className="bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+        className="bg-brand-600 hover:bg-primary text-white gap-1.5"
       >
         <Plus className="h-4 w-4" /> ເພີ່ມສະມາຊິກຄົນທຳອິດ
       </Button>

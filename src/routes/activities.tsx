@@ -370,7 +370,7 @@ function ActivitiesPage() {
         {summaryCards.map(({ Icon, label, value, sub }) => (
           <div
             key={label}
-            className="flex items-center gap-3 border border-t-[3px] border-t-primary bg-card p-4"
+            className="flex items-center gap-3 rounded-xl border bg-card shadow-xs p-4"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Icon className="h-5 w-5" />
@@ -593,7 +593,7 @@ function ActivitiesPage() {
             <div className="p-6 space-y-5">
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-                  <CalendarDays className="w-5 h-5 text-emerald-600" /> ສ້າງກິດຈະກຳໃໝ່
+                  <CalendarDays className="w-5 h-5 text-primary" /> ສ້າງກິດຈະກຳໃໝ່
                 </h3>
                 <button
                   onClick={() => setShowAdd(false)}
@@ -605,18 +605,18 @@ function ActivitiesPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 mb-1">ຊື່ກິດຈະກຳ *</label>
+                  <label className="block text-xs font-bold text-primary mb-1">ຊື່ກິດຈະກຳ *</label>
                   <input
                     type="text"
                     placeholder="ຕົວຢ່າງ: ງານປະຊຸມຄອບຄົວປະຈຳປີ"
                     value={eventForm.title}
                     onChange={(e) => setEventField("title", e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 mb-1">ຜູ້ຈັດງານ *</label>
+                  <label className="block text-xs font-bold text-primary mb-1">ຜູ້ຈັດງານ *</label>
                   <SearchableMemberSelect
                     value={eventForm.organizerId}
                     onChange={(id) =>
@@ -631,13 +631,11 @@ function ActivitiesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 mb-1">
-                    ປະເພດກິດຈະກຳ
-                  </label>
+                  <label className="block text-xs font-bold text-primary mb-1">ປະເພດກິດຈະກຳ</label>
                   <select
                     value={eventForm.category}
                     onChange={(e) => setEventField("category", e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition text-foreground"
+                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition text-foreground"
                   >
                     {EVENT_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -648,28 +646,24 @@ function ActivitiesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 mb-1">
-                    ວັນທີຈັດງານ *
-                  </label>
+                  <label className="block text-xs font-bold text-primary mb-1">ວັນທີຈັດງານ *</label>
                   <input
                     type="date"
                     value={eventForm.date}
                     onChange={(e) => setEventField("date", e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 mb-1">
-                    ເວລາຈັດງານ *
-                  </label>
+                  <label className="block text-xs font-bold text-primary mb-1">ເວລາຈັດງານ *</label>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <input
                         type="time"
                         value={eventForm.timeStart}
                         onChange={(e) => setEventField("timeStart", e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+                        className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
                       />
                       <span className="mt-1 block text-[11px] text-muted-foreground">ເວລາເລີ່ມ</span>
                     </div>
@@ -678,7 +672,7 @@ function ActivitiesPage() {
                         type="time"
                         value={eventForm.timeEnd}
                         onChange={(e) => setEventField("timeEnd", e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+                        className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
                       />
                       <span className="mt-1 block text-[11px] text-muted-foreground">ເວລາສິ້ນສຸດ</span>
                     </div>
@@ -686,18 +680,18 @@ function ActivitiesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 mb-1">ສະຖານທີ່ *</label>
+                  <label className="block text-xs font-bold text-primary mb-1">ສະຖານທີ່ *</label>
                   <input
                     type="text"
                     placeholder="ບ້ານ, ຮ້ານອາຫານ, ຫ້ອງປະຊຸມ ຫຼື ສະຖານທີ່ອື່ນ"
                     value={eventForm.location}
                     onChange={(e) => setEventField("location", e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 mb-1">
+                  <label className="block text-xs font-bold text-primary mb-1">
                     ຈຳນວນເງິນຕໍ່ຄົນ (ກີບ) *
                   </label>
                   <input
@@ -705,18 +699,18 @@ function ActivitiesPage() {
                     placeholder="ຕົວຢ່າງ: 50000"
                     value={eventForm.expectedPerMember}
                     onChange={(e) => setEventField("expectedPerMember", e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 mb-1">ລາຍລະອຽດ</label>
+                  <label className="block text-xs font-bold text-primary mb-1">ລາຍລະອຽດ</label>
                   <textarea
                     rows={3}
                     placeholder="ລາຍລະອຽດ ຫຼື ໝາຍເຫດຂອງກິດຈະກຳ"
                     value={eventForm.description}
                     onChange={(e) => setEventField("description", e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition resize-vertical"
+                    className="w-full px-3 py-2.5 rounded-lg border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition resize-vertical"
                   />
                 </div>
               </div>
@@ -724,7 +718,7 @@ function ActivitiesPage() {
               <div className="flex gap-2 pt-2">
                 <button
                   onClick={handleCreateEvent}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-800 text-white font-bold text-sm hover:bg-emerald-700 transition"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary transition"
                 >
                   <CheckCircle2 className="w-4 h-4" /> ບັນທຶກ
                 </button>

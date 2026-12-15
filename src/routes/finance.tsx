@@ -627,7 +627,7 @@ function FinancePage() {
         {summaryCards.map((card, i) => {
           const Icon = card.icon;
           return (
-            <Card key={i} className="border border-t-[3px] border-t-primary bg-card">
+            <Card key={i} className="rounded-xl border bg-card shadow-xs">
               <CardContent className="p-4">
                 <div
                   className={`mb-3 flex h-8 w-8 items-center justify-center rounded-lg ${card.bgClass}`}

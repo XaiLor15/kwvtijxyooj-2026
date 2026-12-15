@@ -147,7 +147,7 @@ export function EventDetailModal({
                 onClick={() => setDetailTab(id)}
                 className={`flex items-center gap-1.5 px-4 py-3 border-b-2 text-xs whitespace-nowrap transition ${
                   detailTab === id
-                    ? "border-emerald-700 text-emerald-800 font-bold"
+                    ? "border-primary text-primary font-bold"
                     : "border-transparent text-muted-foreground hover:text-foreground hover:border-emerald-300"
                 }`}
               >

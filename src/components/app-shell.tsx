@@ -202,7 +202,7 @@ function useNotifications() {
 }
 
 // ---------- Header ----------
-function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
+function Header({ onOpenSearch, home }: { onOpenSearch: () => void; home: boolean }) {
   const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -211,8 +211,9 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  // Every page opens with a dark banner: the header sits see-through over it until you scroll.
-  const overHero = !scrolled;
+  // Home opens on a full-screen photo: the header sits see-through over it until you scroll.
+  // Inner pages keep a solid blue bar above their banner.
+  const overHero = home && !scrolled;
 
   const notifications = useNotifications();
   const navigate = useNavigate();
@@ -388,7 +389,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-svh flex-col bg-background">
-      <Header onOpenSearch={() => setSearchOpen(true)} />
+      <Header home={isHome} onOpenSearch={() => setSearchOpen(true)} />
       {!isHome && <PageBanner path={path} />}
       <main id="main-content" className={cn("flex-1", isHome ? "" : "nju-inner pb-14 pt-8")}>
         {children}

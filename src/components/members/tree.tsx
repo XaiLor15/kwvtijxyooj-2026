@@ -46,12 +46,12 @@ export const LineagePath = ({
               disabled={isCurrent}
               className={
                 isCurrent
-                  ? "inline-flex items-center gap-1 rounded-full border-2 border-emerald-500 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700"
+                  ? "inline-flex items-center gap-1 rounded-full border-2 border-primary bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary"
                   : "inline-flex items-center rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-emerald-50 hover:text-emerald-700"
               }
             >
               {shortName(m.name)}
-              {isCurrent && <Star className="h-3 w-3 fill-emerald-500 text-emerald-500" />}
+              {isCurrent && <Star className="h-3 w-3 fill-primary text-primary" />}
             </button>
             {i < path.length - 1 && (
               <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" />
@@ -176,7 +176,7 @@ export const TreeNode = ({
         }}
         className={`group flex min-h-16 w-[230px] sm:w-[260px] cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 shadow-xs transition-all hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
           isMatch
-            ? "border-emerald-500 bg-emerald-50/60 ring-1 ring-emerald-200 dark:bg-emerald-950/30"
+            ? "border-primary bg-primary/5 ring-1 ring-primary/20 dark:bg-primary/10"
             : deceased
               ? "border-dashed border-muted-foreground/30 bg-muted/30"
               : "border-primary/20 bg-card"

@@ -32,7 +32,7 @@ export function GalleryTab({ eventId, gallery }: { eventId: number; gallery: Gal
           <button
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-800 text-white text-xs font-semibold hover:bg-emerald-700 transition"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary transition"
           >
             <Upload className="w-3 h-3" /> {uploading ? "ກຳລັງອັບໂຫຼດ..." : "ອັບໂຫຼດ"}
           </button>
@@ -74,7 +74,7 @@ export function GalleryTab({ eventId, gallery }: { eventId: number; gallery: Gal
         {canEdit && (
           <button
             onClick={() => inputRef.current?.click()}
-            className="aspect-square border-2 border-dashed border-border rounded-xl flex flex-col items-center justify-center gap-1 cursor-pointer hover:border-emerald-400 hover:bg-emerald-50 transition text-muted-foreground"
+            className="aspect-square border-2 border-dashed border-border rounded-xl flex flex-col items-center justify-center gap-1 cursor-pointer hover:border-primary hover:bg-primary/5 transition text-muted-foreground"
           >
             <Plus className="w-6 h-6" />
             <span className="text-[10px]">ເພີ່ມ</span>

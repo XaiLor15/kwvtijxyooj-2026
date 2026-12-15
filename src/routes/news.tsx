@@ -494,7 +494,7 @@ function NewsPage() {
         {stats.map((s) => {
           const Icon = s.icon;
           return (
-            <Card key={s.label} className="border border-t-[3px] border-t-primary bg-card">
+            <Card key={s.label} className="rounded-xl border bg-card shadow-xs">
               <CardContent className="p-4">
                 <div
                   className={`inline-flex items-center justify-center rounded-lg p-2 mb-3 ${s.color}`}
